@@ -140,6 +140,17 @@ class LibraryExportService
                 ];
             }
 
+            // Older books may only have local_cover_path and no entry in book_covers
+            if (!$covers && $book->local_cover_path && Storage::disk('public')->exists($book->local_cover_path)) {
+                $ext = pathinfo($book->local_cover_path, PATHINFO_EXTENSION) ?: 'jpg';
+                $covers[] = [
+                    'image_file' => 'images/book_' . $bookIndex . '_cover_0.' . $ext,
+                    'is_primary' => true,
+                    'sort_order' => 0,
+                    '_source_path' => $book->local_cover_path,
+                ];
+            }
+
             $progressHistory = [];
             foreach ($book->progressHistory as $entry) {
                 $progressHistory[] = [

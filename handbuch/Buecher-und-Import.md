@@ -100,4 +100,6 @@ Jede Zeile wird einzeln gespeichert: Eine fehlerhafte Zeile (z. B. ohne Titel) b
 | Überschreiben | vorhandene Bücher werden mit den Daten aus der Datei ersetzt |
 | Beide behalten | das Buch aus der Datei wird zusätzlich angelegt |
 
+Exportiert wird nur die eigene Bibliothek. **Nicht enthalten** sind Konto, Passwort, Passkeys, 2FA, Familiengruppe, Ansichtseinstellungen, andere Nutzer und die Systemeinstellungen. Beim Umzug auf eine neue Instanz legt sich jeder Nutzer dort ein Konto an und importiert seine eigene Datei.
+
 Export und Import sind pro Nutzer auf 5 pro Minute und 50 pro Tag begrenzt.

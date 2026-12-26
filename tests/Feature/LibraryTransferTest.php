@@ -406,6 +406,79 @@ class LibraryTransferTest extends TestCase
         @unlink($zipPath);
     }
 
+    public function test_two_copies_of_a_book_survive_the_round_trip(): void
+    {
+        Storage::fake('public');
+        $user = $this->actingAsUser();
+
+        foreach (['2024-01-10 10:00:00', '2025-02-20 11:00:00'] as $addedAt) {
+            Book::factory()->create([
+                'user_id' => $user->id, 'title' => 'Twice', 'author' => 'Author',
+                'isbn13' => '9781234567893', 'added_at' => $addedAt,
+            ]);
+        }
+        $zipPath = (new LibraryExportService($user))->createZipArchive();
+
+        // Empty target account
+        $target = $this->createUser();
+        $history = (new LibraryImportService($target))->import($zipPath, 'skip')->refresh();
+        $this->assertSame(2, $history->imported_count);
+        $this->assertSame(
+            ['2024-01-10 10:00:00', '2025-02-20 11:00:00'],
+            $target->books()->orderBy('added_at')->get()->map(fn ($b) => $b->added_at->format('Y-m-d H:i:s'))->all()
+        );
+
+        // Importing again must not add anything
+        $history = (new LibraryImportService($target))->import($zipPath, 'skip')->refresh();
+        $this->assertSame(2, $history->skipped_count);
+        $this->assertSame(2, $target->books()->count());
+
+        @unlink($zipPath);
+    }
+
+    public function test_failing_book_does_not_abort_the_import(): void
+    {
+        $user = $this->actingAsUser();
+        $zipPath = $this->createValidTestZip(['books' => [
+            ['title' => 'Broken', 'status' => 'not_a_status'],
+            ['title' => 'Fine', 'status' => 'read'],
+        ]]);
+
+        $history = (new LibraryImportService($user))->import($zipPath, 'skip')->refresh();
+
+        $this->assertSame('completed', $history->status);
+        $this->assertSame(1, $history->failed_count);
+        $this->assertSame(['Fine'], $user->books()->pluck('title')->all());
+
+        @unlink($zipPath);
+    }
+
+    public function test_covers_survive_the_round_trip(): void
+    {
+        Storage::fake('public');
+        $user = $this->actingAsUser();
+        $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');
+        Storage::disk('public')->put('covers/a.png', $png);
+        Storage::disk('public')->put('covers/legacy.png', $png);
+
+        $book = Book::factory()->create(['user_id' => $user->id, 'title' => 'With cover', 'isbn13' => null, 'isbn' => null]);
+        $book->covers()->create(['path' => 'covers/a.png', 'is_primary' => true, 'sort_order' => 0]);
+        // Older books only have local_cover_path
+        Book::factory()->create(['user_id' => $user->id, 'title' => 'Legacy cover', 'isbn13' => null, 'isbn' => null, 'local_cover_path' => 'covers/legacy.png']);
+
+        $zipPath = (new LibraryExportService($user))->createZipArchive();
+        $target = $this->createUser();
+        (new LibraryImportService($target))->import($zipPath, 'skip');
+
+        foreach ($target->books()->get() as $imported) {
+            $this->assertCount(1, $imported->covers, $imported->title);
+            $this->assertSame($png, Storage::disk('public')->get($imported->covers[0]->path));
+        }
+        $this->assertSame(2, $target->books()->count());
+
+        @unlink($zipPath);
+    }
+
     public function test_import_cancelled(): void
     {
         $this->actingAsUser();

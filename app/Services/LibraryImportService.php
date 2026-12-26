@@ -9,6 +9,7 @@ use App\Models\ReadingProgressHistory;
 use App\Models\Tag;
 use App\Models\User;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
@@ -18,6 +19,9 @@ class LibraryImportService
 {
     private User $user;
     private ImportHistory $importHistory;
+
+    /** @var int[] Books already created or matched in this run; a second copy in the file is not a duplicate of them */
+    private array $handledBookIds = [];
 
     public function __construct(User $user)
     {
@@ -118,9 +122,12 @@ class LibraryImportService
             $errors = [];
             foreach (($data['books'] ?? []) as $index => $bookData) {
                 try {
-                    $this->importBook($bookData, $zip, $tagMap, $duplicateStrategy, $index, $storedFiles);
+                    // Savepoint per book: an error only discards this book, not the whole Postgres transaction
+                    DB::transaction(function () use ($bookData, $zip, $tagMap, $duplicateStrategy, $index, &$storedFiles) {
+                        $this->importBook($bookData, $zip, $tagMap, $duplicateStrategy, $index, $storedFiles);
+                    });
                 } catch (\Exception $e) {
-                    $errors[] = "Book #{$index} ({$bookData['title']}): " . $e->getMessage();
+                    $errors[] = "Book #{$index} (" . ($bookData['title'] ?? 'unknown') . "): " . $e->getMessage();
                     $this->importHistory->incrementFailed();
                     Log::error("Library import error on book #{$index}", [
                         'error' => $e->getMessage(),
@@ -197,6 +204,8 @@ class LibraryImportService
         $existingBook = $this->findExistingBook($bookData);
 
         if ($existingBook) {
+            $this->handledBookIds[] = $existingBook->id;
+
             if ($duplicateStrategy === 'skip') {
                 $this->importHistory->incrementSkipped();
                 return;
@@ -219,6 +228,7 @@ class LibraryImportService
         }
 
         $book = $this->user->books()->create($bookFields);
+        $this->handledBookIds[] = $book->id;
 
         // Import covers
         $this->importCovers($book, $bookData['covers'] ?? [], $zip, $storedFiles);
@@ -388,23 +398,28 @@ class LibraryImportService
         $author = $bookData['author'] ?? '';
 
         if ($isbn13) {
-            $book = $this->user->books()->where('isbn13', $isbn13)->first();
+            $book = $this->unhandledBooks()->where('isbn13', $isbn13)->first();
             if ($book) return $book;
         }
 
         if ($isbn) {
-            $book = $this->user->books()->where('isbn', $isbn)->first();
+            $book = $this->unhandledBooks()->where('isbn', $isbn)->first();
             if ($book) return $book;
         }
 
         if ($title && $author) {
-            return $this->user->books()
+            return $this->unhandledBooks()
                 ->where('title', $title)
                 ->whereLike('author', '%' . $author . '%')
                 ->first();
         }
 
         return null;
+    }
+
+    private function unhandledBooks(): HasMany
+    {
+        return $this->user->books()->whereNotIn('id', $this->handledBookIds);
     }
 
     private function parseDate(?string $value): ?Carbon
