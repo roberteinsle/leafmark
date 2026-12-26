@@ -118,87 +118,86 @@
 
 <!-- Hero -->
 <div class="hero">
-  <div class="wrap">
-    <div>
-      <span class="eyebrow">Open source · free · self-hosted</span>
-      <h1>Your book collection. <span>Always know what you've read.</span></h1>
-      <p class="lead">Leafmark tracks your library, reading progress and yearly goals — with import from Goodreads, six book APIs and Amazon. For your whole family, on your own server.</p>
-      <div class="ctas">
-        @if($registrationOpen)
-        <a class="btn btn-primary" href="{{ route('register') }}">Create account</a>
-        @else
-        <a class="btn btn-primary" href="{{ route('login') }}">Sign in</a>
-        @endif
-        <a class="btn btn-ghost" href="#install">Install on your own server</a>
+  <div class="wrap bento">
+    <div class="tile tile-main">
+      <div class="tile-copy">
+        <p class="eyebrow">Open source · free · self-hosted</p>
+        <h1>Your book collection. <span>Always know what you've read.</span></h1>
+        <p class="lead">Leafmark tracks your library, reading progress and yearly goals. For your whole family, on your own server.</p>
+        <div class="ctas">
+          @if($registrationOpen)
+          <a class="btn btn-primary" href="{{ route('register') }}">Create account</a>
+          @else
+          <a class="btn btn-primary" href="{{ route('login') }}">Sign in</a>
+          @endif
+          <a class="btn btn-ghost" href="#install">Install on your own server</a>
+        </div>
       </div>
-      <ul class="facts">
-        <li><strong>0 €</strong><span>licence fees</span></li>
-        <li><strong>6</strong><span>languages</span></li>
-        <li><strong>AGPL-3.0</strong><span>open source</span></li>
-        <li><strong>8</strong><span>import sources</span></li>
-      </ul>
+      <div class="shelf" aria-hidden="true">
+        <span class="book book-amber" style="--h:74%;--w:1;--i:0">Momo</span>
+        <span class="book book-light" style="--h:92%;--w:1.5;--i:1">Middlemarch</span>
+        <span class="book book-green" style="--h:80%;--w:1.1;--i:2">Dune</span>
+        <span class="book book-indigo" style="--h:66%;--w:0.9;--i:3">Emma</span>
+        <span class="book book-pink" style="--h:86%;--w:1.2;--i:4">Beloved</span>
+        <span class="book book-deep" style="--h:98%;--w:1.6;--i:5">Ulysses</span>
+        <span class="book book-light" style="--h:78%;--w:1;--i:6">Persuasion</span>
+        <span class="book book-amber" style="--h:88%;--w:1.2;--i:7">Kindred</span>
+        <span class="book book-indigo" style="--h:95%;--w:1.3;--i:8">Frankenstein</span>
+        <span class="book book-green" style="--h:64%;--w:0.9;--i:9">Heidi</span>
+        <span class="book book-pink" style="--h:82%;--w:1.3;--i:10">Jane Eyre</span>
+        <span class="book book-deep" style="--h:90%;--w:1.1;--i:11">Dracula</span>
+        <span class="book book-light" style="--h:70%;--w:1;--i:12">Walden</span>
+      </div>
     </div>
-    <div class="phone" role="img" aria-label="Leafmark on a phone: a book at 61 % progress, a reading challenge at 18 of 24 books, and a row of colourful read books">
-      <div class="screen" aria-hidden="true">
-        <div class="bar">
-          <span style="display:flex;align-items:center;gap:7px">
-            <span class="logo-icon">
-              <svg viewBox="0 0 14 14" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2v10M3.5 2a1 1 0 00-1 1v5a1 1 0 001 1H7V2H3.5zM10.5 2a1 1 0 011 1v5a1 1 0 01-1 1H7V2h3.5z"/></svg>
-            </span>
-            <span class="brand-name">leafmark</span>
-          </span>
-          <span class="search">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-          </span>
-        </div>
-        <div class="section-label">Currently reading</div>
-        <div class="card">
-          <div class="book-row">
-            <div class="cover"></div>
-            <div class="book-info">
-              <div class="book-title">The Left Hand of Darkness</div>
-              <div class="tags">
-                <span class="tag tag-blue">Sci-Fi</span>
-                <span class="tag tag-amber">Series #2</span>
-              </div>
-              <div class="progress-row"><span>Page 214 of 352</span><span>61 %</span></div>
-              <div class="progress-bar"><i style="width:61%"></i></div>
-            </div>
-          </div>
-        </div>
-        <div class="section-label">2026 Reading Challenge</div>
-        <div class="card">
-          <div class="challenge-row">
-            <div>
-              <div class="challenge-num">18 <sup>/ 24</sup></div>
-              <div class="challenge-label">books read</div>
-            </div>
-            <div class="bars">
-              <span style="height:35%"></span>
-              <span style="height:50%"></span>
-              <span style="height:40%"></span>
-              <span style="height:65%"></span>
-              <span style="height:55%"></span>
-              <span style="height:80%"></span>
-              <span style="height:70%"></span>
-              <span class="hi" style="height:100%"></span>
-              <span class="hi" style="height:90%"></span>
-              <span style="height:30%"></span>
-              <span style="height:20%"></span>
-              <span style="height:15%"></span>
-            </div>
-          </div>
-        </div>
-        <div class="section-label">Read</div>
-        <div class="books-row">
-          <div class="spine" style="background:#F59E0B"></div>
-          <div class="spine" style="background:#10B981"></div>
-          <div class="spine" style="background:#EC4899"></div>
-          <div class="spine" style="background:#6366F1"></div>
-          <div class="spine" style="background:#059669"></div>
+
+    <div class="tile tile-reading" role="img" aria-label="Example: The Left Hand of Darkness, page 214 of 352, 61 % read">
+      <p class="tile-label">Currently reading</p>
+      <div class="reading">
+        <div class="cover"><span>The Left Hand of Darkness</span></div>
+        <div class="reading-info">
+          <p class="tile-title">The Left Hand of Darkness</p>
+          <p class="tile-text">Ursula K. Le Guin</p>
+          <div class="tags"><span class="tag tag-blue">Sci-Fi</span><span class="tag tag-amber">Hainish Cycle</span></div>
+          <div class="progress-row"><span>Page 214 of 352</span><strong>61 %</strong></div>
+          <div class="progress-bar"><i></i></div>
         </div>
       </div>
     </div>
+
+    <div class="tile tile-challenge" role="img" aria-label="Example: reading challenge with 18 of 24 books read">
+      <p class="tile-label">Reading challenge</p>
+      <p class="challenge-num">18 <span>/ 24</span></p>
+      <p class="tile-text">books read this year</p>
+      <div class="bars">
+          <span style="height:35%"></span>
+          <span style="height:50%"></span>
+          <span style="height:40%"></span>
+          <span style="height:65%"></span>
+          <span style="height:55%"></span>
+          <span style="height:80%"></span>
+          <span style="height:70%"></span>
+          <span class="hi" style="height:100%"></span>
+          <span class="hi" style="height:90%"></span>
+          <span style="height:30%"></span>
+          <span style="height:20%"></span>
+          <span style="height:15%"></span>
+      </div>
+    </div>
+
+    <a class="tile tile-import" href="#import">
+      <span class="tile-label">Search and import</span>
+      <span class="tile-title">Bring your library with you</span>
+      <span class="sources">
+        <span>Goodreads</span><span>Amazon</span><span>Google Books</span><span>Open Library</span><span>BookBrainz</span><span>Big Book API</span><span>DNB</span><span>ZIP backup</span>
+      </span>
+    </a>
+
+    <ul class="tile facts">
+      <li><strong>0 €</strong><span>licence fees</span></li>
+      <li><strong>6</strong><span>languages</span></li>
+      <li><strong>AGPL-3.0</strong><span>open source</span></li>
+      <li><strong>8</strong><span>import sources</span></li>
+    </ul>
   </div>
 </div>
 
