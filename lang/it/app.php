@@ -720,6 +720,24 @@ return [
 
     // Admin
     'admin' => [
+        'legal_title' => 'Note legali e informativa sulla privacy',
+        'legal_intro' => 'Necessarie se altre persone possono usare questa istanza. I dati sono salvati solo nel database. I testi sono modelli per gestori privati in Germania: controllali prima di pubblicarli.',
+        'legal_name' => 'Nome del gestore',
+        'legal_address' => 'Indirizzo postale',
+        'legal_email' => 'Indirizzo e-mail',
+        'legal_phone' => 'Telefono',
+        'legal_phone_help' => 'Facoltativo. La legge tedesca prevede un secondo contatto rapido oltre all\'e-mail.',
+        'legal_additional' => 'Altre informazioni',
+        'legal_additional_help' => 'Facoltativo, ad es. partita IVA o numero di registro.',
+        'legal_hosting' => 'Fornitore di hosting',
+        'legal_hosting_help' => 'Nome e indirizzo dell\'azienda che gestisce il server. Se il server è a casa tua, scrivilo.',
+        'legal_mail_provider' => 'Fornitore e-mail',
+        'legal_mail_provider_help' => 'Nome e indirizzo del fornitore SMTP. Visibile solo se l\'invio di e-mail è attivo.',
+        'legal_published' => 'Pubblica entrambe le pagine',
+        'legal_published_help' => 'Aggiunge i link nel piè di pagina, nella pagina iniziale e nella registrazione. Fino ad allora solo gli amministratori vedono le pagine.',
+        'legal_preview_imprint' => 'Anteprima note legali',
+        'legal_preview_privacy' => 'Anteprima informativa sulla privacy',
+        'legal_saved' => 'Note legali e informativa sulla privacy salvate.',
         'google_test_failed' => 'Google Books ha risposto con lo stato :status: :message',
         'google_test_ok' => 'Google Books ha risposto correttamente – la chiave funziona.',
         'google_test_button' => 'Testa la chiave Google Books',
@@ -875,5 +893,13 @@ return [
         'errors_occurred' => 'Si sono verificati errori',
         'view_library' => 'Vai alla biblioteca',
         'import_another' => 'Importa un altro file',
+    ],
+    'legal' => [
+        'nav' => 'Informazioni legali',
+        'imprint' => 'Note legali (Impressum)',
+        'privacy' => 'Informativa sulla privacy',
+        'register_notice' => 'Come trattiamo i tuoi dati:',
+        'preview' => 'Anteprima: solo gli amministratori vedono questa pagina finché non viene pubblicata nelle impostazioni di sistema.',
+        'missing' => 'Non ancora indicato',
     ],
 ];

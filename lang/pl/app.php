@@ -720,6 +720,24 @@ return [
 
     // Admin
     'admin' => [
+        'legal_title' => 'Nota prawna i polityka prywatności',
+        'legal_intro' => 'Potrzebne, gdy z tej instancji mogą korzystać inne osoby. Dane są zapisywane tylko w bazie danych. Teksty to wzory dla prywatnych operatorów w Niemczech: sprawdź je przed publikacją.',
+        'legal_name' => 'Nazwa operatora',
+        'legal_address' => 'Adres pocztowy',
+        'legal_email' => 'Adres e-mail',
+        'legal_phone' => 'Telefon',
+        'legal_phone_help' => 'Opcjonalnie. Prawo niemieckie wymaga drugiego szybkiego sposobu kontaktu oprócz e-maila.',
+        'legal_additional' => 'Dodatkowe informacje',
+        'legal_additional_help' => 'Opcjonalnie, np. numer VAT lub numer rejestru.',
+        'legal_hosting' => 'Dostawca hostingu',
+        'legal_hosting_help' => 'Nazwa i adres firmy, która prowadzi serwer. Jeśli serwer stoi u Ciebie w domu, napisz to.',
+        'legal_mail_provider' => 'Dostawca poczty',
+        'legal_mail_provider_help' => 'Nazwa i adres dostawcy SMTP. Widoczne tylko przy włączonej wysyłce e-maili.',
+        'legal_published' => 'Opublikuj obie strony',
+        'legal_published_help' => 'Dodaje linki w stopce, na stronie głównej i przy rejestracji. Do tego czasu strony widzą tylko administratorzy.',
+        'legal_preview_imprint' => 'Podgląd noty prawnej',
+        'legal_preview_privacy' => 'Podgląd polityki prywatności',
+        'legal_saved' => 'Zapisano notę prawną i politykę prywatności.',
         'google_test_failed' => 'Google Books odpowiedziało statusem :status: :message',
         'google_test_ok' => 'Google Books odpowiedziało poprawnie – klucz działa.',
         'google_test_button' => 'Testuj klucz Google Books',
@@ -875,5 +893,13 @@ return [
         'errors_occurred' => 'Wystąpiły błędy',
         'view_library' => 'Przejdź do biblioteki',
         'import_another' => 'Importuj kolejny plik',
+    ],
+    'legal' => [
+        'nav' => 'Informacje prawne',
+        'imprint' => 'Nota prawna (Impressum)',
+        'privacy' => 'Polityka prywatności',
+        'register_notice' => 'Jak przetwarzamy Twoje dane:',
+        'preview' => 'Podgląd: tę stronę widzą tylko administratorzy, dopóki nie zostanie opublikowana w ustawieniach systemu.',
+        'missing' => 'Jeszcze nie podano',
     ],
 ];

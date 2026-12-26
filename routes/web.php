@@ -12,6 +12,7 @@ use App\Http\Controllers\UserSettingsController;
 use App\Http\Controllers\FamilyController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\StatsController;
+use App\Http\Controllers\LegalController;
 use App\Http\Controllers\LibraryTransferController;
 use App\Http\Controllers\Admin\AdminController;
 use Illuminate\Support\Facades\Route;
@@ -30,6 +31,10 @@ Route::get('/sitemap.xml', function () {
 
     return response()->view('sitemap')->header('Content-Type', 'application/xml');
 })->name('sitemap');
+
+// Legal notice and privacy policy (public once published under Admin → System Settings)
+Route::get('/impressum', [LegalController::class, 'imprint'])->name('legal.imprint');
+Route::get('/datenschutz', [LegalController::class, 'privacy'])->name('legal.privacy');
 
 // Authentication routes
 Route::middleware('guest')->group(function () {
@@ -161,6 +166,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     Route::get('/settings', [AdminController::class, 'settings'])->name('settings');
     Route::patch('/settings', [AdminController::class, 'updateSettings'])->name('settings.update');
+    Route::patch('/settings/legal', [AdminController::class, 'updateLegal'])->name('settings.legal');
     Route::patch('/settings/mail', [AdminController::class, 'updateMail'])->name('settings.mail');
     Route::post('/settings/mail/test', [AdminController::class, 'testMail'])->name('settings.mail.test')->middleware('throttle:expensive');
     Route::patch('/settings/api-keys', [AdminController::class, 'updateApiKeys'])->name('settings.api-keys');

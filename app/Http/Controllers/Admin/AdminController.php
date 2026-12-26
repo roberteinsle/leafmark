@@ -10,6 +10,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
+use App\Services\CoverImageService;
 use App\Services\GoogleBooksService;
 
 class AdminController extends Controller
@@ -133,13 +134,15 @@ class AdminController extends Controller
     /**
      * Delete a user
      */
-    public function deleteUser(User $user): RedirectResponse
+    public function deleteUser(User $user, CoverImageService $coverService): RedirectResponse
     {
         if ($user->id === auth()->id()) {
             return back()->withErrors(['error' => 'You cannot delete your own account.']);
         }
 
+        $coverPaths = $coverService->pathsForBooks($user->books()->pluck('id'));
         $user->delete();
+        $coverService->deleteUnused($coverPaths);
 
         return back()->with('success', 'User deleted successfully.');
     }
@@ -172,7 +175,10 @@ class AdminController extends Controller
             'hasGoogleKey',
             'googleKeyFromEnv',
             'hasBigBookKey'
-        ));
+        ) + [
+            'legal' => SystemSetting::getLegalDetails(),
+            'legalPublished' => SystemSetting::areLegalPagesPublished(),
+        ]);
     }
 
     /**
@@ -195,6 +201,31 @@ class AdminController extends Controller
         SystemSetting::set('registration_code', $validated['registration_code'] ?? '');
 
         return redirect()->route('admin.settings')->with('success', __('app.admin.registration_saved'));
+    }
+
+    /**
+     * Angaben für Impressum und Datenschutzerklärung. Öffentlich erst, wenn sie veröffentlicht sind;
+     * vorher sehen nur Admins die Seiten als Vorschau.
+     */
+    public function updateLegal(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'legal_published' => ['nullable', 'boolean'],
+            'legal_name' => ['required_if_accepted:legal_published', 'nullable', 'string', 'max:255'],
+            'legal_address' => ['required_if_accepted:legal_published', 'nullable', 'string', 'max:500'],
+            'legal_email' => ['required_if_accepted:legal_published', 'nullable', 'email', 'max:255'],
+            'legal_phone' => ['nullable', 'string', 'max:50'],
+            'legal_additional' => ['nullable', 'string', 'max:1000'],
+            'legal_hosting' => ['required_if_accepted:legal_published', 'nullable', 'string', 'max:500'],
+            'legal_mail_provider' => ['nullable', 'string', 'max:500'],
+        ]);
+
+        foreach (SystemSetting::LEGAL_KEYS as $key) {
+            SystemSetting::set($key, trim((string) ($validated[$key] ?? '')));
+        }
+        SystemSetting::set('legal_published', $request->boolean('legal_published') ? 'true' : 'false');
+
+        return redirect()->route('admin.settings')->with('success', __('app.admin.legal_saved'));
     }
 
     /**

@@ -87,6 +87,13 @@
                 </button>
             </div>
 
+            @if(\App\Models\SystemSetting::areLegalPagesPublished())
+            <p class="text-center text-sm text-gray-600">
+                {{ __('app.legal.register_notice') }}
+                <a href="{{ route('legal.privacy') }}" class="font-medium text-indigo-600 underline hover:text-indigo-500">{{ __('app.legal.privacy') }}</a>
+            </p>
+            @endif
+
             <div class="text-center">
                 <a href="{{ route('login') }}" class="font-medium text-indigo-600 hover:text-indigo-500">
                     Already have an account? Sign in

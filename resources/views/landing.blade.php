@@ -344,6 +344,10 @@
       <a href="{{ $repoUrl }}/wiki">Wiki</a>
       <a href="{{ $repoUrl }}/issues">Issues</a>
       <a href="{{ $repoUrl }}/blob/main/LICENSE">License</a>
+      @if(\App\Models\SystemSetting::areLegalPagesPublished())
+      <a href="{{ route('legal.imprint', ['lang' => 'en']) }}">Legal notice (Impressum)</a>
+      <a href="{{ route('legal.privacy', ['lang' => 'en']) }}">Privacy policy</a>
+      @endif
     </nav>
   </div>
 </footer>

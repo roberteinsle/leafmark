@@ -9,6 +9,12 @@ class OpenLibraryService
 {
     private string $baseUrl = 'https://openlibrary.org';
 
+    /** Identifies the instance, never the user: no personal data goes to external services */
+    private function userAgent(): string
+    {
+        return 'Leafmark/'.config('app.version').' (+'.config('app.url').')';
+    }
+
     /**
      * Search for books by query - automatically detects ISBN, title, or author
      */
@@ -30,11 +36,8 @@ class OpenLibraryService
                 $params['lang'] = $language;
             }
 
-            // Get user email for User-Agent
-            $userEmail = auth()->user()->email ?? 'leafmark@example.com';
-
             $response = Http::withHeaders([
-                'User-Agent' => "Leafmark/1.0 ({$userEmail})",
+                'User-Agent' => $this->userAgent(),
             ])->get("{$this->baseUrl}/search.json", $params);
 
             if ($response->successful()) {
@@ -62,10 +65,8 @@ class OpenLibraryService
     public function getBook(string $id): ?array
     {
         try {
-            $userEmail = auth()->user()->email ?? 'leafmark@example.com';
-
             $response = Http::withHeaders([
-                'User-Agent' => "Leafmark/1.0 ({$userEmail})",
+                'User-Agent' => $this->userAgent(),
             ])->get("{$this->baseUrl}/works/{$id}.json");
 
             if ($response->successful()) {
@@ -102,10 +103,8 @@ class OpenLibraryService
                 }
             }
 
-            $userEmail = auth()->user()->email ?? 'leafmark@example.com';
-
             $response = Http::withHeaders([
-                'User-Agent' => "Leafmark/1.0 ({$userEmail})",
+                'User-Agent' => $this->userAgent(),
             ])->get("{$this->baseUrl}/books/{$editionId}.json");
 
             if (!$response->successful()) {

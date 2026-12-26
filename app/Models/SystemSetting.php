@@ -8,6 +8,12 @@ use Illuminate\Support\Facades\Crypt;
 
 class SystemSetting extends Model
 {
+    /** Operator details for the legal notice and privacy policy (never in the repository) */
+    public const LEGAL_KEYS = [
+        'legal_name', 'legal_address', 'legal_email', 'legal_phone',
+        'legal_additional', 'legal_hosting', 'legal_mail_provider',
+    ];
+
     protected $fillable = [
         'key',
         'value',
@@ -114,6 +120,24 @@ class SystemSetting extends Model
     public static function isSmtpEnabled(): bool
     {
         return static::get('smtp_enabled', 'false') === 'true';
+    }
+
+    /**
+     * Legal notice and privacy policy are public only after an admin published them
+     */
+    public static function areLegalPagesPublished(): bool
+    {
+        return static::get('legal_published', 'false') === 'true';
+    }
+
+    /**
+     * @return array<string, string> all LEGAL_KEYS, empty string when not set
+     */
+    public static function getLegalDetails(): array
+    {
+        $saved = static::whereIn('key', self::LEGAL_KEYS)->pluck('value', 'key');
+
+        return collect(self::LEGAL_KEYS)->mapWithKeys(fn ($key) => [$key => (string) ($saved[$key] ?? '')])->all();
     }
 
     /**

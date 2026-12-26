@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Models\Book;
+use App\Models\BookCover;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
@@ -133,6 +135,39 @@ class CoverImageService
             ]);
 
             return false;
+        }
+    }
+
+    /**
+     * Collect the stored cover files of the given books. Call this before deleting the books:
+     * the database rows cascade, the files do not.
+     *
+     * @param iterable<int> $bookIds
+     * @return string[]
+     */
+    public function pathsForBooks(iterable $bookIds): array
+    {
+        return BookCover::whereIn('book_id', $bookIds)->pluck('path')
+            ->merge(Book::whereIn('id', $bookIds)->pluck('local_cover_path'))
+            ->filter()
+            ->unique()
+            ->values()
+            ->all();
+    }
+
+    /**
+     * Delete cover files that no remaining book uses.
+     *
+     * @param string[] $paths
+     */
+    public function deleteUnused(array $paths): void
+    {
+        $used = BookCover::whereIn('path', $paths)->pluck('path')
+            ->merge(Book::whereIn('local_cover_path', $paths)->pluck('local_cover_path'))
+            ->all();
+
+        foreach (array_diff($paths, $used) as $path) {
+            $this->delete($path);
         }
     }
 

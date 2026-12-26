@@ -5,3 +5,15 @@
 [x-cloak] {
     display: none !important;
 }
+
+/* Long-form text of the legal notice and privacy policy */
+@layer components {
+    .legal-text { @apply text-gray-700 leading-relaxed break-words; }
+    .legal-text h1 { @apply text-2xl font-bold text-gray-900 mb-4 sm:text-3xl; }
+    .legal-text h2 { @apply text-xl font-semibold text-gray-900 mt-8 mb-2; }
+    .legal-text h3 { @apply text-lg font-semibold text-gray-900 mt-6 mb-2; }
+    .legal-text p, .legal-text ul { @apply mb-3; }
+    .legal-text ul { @apply list-disc pl-5 space-y-1; }
+    .legal-text a { @apply text-indigo-600 underline hover:text-indigo-800; }
+    .legal-text code { @apply text-sm bg-gray-100 rounded px-1; }
+}
