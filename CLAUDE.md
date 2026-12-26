@@ -44,7 +44,7 @@ Update whatever a change affects, in the same commit:
 - `README.md`: only for a new module or a changed quick start; keep it short.
 - `CLAUDE.md`: changes to architecture, rules or workflows.
 - `resources/views/landing.blade.php`: public project landing page; update it when a feature it describes changes. English only (exception to the i18n rule).
-- Wiki: regenerate with `python3 scripts/build-wiki.py --push` (pushes to `<repo>.wiki.git`). Never edit the wiki by hand; pages missing from `handbuch/` are removed.
+- Wiki: `.github/workflows/wiki.yml` regenerates it on every push to `main` that changes `handbuch/` (it runs `scripts/build-wiki.py --push`), so no manual step is needed. Preview with `python3 scripts/build-wiki.py --out /tmp/wiki`. Never edit the wiki by hand; pages missing from `handbuch/` are removed.
 
 Finish changes by committing and pushing to `main`.
 

@@ -53,6 +53,10 @@ Weitere technische Hinweise stehen in `CLAUDE.md`.
 
 `handbuch/` ist die Quelle des GitHub-Wikis. Das Wiki wird nie von Hand bearbeitet.
 
+Die GitHub Action `.github/workflows/wiki.yml` aktualisiert das Wiki automatisch, sobald sich auf `main` etwas in `handbuch/` oder am Skript ändert. Sie nutzt das eingebaute `GITHUB_TOKEN`, ein eigenes Token ist nicht nötig. Von Hand starten: **Actions → Wiki → Run workflow**. Bei einem neuen Repository muss zuerst eine Wiki-Seite von Hand angelegt werden, vorher gibt es das Wiki-Repository nicht.
+
+Lokal geht es auch direkt:
+
 ```bash
 python3 scripts/build-wiki.py --out /tmp/wiki   # nur erzeugen, zum Ansehen
 python3 scripts/build-wiki.py --push            # erzeugen und ins Wiki-Repository pushen
