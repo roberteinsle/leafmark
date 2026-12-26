@@ -182,6 +182,59 @@
         <form id="mail-test-form" method="POST" action="{{ route('admin.settings.mail.test') }}">@csrf</form>
     </div>
 
+    <!-- Impressum und Datenschutzerklärung -->
+    <div class="bg-white rounded-lg shadow p-6 mb-6">
+        <h2 class="text-xl font-semibold text-gray-900 mb-1">{{ __('app.admin.legal_title') }}</h2>
+        <p class="text-sm text-gray-600 mb-4">{{ __('app.admin.legal_intro') }}</p>
+
+        <form method="POST" action="{{ route('admin.settings.legal') }}" class="space-y-4">
+            @csrf
+            @method('PATCH')
+
+            @foreach([
+                'legal_name' => ['type' => 'text', 'max' => 255, 'required' => true],
+                'legal_address' => ['type' => 'textarea', 'max' => 500, 'required' => true],
+                'legal_email' => ['type' => 'email', 'max' => 255, 'required' => true],
+                'legal_phone' => ['type' => 'tel', 'max' => 50, 'help' => __('app.admin.legal_phone_help')],
+                'legal_additional' => ['type' => 'textarea', 'max' => 1000, 'help' => __('app.admin.legal_additional_help')],
+                'legal_hosting' => ['type' => 'textarea', 'max' => 500, 'required' => true, 'help' => __('app.admin.legal_hosting_help')],
+                'legal_mail_provider' => ['type' => 'textarea', 'max' => 500, 'help' => __('app.admin.legal_mail_provider_help')],
+            ] as $key => $field)
+                <div>
+                    <label for="{{ $key }}" class="block text-sm font-medium text-gray-700">{{ __('app.admin.'.$key) }}@if($field['required'] ?? false) *@endif</label>
+                    @if($field['type'] === 'textarea')
+                        <textarea id="{{ $key }}" name="{{ $key }}" rows="3" maxlength="{{ $field['max'] }}" class="{{ $input }}"
+                                  @isset($field['help']) aria-describedby="{{ $key }}_help" @endisset>{{ old($key, $legal[$key]) }}</textarea>
+                    @else
+                        <input id="{{ $key }}" type="{{ $field['type'] }}" name="{{ $key }}" value="{{ old($key, $legal[$key]) }}" maxlength="{{ $field['max'] }}" class="{{ $input }}"
+                               @isset($field['help']) aria-describedby="{{ $key }}_help" @endisset>
+                    @endif
+                    @isset($field['help'])
+                        <p id="{{ $key }}_help" class="mt-1 text-xs text-gray-500">{{ $field['help'] }}</p>
+                    @endisset
+                    @error($key)
+                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
+            @endforeach
+
+            <div>
+                <label class="flex items-center">
+                    <input type="hidden" name="legal_published" value="0">
+                    <input type="checkbox" name="legal_published" value="1" {{ old('legal_published', $legalPublished) ? 'checked' : '' }} class="rounded border-gray-300 text-indigo-600">
+                    <span class="ml-2 text-sm text-gray-700">{{ __('app.admin.legal_published') }}</span>
+                </label>
+                <p class="mt-1 text-xs text-gray-500">{{ __('app.admin.legal_published_help') }}</p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-3">
+                <a href="{{ route('legal.imprint') }}" target="_blank" rel="noopener" class="border border-gray-300 text-gray-700 hover:bg-gray-50 px-4 py-2 rounded-lg">{{ __('app.admin.legal_preview_imprint') }}</a>
+                <a href="{{ route('legal.privacy') }}" target="_blank" rel="noopener" class="border border-gray-300 text-gray-700 hover:bg-gray-50 px-4 py-2 rounded-lg">{{ __('app.admin.legal_preview_privacy') }}</a>
+                <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-lg">{{ __('app.admin.save_settings') }}</button>
+            </div>
+        </form>
+    </div>
+
     <!-- API-Schlüssel der Buchquellen -->
     <div class="bg-white rounded-lg shadow p-6 mb-6">
         <h2 class="text-xl font-semibold text-gray-900 mb-1">{{ __('app.admin.api_keys_title') }}</h2>

@@ -720,6 +720,24 @@ return [
 
     // Admin
     'admin' => [
+        'legal_title' => 'Aviso legal y política de privacidad',
+        'legal_intro' => 'Necesario si otras personas pueden usar esta instancia. Los datos se guardan solo en la base de datos. Los textos son plantillas para operadores privados en Alemania: revísalos antes de publicarlos.',
+        'legal_name' => 'Nombre del operador',
+        'legal_address' => 'Dirección postal',
+        'legal_email' => 'Correo electrónico',
+        'legal_phone' => 'Teléfono',
+        'legal_phone_help' => 'Opcional. La ley alemana exige una segunda vía rápida de contacto además del correo.',
+        'legal_additional' => 'Información adicional',
+        'legal_additional_help' => 'Opcional, p. ej. número de IVA o de registro.',
+        'legal_hosting' => 'Proveedor de alojamiento',
+        'legal_hosting_help' => 'Nombre y dirección de la empresa que gestiona el servidor. Si el servidor está en tu casa, indícalo.',
+        'legal_mail_provider' => 'Proveedor de correo',
+        'legal_mail_provider_help' => 'Nombre y dirección del proveedor SMTP. Solo se muestra si el envío de correos está activado.',
+        'legal_published' => 'Publicar ambas páginas',
+        'legal_published_help' => 'Añade enlaces en el pie de página, la página de inicio y el registro. Hasta entonces, solo los administradores ven las páginas.',
+        'legal_preview_imprint' => 'Vista previa del aviso legal',
+        'legal_preview_privacy' => 'Vista previa de la privacidad',
+        'legal_saved' => 'Aviso legal y política de privacidad guardados.',
         'google_test_failed' => 'Google Books respondió con el estado :status: :message',
         'google_test_ok' => 'Google Books respondió correctamente – la clave funciona.',
         'google_test_button' => 'Probar la clave de Google Books',
@@ -875,5 +893,13 @@ return [
         'errors_occurred' => 'Se produjeron errores',
         'view_library' => 'Ver biblioteca',
         'import_another' => 'Importar otro archivo',
+    ],
+    'legal' => [
+        'nav' => 'Información legal',
+        'imprint' => 'Aviso legal (Impressum)',
+        'privacy' => 'Política de privacidad',
+        'register_notice' => 'Cómo tratamos tus datos:',
+        'preview' => 'Vista previa: solo los administradores ven esta página hasta que se publique en los ajustes del sistema.',
+        'missing' => 'Aún sin indicar',
     ],
 ];

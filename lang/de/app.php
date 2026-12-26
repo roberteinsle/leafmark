@@ -449,6 +449,24 @@ return [
 
     // Admin
     'admin' => [
+        'legal_title' => 'Impressum und Datenschutzerklärung',
+        'legal_intro' => 'Nötig, sobald andere diese Instanz nutzen können. Die Angaben stehen nur in der Datenbank. Die Texte sind Vorlagen für private Betreiber in Deutschland: vor dem Veröffentlichen prüfen.',
+        'legal_name' => 'Name des Betreibers',
+        'legal_address' => 'Postanschrift',
+        'legal_email' => 'E-Mail-Adresse',
+        'legal_phone' => 'Telefon',
+        'legal_phone_help' => 'Optional. Das Gesetz erwartet neben der E-Mail einen zweiten schnellen Kontaktweg.',
+        'legal_additional' => 'Weitere Angaben',
+        'legal_additional_help' => 'Optional, z. B. Umsatzsteuer-ID oder Registernummer.',
+        'legal_hosting' => 'Hosting-Anbieter',
+        'legal_hosting_help' => 'Name und Anschrift der Firma, die den Server betreibt. Steht der Server bei dir zu Hause, schreib das hinein.',
+        'legal_mail_provider' => 'E-Mail-Anbieter',
+        'legal_mail_provider_help' => 'Name und Anschrift des SMTP-Anbieters. Erscheint nur, wenn der E-Mail-Versand aktiv ist.',
+        'legal_published' => 'Beide Seiten veröffentlichen',
+        'legal_published_help' => 'Setzt Links in Fußzeile, Landingpage und Registrierung. Bis dahin sehen nur Admins die Seiten.',
+        'legal_preview_imprint' => 'Vorschau Impressum',
+        'legal_preview_privacy' => 'Vorschau Datenschutz',
+        'legal_saved' => 'Impressum und Datenschutzerklärung gespeichert.',
         'registration_saved' => 'Registrierungseinstellungen gespeichert.',
         'mail_title' => 'E-Mail (SMTP)',
         'mail_intro' => 'Wird für Anmeldelinks per E-Mail gebraucht. Ohne SMTP melden sich Nutzer mit Passkey oder Passwort + Zwei-Faktor an.',
@@ -897,5 +915,13 @@ return [
         'feature9_title' => 'Bewerten & Rezensieren',
         'feature9_desc' => 'Bewerte Bücher mit Sternen und schreibe Rezensionen, um deine Gedanken festzuhalten.',
         'footer' => '© ' . date('Y') . ' Leafmark',
+    ],
+    'legal' => [
+        'nav' => 'Rechtliches',
+        'imprint' => 'Impressum',
+        'privacy' => 'Datenschutzerklärung',
+        'register_notice' => 'So gehen wir mit deinen Daten um:',
+        'preview' => 'Vorschau: Diese Seite sehen nur Admins, bis sie in den Systemeinstellungen veröffentlicht ist.',
+        'missing' => 'Noch nicht angegeben',
     ],
 ];

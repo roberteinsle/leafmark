@@ -17,7 +17,7 @@ Unter **Nutzer** stehen alle Konten mit Zahl der Bücher und Registrierungsdatum
 - Name, E-Mail und Admin-Status bearbeiten
 - Admin-Rechte geben oder entziehen (nicht für dich selbst)
 - **2FA zurücksetzen**, wenn jemand Gerät und Wiederherstellungscodes verloren hat
-- Nutzer löschen (nicht dich selbst); dabei werden alle Bücher, Tags und Challenges des Nutzers gelöscht
+- Nutzer löschen (nicht dich selbst); dabei werden alle Bücher, Cover, Tags und Challenges des Nutzers gelöscht, ebenso eine Familiengruppe, die ihm gehört
 
 ## Systemeinstellungen
 
@@ -29,6 +29,26 @@ Unter **Nutzer** stehen alle Konten mit Zahl der Bücher und Registrierungsdatum
 | Offen für alle | jeder kann sich registrieren |
 | Nur bestimmte Domains | nur Adressen aus der Liste, z. B. `example.com, example.org` |
 | Registrierungscode | nur mit dem eingestellten Code |
+
+### Impressum und Datenschutzerklärung
+
+Nötig, sobald andere Personen die Instanz nutzen können. Leafmark bringt Textvorlagen auf Deutsch (maßgeblich) und Englisch mit; Nutzer mit anderer Sprache sehen Englisch. Die Vorlagen richten sich an private Betreiber in Deutschland und ersetzen keine Rechtsberatung.
+
+1. Angaben eintragen und speichern. Sie stehen nur in der Datenbank.
+2. Mit **Vorschau Impressum** und **Vorschau Datenschutz** beide Texte prüfen. Fehlende Angaben sind gelb markiert.
+3. **Beide Seiten veröffentlichen** anhaken und speichern.
+
+| Feld | Pflicht | Hinweis |
+|---|---|---|
+| Name, Postanschrift, E-Mail-Adresse | ja | ladungsfähige Anschrift, kein Postfach |
+| Telefon | nein | das Gesetz erwartet neben der E-Mail einen zweiten schnellen Kontaktweg |
+| Weitere Angaben | nein | z. B. Umsatzsteuer-ID, Registernummer |
+| Hosting-Anbieter | ja | Name und Anschrift; mit dem Anbieter einen Vertrag zur Auftragsverarbeitung (AVV) schließen |
+| E-Mail-Anbieter | nein | erscheint nur bei aktivem SMTP; auch hier ist ein AVV nötig |
+
+Veröffentlicht erscheinen die Seiten unter `/impressum` und `/datenschutz`, verlinkt in der Fußzeile, auf der Startseite und im Registrierungsformular. Vorher sehen sie nur Admins. Suchmaschinen werden gebeten, sie nicht aufzunehmen.
+
+Google Books, Big Book und E-Mail-Versand stehen nur in der Datenschutzerklärung, wenn sie eingerichtet sind. Eigene Zusätze, etwa ein vorgeschalteter Proxy-Dienst oder zusätzliche Protokolle, kennt die Vorlage nicht.
 
 ### E-Mail (SMTP)
 

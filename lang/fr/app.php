@@ -720,6 +720,24 @@ return [
 
     // Admin
     'admin' => [
+        'legal_title' => 'Mentions légales et politique de confidentialité',
+        'legal_intro' => 'Nécessaire si d\'autres personnes peuvent utiliser cette instance. Les informations sont enregistrées uniquement dans la base de données. Les textes sont des modèles pour les exploitants privés en Allemagne : vérifiez-les avant de les publier.',
+        'legal_name' => 'Nom de l\'exploitant',
+        'legal_address' => 'Adresse postale',
+        'legal_email' => 'Adresse e-mail',
+        'legal_phone' => 'Téléphone',
+        'legal_phone_help' => 'Facultatif. Le droit allemand demande un deuxième moyen de contact rapide en plus de l\'e-mail.',
+        'legal_additional' => 'Informations complémentaires',
+        'legal_additional_help' => 'Facultatif, p. ex. numéro de TVA ou d\'immatriculation.',
+        'legal_hosting' => 'Hébergeur',
+        'legal_hosting_help' => 'Nom et adresse de l\'entreprise qui exploite le serveur. Si le serveur est chez vous, indiquez-le.',
+        'legal_mail_provider' => 'Fournisseur d\'e-mail',
+        'legal_mail_provider_help' => 'Nom et adresse du fournisseur SMTP. Affiché uniquement si l\'envoi d\'e-mails est activé.',
+        'legal_published' => 'Publier les deux pages',
+        'legal_published_help' => 'Ajoute des liens dans le pied de page, la page d\'accueil et l\'inscription. D\'ici là, seuls les administrateurs voient les pages.',
+        'legal_preview_imprint' => 'Aperçu des mentions légales',
+        'legal_preview_privacy' => 'Aperçu de la politique de confidentialité',
+        'legal_saved' => 'Mentions légales et politique de confidentialité enregistrées.',
         'google_test_failed' => 'Google Books a répondu avec le statut :status : :message',
         'google_test_ok' => 'Google Books a répondu correctement – la clé fonctionne.',
         'google_test_button' => 'Tester la clé Google Books',
@@ -875,5 +893,13 @@ return [
         'errors_occurred' => 'Des erreurs sont survenues',
         'view_library' => 'Voir la bibliothèque',
         'import_another' => 'Importer un autre fichier',
+    ],
+    'legal' => [
+        'nav' => 'Informations légales',
+        'imprint' => 'Mentions légales (Impressum)',
+        'privacy' => 'Politique de confidentialité',
+        'register_notice' => 'Comment nous traitons vos données :',
+        'preview' => 'Aperçu : seuls les administrateurs voient cette page tant qu\'elle n\'est pas publiée dans les paramètres système.',
+        'missing' => 'Pas encore renseigné',
     ],
 ];

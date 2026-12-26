@@ -151,8 +151,7 @@
         <footer class="bg-white border-t border-gray-200 mt-20">
             <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col items-center space-y-4">
-                    <div class="flex space-x-6 text-sm">
-                    </div>
+                    @include('legal.partials.footer-links')
                     <p class="text-center text-gray-500 text-sm">{{ __('app.welcome.footer') }}</p>
                 </div>
             </div>

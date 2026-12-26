@@ -545,7 +545,7 @@ class BookController extends Controller implements HasMiddleware
         return back()->with('success', 'Cover deleted successfully!');
     }
 
-    public function destroy(Book $book): RedirectResponse
+    public function destroy(Book $book, CoverImageService $coverService): RedirectResponse
     {
         \Log::info('=== DESTROY METHOD CALLED (DELETE BOOK) ===', [
             'book_id' => $book->id,
@@ -559,7 +559,9 @@ class BookController extends Controller implements HasMiddleware
             abort(403, 'Unauthorized action.');
         }
 
+        $coverPaths = $coverService->pathsForBooks([$book->id]);
         $book->delete();
+        $coverService->deleteUnused($coverPaths);
 
         return redirect()->route('books.index')
             ->with('success', 'Book deleted successfully!');
@@ -626,17 +628,18 @@ class BookController extends Controller implements HasMiddleware
         return back()->with('success', 'Rating saved!');
     }
 
-    public function bulkDelete(Request $request): RedirectResponse
+    public function bulkDelete(Request $request, CoverImageService $coverService): RedirectResponse
     {
         $validated = $request->validate([
             'book_ids' => 'required|array',
             'book_ids.*' => 'integer|exists:books,id',
         ]);
 
-        // Delete the books
-        $deletedCount = auth()->user()->books()
-            ->whereIn('id', $validated['book_ids'])
-            ->delete();
+        // Only the user's own books
+        $bookIds = auth()->user()->books()->whereIn('id', $validated['book_ids'])->pluck('id');
+        $coverPaths = $coverService->pathsForBooks($bookIds);
+        $deletedCount = auth()->user()->books()->whereIn('id', $bookIds)->delete();
+        $coverService->deleteUnused($coverPaths);
 
         return redirect()->route('books.index')
             ->with('success', "{$deletedCount} book(s) deleted successfully!");

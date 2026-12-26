@@ -62,6 +62,12 @@ Follows the owner's deployment standard: **Coolify never builds.**
 
 ## Architecture
 
+### Legal notice and privacy policy
+
+`/impressum` and `/datenschutz` (`LegalController`, views in `resources/views/legal/{de,en}/`). Operator details come only from Admin → System Settings (`SystemSetting::LEGAL_KEYS`), never from the repository. Until `legal_published` is set, only admins see the pages (preview) and no links appear. The long texts exist in German (authoritative) and English only (exception to the i18n rule); other languages get English.
+
+**The privacy policy describes what the code does.** Any change to stored personal data, cookies, logs, external services or what other users can see must update both language versions in the same commit. Requests to external services never contain user data (no name, email or IP).
+
 ### Authentication (order of preference)
 
 1. **Passkeys:** `laravel/passkeys` (package routes under `/passkeys/*` and `/user/passkeys*`) plus the `@laravel/passkeys` JS client. The Alpine components `passkeyLogin` and `passkeyRegister` live in `resources/js/app.js`. Managing passkeys requires the `password.confirm` middleware (`ConfirmPasswordController`).
@@ -78,7 +84,7 @@ Named limiters live in `AppServiceProvider::configureRateLimiting()`: `login` (p
 
 ### Data model
 
-User → Books, Tags, ReadingChallenges, ImportHistory, BookViewPreferences, Passkeys, LoginTokens; User ↔ Family (`family_id`, family `owner_id`, so the relationship is circular). Book → BookCovers, ReadingProgressHistory; Book ↔ Tag via `book_tag`. Books have status `want_to_read` / `currently_reading` / `read` with `added_at` / `started_at` / `finished_at`. Everything is user-scoped. Family membership does **not** share books, and admins cannot see other users' books.
+User → Books, Tags, ReadingChallenges, ImportHistory, BookViewPreferences, Passkeys, LoginTokens; User ↔ Family (`family_id`, family `owner_id`, so the relationship is circular). Book → BookCovers, ReadingProgressHistory; Book ↔ Tag via `book_tag`. Books have status `want_to_read` / `currently_reading` / `read` with `added_at` / `started_at` / `finished_at`. Everything is user-scoped. Family membership does **not** share the library; members only see each other's name, email, book count and the book currently being read (`books/partials/family-reading-widget`). Admins cannot see other users' books. Deleting books or users cascades in the database only, so cover files are removed explicitly (`CoverImageService::pathsForBooks()` before, `deleteUnused()` after).
 
 ### External book data
 

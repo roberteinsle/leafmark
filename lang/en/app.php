@@ -546,6 +546,24 @@ return [
 
     // Admin
     'admin' => [
+        'legal_title' => 'Legal notice and privacy policy',
+        'legal_intro' => 'Needed when other people can use this instance. The details are stored only in the database. The texts are templates for private operators in Germany: check them before you publish.',
+        'legal_name' => 'Name of the operator',
+        'legal_address' => 'Postal address',
+        'legal_email' => 'Email address',
+        'legal_phone' => 'Phone',
+        'legal_phone_help' => 'Optional. German law expects a second quick way to reach you besides email.',
+        'legal_additional' => 'Additional details',
+        'legal_additional_help' => 'Optional, e.g. VAT ID or register number.',
+        'legal_hosting' => 'Hosting provider',
+        'legal_hosting_help' => 'Name and address of the company that runs the server. If the server is in your own home, write that.',
+        'legal_mail_provider' => 'Email provider',
+        'legal_mail_provider_help' => 'Name and address of the SMTP provider. Shown only when email sending is enabled.',
+        'legal_published' => 'Publish both pages',
+        'legal_published_help' => 'Adds links to the footer, landing page and registration. Until then, only admins can see the pages.',
+        'legal_preview_imprint' => 'Preview legal notice',
+        'legal_preview_privacy' => 'Preview privacy policy',
+        'legal_saved' => 'Legal notice and privacy policy saved.',
         'registration_saved' => 'Registration settings saved.',
         'mail_title' => 'Email (SMTP)',
         'mail_intro' => 'Needed for sign-in links by email. Without SMTP, users sign in with a passkey or password + two-factor authentication.',
@@ -895,5 +913,13 @@ return [
         'intro' => 'Choose how you sign in to Leafmark.',
         'link_help' => 'Passkeys and two-factor authentication',
         'manage' => 'Manage',
+    ],
+    'legal' => [
+        'nav' => 'Legal',
+        'imprint' => 'Legal notice (Impressum)',
+        'privacy' => 'Privacy policy',
+        'register_notice' => 'How we handle your data:',
+        'preview' => 'Preview: only admins can see this page until it is published in the system settings.',
+        'missing' => 'Not specified yet',
     ],
 ];
