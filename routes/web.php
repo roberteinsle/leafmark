@@ -21,8 +21,15 @@ Route::get('/', function () {
     if (auth()->check()) {
         return redirect()->route('books.index');
     }
-    return view('welcome');
+    // PROJECT_REPOSITORY set: this instance hosts the project's public landing page
+    return view(config('app.project_repository') ? 'landing' : 'welcome');
 })->name('welcome');
+
+Route::get('/sitemap.xml', function () {
+    abort_unless(config('app.project_repository'), 404);
+
+    return response()->view('sitemap')->header('Content-Type', 'application/xml');
+})->name('sitemap');
 
 // Authentication routes
 Route::middleware('guest')->group(function () {

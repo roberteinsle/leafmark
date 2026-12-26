@@ -43,6 +43,7 @@ Update whatever a change affects, in the same commit:
 - `handbuch/<Seite>.md` (German): all details for operators and users. It is the **source of the GitHub wiki**.
 - `README.md`: only for a new module or a changed quick start; keep it short.
 - `CLAUDE.md`: changes to architecture, rules or workflows.
+- `resources/views/landing.blade.php`: public project landing page; update it when a feature it describes changes. English only (exception to the i18n rule).
 - Wiki: regenerate with `python3 scripts/build-wiki.py --push` (pushes to `<repo>.wiki.git`). Never edit the wiki by hand; pages missing from `handbuch/` are removed.
 
 Finish changes by committing and pushing to `main`.
@@ -93,6 +94,10 @@ Both record runs in `ImportHistory`.
 ### Frontend
 
 Blade views per feature in `resources/views/`; layout `layouts/app.blade.php`. The main navigation is one `$navItems` array rendered as a top bar on desktop and a bottom tab bar on mobile. Alpine and the passkey client are bundled in `resources/js/app.js`; Chart.js only loads on the stats page (`resources/js/charts.js`). Tailwind scans `resources/views`, `resources/js`, `app` and `lang`, so dynamic class names must appear literally somewhere.
+
+### Landing page
+
+`/` shows `landing.blade.php` when `PROJECT_REPOSITORY` (`<owner>/<repo>`) is set, otherwise the translated `welcome.blade.php`; signed-in users go to their books. The landing page is self-contained (own stylesheet and images in `public/landing/`, no Vite), and `/sitemap.xml` exists only in that mode.
 
 ### Internationalization
 
