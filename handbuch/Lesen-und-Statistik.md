@@ -14,7 +14,7 @@ Die Liste **Alle** zeigt aktuell gelesene Bücher zuerst, solange keine andere S
 
 ## Lesefortschritt
 
-Auf der Buchseite trägst du die aktuelle Seite ein. Leafmark berechnet daraus den Fortschritt in Prozent (dafür braucht das Buch eine Seitenzahl) und speichert jeden Eintrag im Verlauf, aus dem die Fortschrittsgrafik entsteht. Einzelne Einträge lassen sich wieder löschen.
+Bei Büchern mit dem Status **Lese ich gerade** steht der Fortschritt auf der Buchseite direkt unter dem Titel. Dort trägst du die aktuelle Seite ein, und Leafmark berechnet daraus den Fortschritt in Prozent (dafür braucht das Buch eine Seitenzahl). Jeder Eintrag landet im Verlauf. Grafik und Verlauf findest du weiter unten im Reiter **Lesefortschritt**, einzelne Einträge lassen sich dort wieder löschen.
 
 ## Bewertung und Rezension
 

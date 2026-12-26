@@ -118,4 +118,35 @@ class BookStatusTest extends TestCase
             'status' => 'read',
         ])->assertStatus(404);
     }
+
+    public function test_progress_form_is_shown_above_the_status_while_reading(): void
+    {
+        $user = $this->actingAsUser();
+        $book = Book::factory()->create([
+            'user_id' => $user->id,
+            'status' => 'currently_reading',
+            'page_count' => 300,
+            'current_page' => 75,
+        ]);
+
+        $response = $this->get("/books/{$book->added_at->timestamp}");
+
+        $response->assertOk();
+        $response->assertSeeInOrder(['<h1', '25%', '75/300', 'name="current_page"', 'name="status"'], false);
+        $this->assertSame(1, substr_count($response->getContent(), 'name="current_page"'));
+    }
+
+    public function test_progress_form_is_hidden_when_not_reading(): void
+    {
+        $user = $this->actingAsUser();
+        $book = Book::factory()->create([
+            'user_id' => $user->id,
+            'status' => 'want_to_read',
+            'page_count' => 300,
+        ]);
+
+        $this->get("/books/{$book->added_at->timestamp}")
+            ->assertOk()
+            ->assertDontSee('name="current_page"', false);
+    }
 }
