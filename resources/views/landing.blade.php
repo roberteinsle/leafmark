@@ -1,3 +1,12 @@
+{{--
+    Project landing page, shown at / when PROJECT_REPOSITORY is set (otherwise: welcome.blade.php).
+    English only on purpose: it is the public page for the project, not part of the app UI.
+--}}
+@php
+    $site = rtrim(config('app.url'), '/');
+    $repoUrl = 'https://github.com/'.config('app.project_repository');
+    $registrationOpen = \App\Models\SystemSetting::isRegistrationEnabled();
+@endphp
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,39 +14,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Leafmark – open-source book tracking for your whole family</title>
   <meta name="description" content="Leafmark is a free, self-hosted open-source web app to track your book collection and reading progress. Search by ISBN or import from Goodreads, set yearly reading challenges, and keep your library on your own server.">
+  @if(config('services.google_site_verification'))
+  <meta name="google-site-verification" content="{{ config('services.google_site_verification') }}">
+  @endif
   <meta name="theme-color" content="#4F46E5">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="__SITE__/">
+  <link rel="canonical" href="{{ $site }}/">
   <meta property="og:title" content="Leafmark – your book collection. Always know what you've read.">
   <meta property="og:description" content="Free, open-source and self-hosted: track reading progress, set yearly challenges, import from Goodreads and six book APIs. For your whole family, on your own server.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="__SITE__/">
+  <meta property="og:url" content="{{ $site }}/">
   <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="Leafmark">
-  <meta property="og:image" content="__SITE__/og.png">
+  <meta property="og:image" content="{{ $site }}/landing/og.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
   <meta property="og:image:alt" content="Leafmark: your book collection, with reading progress, yearly challenges and statistics">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="/landing/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/landing/style.css?v={{ config('app.version') }}">
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@graph": [
+    "@@context": "https://schema.org",
+    "@@graph": [
       {
-        "@type": "SoftwareApplication",
-        "@id": "__SITE__/#app",
+        "@@type": "SoftwareApplication",
+        "@@id": "{{ $site }}/#app",
         "name": "Leafmark",
         "description": "Free, self-hosted open-source web app to track a book collection: reading status and page progress, yearly reading challenges, statistics, tags, series, cover images, import from Goodreads CSV and six external book APIs, multi-user with family accounts.",
         "applicationCategory": "LifestyleApplication",
         "operatingSystem": "Web browser; server: Docker with PostgreSQL",
-        "url": "__SITE__/",
-        "image": "__SITE__/og.png",
+        "url": "{{ $site }}/",
+        "image": "{{ $site }}/landing/og.png",
         "license": "https://www.gnu.org/licenses/agpl-3.0.html",
         "isAccessibleForFree": true,
-        "codeRepository": "https://github.com/__REPO__",
-        "softwareHelp": "https://github.com/__REPO__/wiki",
+        "codeRepository": "{{ $repoUrl }}",
+        "softwareHelp": "{{ $repoUrl }}/wiki",
         "programmingLanguage": "PHP",
         "inLanguage": ["en", "de", "fr", "it", "es", "pl"],
         "featureList": [
@@ -52,26 +64,26 @@
           "Sign-in without passwords: passkeys, magic links; password always requires TOTP 2FA",
           "English, German, French, Italian, Spanish, Polish"
         ],
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+        "offers": { "@@type": "Offer", "price": "0", "priceCurrency": "EUR" }
       },
       {
-        "@type": "WebSite",
-        "@id": "__SITE__/#website",
-        "url": "__SITE__/",
+        "@@type": "WebSite",
+        "@@id": "{{ $site }}/#website",
+        "url": "{{ $site }}/",
         "name": "Leafmark",
         "inLanguage": "en",
-        "about": { "@id": "__SITE__/#app" }
+        "about": { "@@id": "{{ $site }}/#app" }
       },
       {
-        "@type": "FAQPage",
+        "@@type": "FAQPage",
         "mainEntity": [
-          { "@type": "Question", "name": "What is Leafmark?", "acceptedAnswer": { "@type": "Answer", "text": "Leafmark is a free, open-source web app to track your personal book collection. You add books by searching across six external sources or by scanning an ISBN, log your reading progress, set yearly challenges and explore your reading statistics. It runs on your own server." } },
-          { "@type": "Question", "name": "What do I need to run Leafmark?", "acceptedAnswer": { "@type": "Answer", "text": "A small server that runs Docker, a PostgreSQL database, a domain with HTTPS and optionally an SMTP account for passwordless sign-in links. The reference setup is Coolify; any Docker Compose host works." } },
-          { "@type": "Question", "name": "Can the whole family use it?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every user has their own independent book collection. Family members can be grouped with join codes; statistics and challenges are always per user. Admins can see usage statistics but never other users' books." } },
-          { "@type": "Question", "name": "Can I import my Goodreads library?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Export your Goodreads library as a CSV file and import it into Leafmark. Shelves become reading status or tags, the series and author are extracted automatically, and a preview step lets you check for duplicates before the import runs." } },
-          { "@type": "Question", "name": "Where does book data come from?", "acceptedAnswer": { "@type": "Answer", "text": "Leafmark searches across up to six sources in one query: Google Books, Open Library, BookBrainz, Deutsche Nationalbibliothek, Big Book API and Amazon (by URL). Open Library, BookBrainz and the DNB are free and need no API key." } },
-          { "@type": "Question", "name": "Which languages does Leafmark support?", "acceptedAnswer": { "@type": "Answer", "text": "English, German, French, Italian, Spanish and Polish. Every user picks their own language in the settings; the server default is set with APP_LOCALE." } },
-          { "@type": "Question", "name": "Is Leafmark free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Leafmark is free software under the GNU Affero General Public License v3.0. There are no licence fees, no subscriptions and no telemetry. You only pay for the server you run it on." } }
+          { "@@type": "Question", "name": "What is Leafmark?", "acceptedAnswer": { "@@type": "Answer", "text": "Leafmark is a free, open-source web app to track your personal book collection. You add books by searching across six external sources or by scanning an ISBN, log your reading progress, set yearly challenges and explore your reading statistics. It runs on your own server." } },
+          { "@@type": "Question", "name": "What do I need to run Leafmark?", "acceptedAnswer": { "@@type": "Answer", "text": "A small server that runs Docker, a PostgreSQL database, a domain with HTTPS and optionally an SMTP account for passwordless sign-in links. The reference setup is Coolify; any Docker Compose host works." } },
+          { "@@type": "Question", "name": "Can the whole family use it?", "acceptedAnswer": { "@@type": "Answer", "text": "Yes. Every user has their own independent book collection. Family members can be grouped with join codes; statistics and challenges are always per user. Admins can see usage statistics but never other users' books." } },
+          { "@@type": "Question", "name": "Can I import my Goodreads library?", "acceptedAnswer": { "@@type": "Answer", "text": "Yes. Export your Goodreads library as a CSV file and import it into Leafmark. Shelves become reading status or tags, the series and author are extracted automatically, and a preview step lets you check for duplicates before the import runs." } },
+          { "@@type": "Question", "name": "Where does book data come from?", "acceptedAnswer": { "@@type": "Answer", "text": "Leafmark searches across up to six sources in one query: Google Books, Open Library, BookBrainz, Deutsche Nationalbibliothek, Big Book API and Amazon (by URL). Open Library, BookBrainz and the DNB are free and need no API key." } },
+          { "@@type": "Question", "name": "Which languages does Leafmark support?", "acceptedAnswer": { "@@type": "Answer", "text": "English, German, French, Italian, Spanish and Polish. Every user picks their own language in the settings; the server default is set with APP_LOCALE." } },
+          { "@@type": "Question", "name": "Is Leafmark free?", "acceptedAnswer": { "@@type": "Answer", "text": "Yes. Leafmark is free software under the GNU Affero General Public License v3.0. There are no licence fees, no subscriptions and no telemetry. You only pay for the server you run it on." } }
         ]
       }
     ]
@@ -83,7 +95,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./" aria-label="Leafmark home">
+    <a class="brand" href="/" aria-label="Leafmark home">
       <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect width="36" height="36" rx="9" fill="#4F46E5"/>
         <path d="M18 10v16M11 10a2 2 0 00-2 2v9a2 2 0 002 2h7V10h-7zM25 10a2 2 0 012 2v9a2 2 0 01-2 2h-7V10h7z" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
@@ -96,7 +108,8 @@
       <a href="#modules">What's included</a>
       <a href="#install">Installation</a>
       <a href="#faq">FAQ</a>
-      <a class="gh" href="https://github.com/__REPO__">GitHub</a>
+      <a href="{{ $repoUrl }}">GitHub</a>
+      <a class="gh" href="{{ route('login') }}">Sign in</a>
     </nav>
   </div>
 </header>
@@ -111,8 +124,12 @@
       <h1>Your book collection. <span>Always know what you've read.</span></h1>
       <p class="lead">Leafmark tracks your library, reading progress and yearly goals — with import from Goodreads, six book APIs and Amazon. For your whole family, on your own server.</p>
       <div class="ctas">
-        <a class="btn btn-primary" href="#install">Install Leafmark</a>
-        <a class="btn btn-ghost" href="https://github.com/__REPO__">Source code on GitHub</a>
+        @if($registrationOpen)
+        <a class="btn btn-primary" href="{{ route('register') }}">Create account</a>
+        @else
+        <a class="btn btn-primary" href="{{ route('login') }}">Sign in</a>
+        @endif
+        <a class="btn btn-ghost" href="#install">Install on your own server</a>
       </div>
       <ul class="facts">
         <li><strong>0 €</strong><span>licence fees</span></li>
@@ -262,7 +279,7 @@
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
         <h3>Six book sources</h3>
         <p>Google Books, Open Library, BookBrainz and the Deutsche Nationalbibliothek need no API key. Big Book API and Google Books gain richer data with an optional key set in the admin settings.</p>
-        <a class="more" href="https://github.com/__REPO__/wiki/B%C3%BCcher-und-Import">About import sources →</a>
+        <a class="more" href="{{ $repoUrl }}/wiki/B%C3%BCcher-und-Import">About import sources →</a>
       </article>
     </div>
   </div>
@@ -275,15 +292,15 @@
     <h2>What Leafmark covers</h2>
     <p class="intro">Every feature is described in detail in the wiki.</p>
     <div class="grid">
-      <article class="card"><h3>Books & shelves</h3><p>Add, edit, rate and review books. Grid and table views with configurable columns per shelf.</p><a class="more" href="https://github.com/__REPO__/wiki/B%C3%BCcher-und-Import">Read more →</a></article>
-      <article class="card"><h3>Reading progress</h3><p>Current page, percentage done, history chart and purchase details (date, price, format).</p><a class="more" href="https://github.com/__REPO__/wiki/Lesen-und-Statistik">Read more →</a></article>
-      <article class="card"><h3>Statistics</h3><p>Books and pages per year, year-over-year chart, top authors, language and format breakdown.</p><a class="more" href="https://github.com/__REPO__/wiki/Lesen-und-Statistik">Read more →</a></article>
-      <article class="card"><h3>Reading challenges</h3><p>Yearly goals with automatic tracking; integrated into the stats page.</p><a class="more" href="https://github.com/__REPO__/wiki/Lesen-und-Statistik">Read more →</a></article>
-      <article class="card"><h3>Tags & series</h3><p>Colour-coded tags, bulk operations and series with position ordering and a series view.</p><a class="more" href="https://github.com/__REPO__/wiki/B%C3%BCcher-und-Import">Read more →</a></article>
-      <article class="card"><h3>Import & export</h3><p>Goodreads CSV, library ZIP backup, Amazon URLs and six external book APIs.</p><a class="more" href="https://github.com/__REPO__/wiki/B%C3%BCcher-und-Import">Read more →</a></article>
-      <article class="card"><h3>Family accounts</h3><p>Individual collections, join codes, family group view.</p><a class="more" href="https://github.com/__REPO__/wiki/Anmeldung-und-Sicherheit">Read more →</a></article>
-      <article class="card"><h3>Sign-in & security</h3><p>Passkeys, single-use email links, password with mandatory TOTP 2FA and recovery codes.</p><a class="more" href="https://github.com/__REPO__/wiki/Anmeldung-und-Sicherheit">Read more →</a></article>
-      <article class="card"><h3>Administration</h3><p>User management, registration modes, SMTP and API key settings — all from the browser.</p><a class="more" href="https://github.com/__REPO__/wiki/Administration">Read more →</a></article>
+      <article class="card"><h3>Books & shelves</h3><p>Add, edit, rate and review books. Grid and table views with configurable columns per shelf.</p><a class="more" href="{{ $repoUrl }}/wiki/B%C3%BCcher-und-Import">Read more →</a></article>
+      <article class="card"><h3>Reading progress</h3><p>Current page, percentage done, history chart and purchase details (date, price, format).</p><a class="more" href="{{ $repoUrl }}/wiki/Lesen-und-Statistik">Read more →</a></article>
+      <article class="card"><h3>Statistics</h3><p>Books and pages per year, year-over-year chart, top authors, language and format breakdown.</p><a class="more" href="{{ $repoUrl }}/wiki/Lesen-und-Statistik">Read more →</a></article>
+      <article class="card"><h3>Reading challenges</h3><p>Yearly goals with automatic tracking; integrated into the stats page.</p><a class="more" href="{{ $repoUrl }}/wiki/Lesen-und-Statistik">Read more →</a></article>
+      <article class="card"><h3>Tags & series</h3><p>Colour-coded tags, bulk operations and series with position ordering and a series view.</p><a class="more" href="{{ $repoUrl }}/wiki/B%C3%BCcher-und-Import">Read more →</a></article>
+      <article class="card"><h3>Import & export</h3><p>Goodreads CSV, library ZIP backup, Amazon URLs and six external book APIs.</p><a class="more" href="{{ $repoUrl }}/wiki/B%C3%BCcher-und-Import">Read more →</a></article>
+      <article class="card"><h3>Family accounts</h3><p>Individual collections, join codes, family group view.</p><a class="more" href="{{ $repoUrl }}/wiki/Anmeldung-und-Sicherheit">Read more →</a></article>
+      <article class="card"><h3>Sign-in & security</h3><p>Passkeys, single-use email links, password with mandatory TOTP 2FA and recovery codes.</p><a class="more" href="{{ $repoUrl }}/wiki/Anmeldung-und-Sicherheit">Read more →</a></article>
+      <article class="card"><h3>Administration</h3><p>User management, registration modes, SMTP and API key settings — all from the browser.</p><a class="more" href="{{ $repoUrl }}/wiki/Administration">Read more →</a></article>
     </div>
   </div>
 </section>
@@ -299,7 +316,7 @@
       <li><h3>Deploy the image</h3><p>Start the Leafmark image with its environment variables using <code>deploy/docker-compose.coolify.yml</code>. Set the domain, the app key and the database credentials.</p></li>
       <li><h3>Register &amp; start reading</h3><p>Open your domain. The first registered account becomes the admin. Search for a book, add it and start tracking.</p></li>
     </ol>
-    <p style="margin-top: 28px;"><a class="btn btn-primary" href="https://github.com/__REPO__/wiki/Installation-und-Betrieb">Step-by-step installation guide</a></p>
+    <p style="margin-top: 28px;"><a class="btn btn-primary" href="{{ $repoUrl }}/wiki/Installation-und-Betrieb">Step-by-step installation guide</a></p>
   </div>
 </section>
 
@@ -324,10 +341,10 @@
   <div class="wrap">
     <span>Leafmark · open source under AGPL-3.0</span>
     <nav aria-label="Footer">
-      <a href="https://github.com/__REPO__">GitHub</a>
-      <a href="https://github.com/__REPO__/wiki">Wiki</a>
-      <a href="https://github.com/__REPO__/issues">Issues</a>
-      <a href="https://github.com/__REPO__/blob/main/LICENSE">License</a>
+      <a href="{{ $repoUrl }}">GitHub</a>
+      <a href="{{ $repoUrl }}/wiki">Wiki</a>
+      <a href="{{ $repoUrl }}/issues">Issues</a>
+      <a href="{{ $repoUrl }}/blob/main/LICENSE">License</a>
     </nav>
   </div>
 </footer>
