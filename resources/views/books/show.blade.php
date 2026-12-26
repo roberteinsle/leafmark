@@ -48,9 +48,9 @@
                 </div>
                 @endif
             </div>
-            <div class="p-8 flex-1">
-                <div class="flex justify-between items-start">
-                    <div>
+            <div class="p-8 flex-1 min-w-0">
+                <div class="flex flex-col-reverse lg:flex-row lg:justify-between lg:items-start gap-3">
+                    <div class="min-w-0 break-words">
                         <h1 class="text-3xl font-bold text-gray-900">{{ $book->title }}</h1>
                         @if($book->series)
                         <p class="text-lg text-indigo-600 mt-1">
@@ -69,19 +69,44 @@
                         </p>
                         @endif
                     </div>
-                    <div class="flex space-x-2">
+                    <div class="flex flex-shrink-0 justify-end space-x-2">
                         <a href="{{ route('books.edit', $book) }}" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg">
                             {{ __('app.books.edit') }}
                         </a>
                         <form method="POST" action="{{ route('books.destroy', $book) }}" onsubmit="return confirm('{{ __('app.books.delete_confirm') }}')">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg">
+                            <button type="submit" class="text-gray-500 hover:text-red-700 hover:underline px-3 py-2 rounded-lg">
                                 {{ __('app.books.delete') }}
                             </button>
                         </form>
                     </div>
                 </div>
+
+                @if($book->status === 'currently_reading' && $book->page_count)
+                <!-- Reading Progress -->
+                <section class="mt-6 bg-indigo-50 rounded-lg p-4 sm:p-5" aria-labelledby="reading-progress-heading">
+                    <h2 id="reading-progress-heading" class="text-sm font-medium text-gray-700">{{ __('app.books.tab_progress') }}</h2>
+                    <div class="mt-1 flex flex-wrap items-baseline justify-between gap-x-4">
+                        <span class="text-4xl font-bold text-indigo-700">{{ $book->reading_progress }}%</span>
+                        <span class="text-gray-700">{{ $book->current_page }}/{{ $book->page_count }} {{ __('app.books.pages') }}</span>
+                    </div>
+                    <div class="mt-3 w-full bg-indigo-200 rounded-full h-3 overflow-hidden" aria-hidden="true">
+                        <div class="bg-indigo-600 h-3 rounded-full" style="width: {{ $book->reading_progress }}%"></div>
+                    </div>
+                    <form method="POST" action="{{ route('books.progress', $book) }}" class="mt-4">
+                        @csrf
+                        @method('PATCH')
+                        <label for="current_page" class="block text-sm font-medium text-gray-700 mb-2">{{ __('app.books.current_page_label') }}</label>
+                        <div class="flex gap-3">
+                            <input type="number" inputmode="numeric" id="current_page" name="current_page" value="{{ $book->current_page }}" min="0" max="{{ $book->page_count }}" required class="block w-full min-w-0 flex-1 h-12 px-3 text-lg bg-white border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500">
+                            <button type="submit" class="h-12 bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-5 rounded-lg">
+                                {{ __('app.books.update') }}
+                            </button>
+                        </div>
+                    </form>
+                </section>
+                @endif
 
                 <div class="mt-6">
                     <form method="POST" action="{{ route('books.status', $book) }}">
@@ -351,28 +376,6 @@
                     <!-- Progress Tab -->
                     @if($book->status === 'currently_reading' && $book->page_count)
                     <div x-show="activeTab === 'progress'" class="mt-6">
-                        <form method="POST" action="{{ route('books.progress', $book) }}" class="flex items-end space-x-4">
-                            @csrf
-                            @method('PATCH')
-                            <div class="flex-1">
-                                <label class="block text-sm font-medium text-gray-700 mb-2">{{ __('app.books.current_page_label') }}</label>
-                                <input type="number" name="current_page" value="{{ $book->current_page }}" min="0" max="{{ $book->page_count }}" class="block w-full px-3 py-2 border border-gray-300 rounded-md">
-                            </div>
-                            <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg">
-                                {{ __('app.books.update') }}
-                            </button>
-                        </form>
-
-                        <div class="mt-4">
-                            <div class="flex justify-between text-sm text-gray-600 mb-1">
-                                <span>{{ __('app.books.progress') }}</span>
-                                <span>{{ $book->reading_progress }}% ({{ $book->current_page }}/{{ $book->page_count }} {{ __('app.books.pages') }})</span>
-                            </div>
-                            <div class="w-full bg-gray-200 rounded-full h-3">
-                                <div class="bg-indigo-600 h-3 rounded-full transition-all duration-300" style="width: {{ $book->reading_progress }}%"></div>
-                            </div>
-                        </div>
-
                         @if($book->progressHistory->isNotEmpty())
                         <!-- Progress Bar Chart -->
                         <div class="mt-8">
