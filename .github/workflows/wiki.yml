@@ -1,0 +1,42 @@
+# .github/workflows/wiki.yml
+# Erzeugt das GitHub-Wiki aus handbuch/, sobald sich dort auf main etwas ändert.
+name: Wiki
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'handbuch/**'
+      - 'scripts/build-wiki.py'
+      - '.github/workflows/wiki.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write   # nötig für den Push nach <repo>.wiki.git
+
+# Läufe nacheinander, damit sich zwei Pushes ins Wiki nicht überholen
+concurrency:
+  group: wiki
+
+jobs:
+  wiki:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # Das Skript klont das Wiki in ein eigenes Verzeichnis, deshalb globale Anmeldung
+      - name: Git einrichten
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Wiki aktualisieren
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/build-wiki.py --push
