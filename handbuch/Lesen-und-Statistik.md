@@ -14,11 +14,11 @@ Die Liste **Alle** zeigt aktuell gelesene Bücher zuerst, solange keine andere S
 
 ## Lesefortschritt
 
-Bei Büchern mit dem Status **Lese ich gerade** steht der Fortschritt auf der Buchseite direkt unter dem Titel. Dort trägst du die aktuelle Seite ein, und Leafmark berechnet daraus den Fortschritt in Prozent (dafür braucht das Buch eine Seitenzahl). Jeder Eintrag landet im Verlauf. Grafik und Verlauf findest du weiter unten im Reiter **Lesefortschritt**, einzelne Einträge lassen sich dort wieder löschen.
+Bei Büchern mit dem Status **Lese ich gerade** steht der Fortschritt auf der Buchseite direkt unter dem Titel. Dort trägst du die aktuelle Seite ein, und Leafmark berechnet daraus den Fortschritt in Prozent (dafür braucht das Buch eine Seitenzahl). Jeder Eintrag landet im Verlauf. Grafik (die letzten zehn Einträge) und Verlauf findest du weiter unten im Reiter **Lesefortschritt**, einzelne Einträge lassen sich dort wieder löschen.
 
 ## Bewertung und Rezension
 
-Bewertung und Rezension stehen auf der Buchseite. Die Durchschnittsbewertung erscheint in der Statistik.
+Bewertung (1 bis 5 Sterne) und Rezension stehen auf der Buchseite. Die Durchschnittsbewertung erscheint in der Statistik.
 
 ## Tags
 

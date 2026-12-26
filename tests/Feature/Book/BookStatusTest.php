@@ -149,4 +149,35 @@ class BookStatusTest extends TestCase
             ->assertOk()
             ->assertDontSee('name="current_page"', false);
     }
+
+    public function test_rating_stars_go_up_to_five(): void
+    {
+        $user = $this->actingAsUser();
+        $book = Book::factory()->create(['user_id' => $user->id]);
+
+        $this->get("/books/{$book->added_at->timestamp}")
+            ->assertOk()
+            ->assertSeeInOrder(['rating = 1"', 'rating = 2"', 'rating = 3"', 'rating = 4"', 'rating = 5"'], false);
+    }
+
+    public function test_progress_chart_shows_the_latest_ten_entries_in_order(): void
+    {
+        $user = $this->actingAsUser();
+        $book = Book::factory()->create([
+            'user_id' => $user->id,
+            'status' => 'currently_reading',
+            'page_count' => 300,
+        ]);
+        foreach (range(1, 12) as $day) {
+            $book->progressHistory()->create([
+                'page_number' => $day * 10,
+                'recorded_at' => now()->subDays(20 - $day),
+            ]);
+        }
+
+        $content = $this->get("/books/{$book->added_at->timestamp}")->assertOk()->getContent();
+
+        preg_match_all('/data-progress-bar="(\d+)"/', $content, $bars);
+        $this->assertSame(array_map(fn ($day) => (string) ($day * 10), range(3, 12)), $bars[1]);
+    }
 }

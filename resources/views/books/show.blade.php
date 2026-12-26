@@ -217,11 +217,15 @@
                                     <div class="flex items-center gap-1">
                                         @for($i = 1; $i <= 5; $i++)
                                         <button type="button"
-                                                @click="rating = {{ $i * 0.5 }}"
-                                                class="focus:outline-none transition-transform hover:scale-110">
-                                            <svg :class="rating >= {{ $i * 0.5 }} ? 'text-yellow-400' : 'text-gray-300'"
-                                                 class="w-8 h-8 fill-current"
-                                                 viewBox="0 0 24 24">
+                                                @click="rating = {{ $i }}"
+                                                aria-label="{{ $i }} {{ __('app.books.stars') }}"
+                                                class="relative focus:outline-none transition-transform hover:scale-110">
+                                            <svg class="w-8 h-8 fill-current text-gray-300" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                            </svg>
+                                            <!-- Yellow star on top, clipped so that half ratings show half a star -->
+                                            <svg class="absolute inset-0 w-8 h-8 fill-current text-yellow-400" viewBox="0 0 24 24" aria-hidden="true"
+                                                 :style="{ clipPath: `inset(0 ${100 - Math.min(1, Math.max(0, rating - {{ $i - 1 }})) * 100}% 0 0)` }">
                                                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
                                             </svg>
                                         </button>
@@ -384,25 +388,28 @@
                                 <div class="flex items-end justify-between h-64 gap-2">
                                     @php
                                         $maxPage = $book->page_count;
-                                        $history = $book->progressHistory->sortBy('recorded_at')->take(10);
+                                        // progressHistory is newest first: latest ten entries, shown oldest to newest
+                                        $history = $book->progressHistory->take(10)->reverse();
                                     @endphp
                                     @foreach($history as $index => $entry)
                                     @php
-                                        $heightPercent = ($entry->page_number / $maxPage) * 100;
+                                        $heightPercent = min(100, ($entry->page_number / $maxPage) * 100);
                                     @endphp
-                                    <div class="flex-1 flex flex-col items-center group relative">
-                                        <div class="w-full bg-indigo-500 rounded-t transition-all duration-300 hover:bg-indigo-600"
-                                             style="height: {{ $heightPercent }}%"
-                                             title="{{ __('app.books.page') }} {{ $entry->page_number }} - {{ $entry->recorded_at->format('M d, Y') }}">
+                                    <div class="flex-1 min-w-0 h-full flex flex-col items-center">
+                                        <div class="flex-1 w-full flex items-end">
+                                            <div class="relative group w-full bg-indigo-500 rounded-t transition-colors hover:bg-indigo-600"
+                                                 style="height: {{ $heightPercent }}%; min-height: 2px"
+                                                 data-progress-bar="{{ $entry->page_number }}">
+                                                <!-- Tooltip -->
+                                                <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block bg-gray-900 text-white text-xs rounded py-1 px-2 whitespace-nowrap z-10">
+                                                    <div>{{ __('app.books.page') }} {{ $entry->page_number }}</div>
+                                                    <div>{{ $entry->recorded_at->format('M d, H:i') }}</div>
+                                                </div>
+                                            </div>
                                         </div>
-                                        <!-- Tooltip -->
-                                        <div class="absolute bottom-full mb-2 hidden group-hover:block bg-gray-900 text-white text-xs rounded py-1 px-2 whitespace-nowrap z-10">
-                                            <div>{{ __('app.books.page') }} {{ $entry->page_number }}</div>
-                                            <div>{{ $entry->recorded_at->format('M d, H:i') }}</div>
+                                        <div class="h-12 flex items-center justify-center">
+                                            <span class="text-xs text-gray-500 whitespace-nowrap transform -rotate-45">{{ $entry->recorded_at->format('M d') }}</span>
                                         </div>
-                                        <span class="text-xs text-gray-500 mt-2 transform -rotate-45 origin-top-left">
-                                            {{ $entry->recorded_at->format('M d') }}
-                                        </span>
                                     </div>
                                     @endforeach
                                 </div>
