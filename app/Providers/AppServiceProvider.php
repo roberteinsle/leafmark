@@ -51,6 +51,10 @@ class AppServiceProvider extends ServiceProvider
 
         RateLimiter::for('register', fn (Request $request) => Limit::perHour(10)->by($request->ip()));
 
+        // E-Mail-Bestätigung: eigenes Limit, damit sie nicht das der Anmeldung verbraucht.
+        // Die Zahl der Mails je Konto begrenzt EmailVerificationService.
+        RateLimiter::for('verify-email', fn (Request $request) => Limit::perMinute(20)->by($request->ip()));
+
         // Externe Buch-APIs (Google Books, Open Library, BookBrainz, Big Book, Amazon):
         // begrenzt Kosten und schützt die API-Kontingente der Instanz.
         RateLimiter::for('external-api', fn (Request $request) => [

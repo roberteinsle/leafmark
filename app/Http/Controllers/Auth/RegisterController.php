@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Models\SystemSetting;
+use App\Services\EmailVerificationService;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -25,7 +26,7 @@ class RegisterController extends Controller
         return view('auth.register');
     }
 
-    public function register(Request $request): RedirectResponse
+    public function register(Request $request, EmailVerificationService $verification): RedirectResponse
     {
         // Check if registration is enabled
         if (!SystemSetting::isRegistrationEnabled()) {
@@ -70,14 +71,18 @@ class RegisterController extends Controller
         $adminEmail = config('app.admin_email');
         $isAdminEmail = !empty($adminEmail) && $request->email === $adminEmail;
 
-        // User becomes admin if: first user OR email matches ADMIN_EMAIL
-        $isAdmin = $isFirstUser || $isAdminEmail;
+        // Without SMTP nobody could confirm an address, so it counts as verified
+        $needsVerification = $verification->isRequired();
+
+        // User becomes admin if: first user OR email matches ADMIN_EMAIL.
+        // If the address must be confirmed, ADMIN_EMAIL applies after that (EmailVerificationService::confirm)
+        $isAdmin = $isFirstUser || ($isAdminEmail && !$needsVerification);
 
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'email_verified_at' => now(), // Auto-verify email
+            'email_verified_at' => $needsVerification ? null : now(),
             'is_admin' => $isAdmin,
             'preferred_language' => config('app.locale', 'en'), // Set default language from APP_LOCALE
         ]);
@@ -86,6 +91,13 @@ class RegisterController extends Controller
 
         // Log in the user automatically
         Auth::login($user);
+
+        if ($needsVerification) {
+            $sent = $verification->send($user);
+
+            return redirect()->route('verification.notice')
+                ->with($sent ? [] : ['error' => __('app.verify_email.send_failed')]);
+        }
 
         return redirect()->route('books.index')->with('success', 'Welcome to Leafmark!');
     }

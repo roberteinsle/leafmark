@@ -5,7 +5,7 @@ Admins erreichen den Bereich über das Nutzermenü oben rechts → **Admin**.
 ## Wer ist Admin?
 
 - Der **erste Nutzer**, der sich registriert, wird automatisch Admin.
-- Ebenso, wer sich mit der Adresse aus `ADMIN_EMAIL` registriert (siehe [Installation und Betrieb](Installation-und-Betrieb.md)).
+- Ebenso, wer sich mit der Adresse aus `ADMIN_EMAIL` registriert, bei eingerichtetem SMTP erst nach Bestätigung der Adresse (siehe [Installation und Betrieb](Installation-und-Betrieb.md)).
 - Weitere Admins ernennt ein Admin unter **Nutzer**.
 
 Admins sehen alle Nutzer, aber nicht deren Bücher.
@@ -55,7 +55,9 @@ Google Books, Big Book und E-Mail-Versand stehen nur in der Datenschutzerklärun
 
 ### E-Mail (SMTP)
 
-Nötig für Anmeldelinks per E-Mail. Ohne SMTP melden sich Nutzer mit Passkey oder Passwort + Zwei-Faktor an.
+Nötig für Anmeldelinks per E-Mail und für die Bestätigung von E-Mail-Adressen. Ohne SMTP melden sich Nutzer mit Passkey oder Passwort + Zwei-Faktor an, und jede Adresse gilt ohne Prüfung als bestätigt.
+
+Mit SMTP können neue Nutzer Leafmark erst benutzen, wenn sie ihre Adresse bestätigt haben (siehe [Anmeldung und Sicherheit](Anmeldung-und-Sicherheit.md#e-mail-adresse-bestätigen)). Bestehende Konten bleiben bestätigt. Funktioniert der Versand nicht, kommt niemand Neues hinein, deshalb nach jeder Änderung eine Testmail senden. Nie bestätigte Konten erkennst du unter **Nutzer** am gelben Warnzeichen und kannst sie dort löschen.
 
 | Feld | Hinweis |
 |---|---|

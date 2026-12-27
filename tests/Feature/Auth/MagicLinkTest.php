@@ -54,7 +54,7 @@ class MagicLinkTest extends TestCase
 
     public function test_full_flow_signs_user_in(): void
     {
-        $user = $this->createUser(['email_verified_at' => null]);
+        $user = $this->createUser();
         $url = $this->requestLinkFor($user->email);
 
         // GET aus der Mail zeigt nur die Bestätigungsseite und löst das Token noch nicht ein
@@ -68,7 +68,6 @@ class MagicLinkTest extends TestCase
 
         $this->assertAuthenticatedAs($user);
         $this->get(route('settings.security'))->assertOk()->assertSee(__('app.passkeys.offer_title'));
-        $this->assertNotNull($user->fresh()->email_verified_at);
         $this->assertNotNull($user->fresh()->last_login_at);
     }
 

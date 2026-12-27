@@ -833,6 +833,25 @@ return [
     ],
 
     // Magic link sign-in
+    'verify_email' => [
+        'title' => 'Confirm your email address',
+        'intro' => 'We\'ve sent a link to :email. Open it to finish setting up your account.',
+        'hint' => 'The link is valid for 60 minutes. No email? Check your spam folder. If the address is wrong, sign out and register again.',
+        'resend_button' => 'Send link again',
+        'resent' => 'We\'ve sent you a new link.',
+        'send_failed' => 'The email could not be sent. Please try again later.',
+        'change_sent' => 'Your changes are saved. We\'ve sent a link to :email. The new address applies once you confirm it.',
+        'confirm_title' => 'Confirm email address',
+        'confirm_intro' => 'Do you want to use :email for your Leafmark account? Only confirm if you requested this yourself.',
+        'confirm_button' => 'Confirm address',
+        'confirmed' => 'Your email address is confirmed.',
+        'invalid' => 'This confirmation link is invalid, expired or already used.',
+        'email_subject' => 'Confirm your email address for Leafmark',
+        'email_intro' => 'The address :email was entered for a Leafmark account. Click the button to confirm it.',
+        'email_button' => 'Confirm address',
+        'email_expiry' => 'The link is valid for :minutes minutes and works only once.',
+        'email_ignore' => 'If this wasn\'t you, please ignore this email. The address will then not be confirmed.',
+    ],
     'magic_link' => [
         'title' => 'Sign in with email link',
         'intro' => 'Enter your email address. We\'ll send you a link that signs you in without a password.',

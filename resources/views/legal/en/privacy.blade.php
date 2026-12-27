@@ -62,7 +62,7 @@
 
 @if($usesMail)
 <h2>7. Emails</h2>
-<p>The application only sends an email when you request a sign-in link. Our email provider then processes your email address and the content of the message.@if($legal['legal_mail_provider'] !== '') Provider:@endif</p>
+<p>The application only sends emails to confirm your email address when you register or change it, and when you request a sign-in link. Our email provider then processes your email address and the content of the message.@if($legal['legal_mail_provider'] !== '') Provider:@endif</p>
 @if($legal['legal_mail_provider'] !== '')
 <p>@include('legal.partials.value', ['value' => $legal['legal_mail_provider']])</p>
 @endif

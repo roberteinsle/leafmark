@@ -62,7 +62,7 @@
 
 @if($usesMail)
 <h2>7. E-Mails</h2>
-<p>Die Anwendung verschickt E-Mails nur, wenn du einen Anmeldelink anforderst. Dabei verarbeitet unser E-Mail-Anbieter deine E-Mail-Adresse und den Inhalt der Nachricht.@if($legal['legal_mail_provider'] !== '') Anbieter:@endif</p>
+<p>Die Anwendung verschickt E-Mails nur, um deine E-Mail-Adresse bei der Registrierung oder bei einer Änderung zu bestätigen, und wenn du einen Anmeldelink anforderst. Dabei verarbeitet unser E-Mail-Anbieter deine E-Mail-Adresse und den Inhalt der Nachricht.@if($legal['legal_mail_provider'] !== '') Anbieter:@endif</p>
 @if($legal['legal_mail_provider'] !== '')
 <p>@include('legal.partials.value', ['value' => $legal['legal_mail_provider']])</p>
 @endif

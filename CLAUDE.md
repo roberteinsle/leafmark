@@ -74,13 +74,15 @@ Follows the owner's deployment standard: **Coolify never builds.**
 2. **Magic link:** `MagicLinkController` + `LoginToken` (SHA-256 hashed, 15 min, single use, uniform response). Only available when SMTP is enabled. The GET from the email shows a confirm page and the POST consumes the token, so mail scanners can't burn it. The first magic-link login offers passkey setup once (`users.passkey_prompted_at`).
 3. **Password + mandatory TOTP 2FA:** `LoginController` only validates the password and stores `login.id` in the session. `TwoFactorLoginController` then shows the challenge, or forces 2FA setup when none is configured. `TwoFactorService` wraps google2fa (replay-protected via cache) and the recovery codes. Admins can reset 2FA.
 
+**Email confirmation** (`EmailVerificationService`, `EmailVerificationController`): only active when SMTP is enabled; without SMTP new accounts count as verified. The link carries an encrypted token (purpose, user, old and new address, 60 min) instead of a table row, and ends on a confirm page like the magic link. The app's own `verified` middleware (`EnsureEmailIsVerified`) guards all signed-in routes; put new ones into that group. Changing the address in the settings only takes effect after confirmation. Unverified accounts get the confirmation mail instead of a magic link, so nobody can prepare an account for someone else's address. `User` deliberately does not implement `MustVerifyEmail`, which would send Laravel's own mail as well.
+
 All logins set `last_login_at` through a `Login` event listener in `AppServiceProvider`. Settings → "Sign-in & security" (`SecuritySettingsController`, `/settings/security`) manages passkeys and 2FA.
 
-First registered user, or the user whose email matches `ADMIN_EMAIL`, becomes admin (`RegisterController`). Registration modes (open / domain / code) come from `SystemSetting`.
+First registered user, or the user whose email matches `ADMIN_EMAIL`, becomes admin (`RegisterController`; with SMTP, `ADMIN_EMAIL` applies once the address is confirmed). Registration modes (open / domain / code) come from `SystemSetting`.
 
 ### Rate limiting
 
-Named limiters live in `AppServiceProvider::configureRateLimiting()`: `login` (password, magic link, 2FA, confirm), `register`, `external-api` (30/min and 500/day per user, applied in `BookController::middleware()` to every action that calls external book APIs or Amazon), and `expensive` (imports and exports). New endpoints that are costly or call external services need one of these.
+Named limiters live in `AppServiceProvider::configureRateLimiting()`: `login` (password, magic link, 2FA, confirm), `register`, `verify-email` (email confirmation; mails per account are limited in `EmailVerificationService`), `external-api` (30/min and 500/day per user, applied in `BookController::middleware()` to every action that calls external book APIs or Amazon), and `expensive` (imports and exports). New endpoints that are costly or call external services need one of these.
 
 ### Data model
 

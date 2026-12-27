@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\EmailVerificationService;
 use App\Services\LanguageService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -10,7 +11,8 @@ use Illuminate\View\View;
 class UserSettingsController extends Controller
 {
     public function __construct(
-        private LanguageService $languageService
+        private LanguageService $languageService,
+        private EmailVerificationService $verification
     ) {}
 
     public function edit(): View
@@ -54,7 +56,20 @@ class UserSettingsController extends Controller
         // Remove current_password from validated data (we don't want to save it)
         unset($validated['current_password']);
 
+        // A new address only applies once it has been confirmed
+        $newEmail = null;
+        if ($validated['email'] !== auth()->user()->email && $this->verification->isRequired()) {
+            $newEmail = $validated['email'];
+            unset($validated['email']);
+        }
+
         auth()->user()->update($validated);
+
+        if ($newEmail !== null) {
+            return $this->verification->send(auth()->user(), $newEmail)
+                ? redirect()->route('settings.edit')->with('success', __('app.verify_email.change_sent', ['email' => $newEmail]))
+                : redirect()->route('settings.edit')->withErrors(['email' => __('app.verify_email.send_failed')])->withInput($request->only('email'));
+        }
 
         return redirect()->route('settings.edit')
             ->with('success', 'Settings updated successfully!');

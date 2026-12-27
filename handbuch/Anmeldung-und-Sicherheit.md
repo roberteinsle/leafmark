@@ -6,6 +6,17 @@ Leafmark bietet drei Wege zur Anmeldung, in dieser Reihenfolge:
 2. **E-Mail-Link**: ein Anmeldelink per Mail, nur wenn die Instanz E-Mails versenden kann
 3. **Passwort**, immer zusammen mit einem Zwei-Faktor-Code
 
+## E-Mail-Adresse bestätigen
+
+Kann die Instanz E-Mails versenden, muss jeder neue Nutzer seine Adresse bestätigen, bevor er Leafmark benutzen kann:
+
+1. Nach der Registrierung kommt eine Mail mit einem Link, der **60 Minuten** gültig ist.
+2. Link öffnen (auch auf einem anderen Gerät) und **Adresse bestätigen** wählen.
+
+Kam nichts an, schickt **Link erneut senden** eine neue Mail (höchstens 5 pro Stunde). Bei einem Tippfehler in der Adresse abmelden und neu registrieren.
+
+Wer seine Adresse unter **Einstellungen** ändert, bekommt den Link an die neue Adresse. Bis zur Bestätigung gilt die alte weiter.
+
 ## Passkeys
 
 Ein Passkey ersetzt das Passwort. Er liegt auf deinem Gerät (oder in deinem Passwortmanager) und kann nicht abgefischt werden.
@@ -26,7 +37,7 @@ Steht nur zur Verfügung, wenn ein Admin SMTP eingerichtet hat (siehe [Administr
 2. Die Mail enthält einen Link, der **15 Minuten** gültig ist und **nur einmal** funktioniert. Ein neuer Link macht ältere ungültig.
 3. Der Link öffnet eine Bestätigungsseite; erst der Klick auf **Jetzt anmelden** meldet an. So können Link-Scanner in Mailprogrammen den Link nicht verbrauchen.
 
-Die Antwort auf die Anfrage ist immer gleich, egal ob es die Adresse gibt. Nach der ersten Anmeldung per E-Mail-Link bietet Leafmark einmalig an, einen Passkey einzurichten.
+Die Antwort auf die Anfrage ist immer gleich, egal ob es die Adresse gibt. Ist die Adresse des Kontos noch nicht bestätigt, kommt statt des Anmeldelinks der Bestätigungslink. Nach der ersten Anmeldung per E-Mail-Link bietet Leafmark einmalig an, einen Passkey einzurichten.
 
 ## Passwort mit Zwei-Faktor
 
