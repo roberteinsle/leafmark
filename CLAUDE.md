@@ -66,7 +66,7 @@ Follows the owner's deployment standard: **Coolify never builds.**
 
 `/impressum` and `/datenschutz` (`LegalController`, views in `resources/views/legal/{de,en}/`). Operator details come only from Admin → System Settings (`SystemSetting::LEGAL_KEYS`), never from the repository. Until `legal_published` is set, only admins see the pages (preview) and no links appear. The long texts exist in German (authoritative) and English only (exception to the i18n rule); other languages get English.
 
-**The privacy policy describes what the code does.** Any change to stored personal data, cookies, logs, external services or what other users can see must update both language versions in the same commit. Requests to external services never contain user data (no name, email or IP).
+**The privacy policy describes what the code does.** Any change to stored personal data, cookies, logs, external services or what other users can see must update both language versions in the same commit. Cloudflare Web Analytics is injected outside the app, so its section depends on the operator's checkbox (`legal_cloudflare_analytics`, default off). Requests to external services never contain user data (no name, email or IP).
 
 ### Authentication (order of preference)
 

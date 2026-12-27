@@ -734,6 +734,8 @@ return [
         'legal_hosting_help' => 'Nazwa i adres firmy, która prowadzi serwer. Jeśli serwer stoi u Ciebie w domu, napisz to.',
         'legal_mail_provider' => 'Dostawca poczty',
         'legal_mail_provider_help' => 'Nazwa i adres dostawcy SMTP. Widoczne tylko przy włączonej wysyłce e-maili.',
+        'legal_cloudflare_analytics' => 'Cloudflare Web Analytics jest aktywne, z wyłączeniem odwiedzających z UE',
+        'legal_cloudflare_analytics_help' => 'Dodaje sekcję do polityki prywatności. Same statystyki włączasz lub wyłączasz w Cloudflare. Wybierz tam „Enable, excluding visitor data in the EU”: w przeciwnym razie prawdopodobnie potrzebny jest baner zgody, którego Leafmark nie ma.',
         'legal_published' => 'Opublikuj obie strony',
         'legal_published_help' => 'Dodaje linki w stopce, na stronie głównej i przy rejestracji. Do tego czasu strony widzą tylko administratorzy.',
         'legal_preview_imprint' => 'Podgląd noty prawnej',

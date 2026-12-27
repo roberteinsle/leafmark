@@ -131,6 +131,15 @@ class SystemSetting extends Model
     }
 
     /**
+     * The privacy policy mentions Cloudflare Web Analytics only if the operator says it is active.
+     * Leafmark itself cannot tell: Cloudflare injects the script outside the application.
+     */
+    public static function usesCloudflareAnalytics(): bool
+    {
+        return static::get('legal_cloudflare_analytics', 'false') === 'true';
+    }
+
+    /**
      * @return array<string, string> all LEGAL_KEYS, empty string when not set
      */
     public static function getLegalDetails(): array

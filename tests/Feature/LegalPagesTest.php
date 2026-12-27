@@ -139,6 +139,23 @@ class LegalPagesTest extends TestCase
         }
     }
 
+    public function test_cloudflare_analytics_is_only_mentioned_when_the_operator_says_so(): void
+    {
+        $this->publish();
+
+        $this->get('/datenschutz?lang=de')->assertSee('keine Analyse-Dienste')->assertDontSee('Cloudflare');
+        $this->get('/datenschutz?lang=en')->assertSee('no analytics service')->assertDontSee('Cloudflare');
+
+        $this->actingAsAdmin();
+        $this->patch(route('admin.settings.legal'), $this->payload(['legal_cloudflare_analytics' => '1']))->assertSessionHasNoErrors();
+
+        $this->get('/datenschutz?lang=de')->assertDontSee('keine Analyse-Dienste')->assertSee('Cloudflare Web Analytics');
+        $this->get('/datenschutz?lang=en')->assertDontSee('no analytics service')->assertSee('Cloudflare Web Analytics');
+
+        $this->patch(route('admin.settings.legal'), $this->payload(['legal_cloudflare_analytics' => '0']));
+        $this->assertFalse(SystemSetting::usesCloudflareAnalytics());
+    }
+
     public function test_all_languages_have_the_same_legal_keys(): void
     {
         $keys = fn ($locale, $group) => collect(array_keys(trans("app.$group", [], $locale)))

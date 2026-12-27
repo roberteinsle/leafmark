@@ -1,7 +1,7 @@
 {{-- Translation of legal/de/privacy.blade.php. Keep both in step with each other and with the code. --}}
 <h1>Privacy policy</h1>
 <p>Last updated: December 2026. This is a translation; the <a href="{{ route('legal.privacy', ['lang' => 'de']) }}" hreflang="de">German version</a> is authoritative.</p>
-<p>Leafmark is a web app for managing your books and reading progress. This page explains which personal data it processes. There is no advertising, no analytics service and no tracking.</p>
+<p>Leafmark is a web app for managing your books and reading progress. This page explains which personal data it processes. @if($usesCloudflareAnalytics)There is no advertising and no tracking of individuals, only visitor statistics without cookies (section 2).@else There is no advertising, no analytics service and no tracking.@endif</p>
 
 <h2>1. Controller</h2>
 @include('legal.partials.operator')
@@ -12,6 +12,13 @@
 <p>With every request, the server processes data that is technically necessary: IP address, date and time, requested address, status code, amount of data transferred, previously visited page and browser details. The application also logs errors and individual actions such as deleting a book, in some cases with the internal number of your account. The logs serve the secure and stable operation of the application. They are not used to follow your behaviour and are continuously overwritten once they reach their maximum size.</p>
 <p>To prevent abuse, the application limits the number of sign-in and registration attempts. For this it briefly stores a counter derived from the IP address and, where applicable, the email address.</p>
 <p>The legal basis is Art. 6(1)(f) GDPR. The legitimate interest is the secure operation of the application.</p>
+
+@if($usesCloudflareAnalytics)
+<h3>Visitor statistics</h3>
+<p>This website uses Cloudflare Web Analytics by Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA. <strong>The statistics are switched off for visitors from the EU: the script is not loaded for them.</strong></p>
+<p>For all other visitors, a script records which page was opened, which page the visit came from, how fast the page loaded and which browser and operating system were used. The IP address is transmitted in the process but, according to Cloudflare, not stored. The script sets no cookies, stores nothing in the browser and does not recognise individuals. Cloudflare makes the reports available for up to six months.</p>
+<p>The statistics help to make the website faster and more reliable. This is the legitimate interest under Art. 6(1)(f) GDPR. Cloudflare is certified under the EU-US Data Privacy Framework (Art. 45 GDPR).</p>
+@endif
 
 <h2>3. Account and sign-in</h2>
 <p>For your account, the application stores:</p>

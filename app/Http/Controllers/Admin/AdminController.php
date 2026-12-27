@@ -178,6 +178,7 @@ class AdminController extends Controller
         ) + [
             'legal' => SystemSetting::getLegalDetails(),
             'legalPublished' => SystemSetting::areLegalPagesPublished(),
+            'cloudflareAnalytics' => SystemSetting::usesCloudflareAnalytics(),
         ]);
     }
 
@@ -211,6 +212,7 @@ class AdminController extends Controller
     {
         $validated = $request->validate([
             'legal_published' => ['nullable', 'boolean'],
+            'legal_cloudflare_analytics' => ['nullable', 'boolean'],
             'legal_name' => ['required_if_accepted:legal_published', 'nullable', 'string', 'max:255'],
             'legal_address' => ['required_if_accepted:legal_published', 'nullable', 'string', 'max:500'],
             'legal_email' => ['required_if_accepted:legal_published', 'nullable', 'email', 'max:255'],
@@ -223,6 +225,7 @@ class AdminController extends Controller
         foreach (SystemSetting::LEGAL_KEYS as $key) {
             SystemSetting::set($key, trim((string) ($validated[$key] ?? '')));
         }
+        SystemSetting::set('legal_cloudflare_analytics', $request->boolean('legal_cloudflare_analytics') ? 'true' : 'false');
         SystemSetting::set('legal_published', $request->boolean('legal_published') ? 'true' : 'false');
 
         return redirect()->route('admin.settings')->with('success', __('app.admin.legal_saved'));

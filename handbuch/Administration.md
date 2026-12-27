@@ -45,10 +45,13 @@ Nötig, sobald andere Personen die Instanz nutzen können. Leafmark bringt Textv
 | Weitere Angaben | nein | z. B. Umsatzsteuer-ID, Registernummer |
 | Hosting-Anbieter | ja | Name und Anschrift; mit dem Anbieter einen Vertrag zur Auftragsverarbeitung (AVV) schließen |
 | E-Mail-Anbieter | nein | erscheint nur bei aktivem SMTP; auch hier ist ein AVV nötig |
+| Cloudflare Web Analytics ist aktiv | nein | ergänzt den Abschnitt „Besucherstatistik“, siehe unten |
 
 Veröffentlicht erscheinen die Seiten unter `/impressum` und `/datenschutz`, verlinkt in der Fußzeile, auf der Startseite und im Registrierungsformular. Vorher sehen sie nur Admins. Suchmaschinen werden gebeten, sie nicht aufzunehmen.
 
-Google Books, Big Book und E-Mail-Versand stehen nur in der Datenschutzerklärung, wenn sie eingerichtet sind. Eigene Zusätze, etwa ein vorgeschalteter Proxy-Dienst oder zusätzliche Protokolle, kennt die Vorlage nicht.
+Google Books, Big Book und E-Mail-Versand stehen nur in der Datenschutzerklärung, wenn sie eingerichtet sind. Eigene Zusätze, etwa zusätzliche Protokolle, kennt die Vorlage nicht. Ein vorgeschalteter Proxy-Dienst wie Cloudflare gehört mit Name und Anschrift in das Feld **Hosting-Anbieter**.
+
+**Cloudflare Web Analytics:** Läuft die Domain über den Cloudflare-Proxy, kann Cloudflare ein Statistik-Skript in die Seiten einfügen. Leafmark merkt davon nichts, deshalb muss der Haken von Hand gesetzt werden. Er setzt voraus, dass in Cloudflare unter **Web Analytics → Manage Site** die Option **Enable, excluding visitor data in the EU** gewählt ist. Dann lädt das Skript bei Besuchern aus der EU nicht. Ohne diesen Ausschluss ist wahrscheinlich eine Einwilligung nötig, und einen Einwilligungs-Banner hat Leafmark nicht.
 
 ### E-Mail (SMTP)
 
