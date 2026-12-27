@@ -93,6 +93,18 @@ class MailAndApiSettingsTest extends TestCase
         $this->get(route('admin.settings'))->assertDontSee('AIza-test-key')->assertDontSee('bb-key');
     }
 
+    public function test_api_key_fields_are_ignored_by_password_managers(): void
+    {
+        $this->actingAsAdmin();
+        $html = $this->get(route('admin.settings'))->assertOk()->getContent();
+
+        foreach (['google_books_api_key', 'bigbook_api_key'] as $name) {
+            $this->assertSame(1, preg_match('/<input id="'.$name.'"[^>]*>/', $html, $match));
+            $this->assertStringContainsString('type="text"', $match[0]);
+            $this->assertStringContainsString('data-bwignore', $match[0]);
+        }
+    }
+
     public function test_legacy_plaintext_secret_is_still_readable(): void
     {
         SystemSetting::set('bigbook_api_key', 'plain-legacy');

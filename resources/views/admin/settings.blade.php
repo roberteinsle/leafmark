@@ -259,7 +259,9 @@
             ] as $key => $field)
                 <div>
                     <label for="{{ $key }}" class="block text-sm font-medium text-gray-700">{{ $field['label'] }}</label>
-                    <input id="{{ $key }}" type="password" name="{{ $key }}" maxlength="255" autocomplete="off" class="{{ $input }}"
+                    {{-- Kein type="password": Passwort-Manager würden sonst ein Passwort eintragen, das als Schlüssel gespeichert und verschickt wird --}}
+                    <input id="{{ $key }}" type="text" name="{{ $key }}" maxlength="255" autocomplete="off" autocapitalize="off" spellcheck="false"
+                           data-bwignore="true" data-1p-ignore data-lpignore="true" data-form-type="other" class="{{ $input }}"
                            placeholder="{{ $field['set'] ? __('app.admin.secret_keep') : __('app.admin.secret_not_set') }}">
                     <p class="mt-1 text-xs text-gray-500">{{ $field['help'] }}</p>
                     @if($key === 'google_books_api_key' && $googleKeyFromEnv)
