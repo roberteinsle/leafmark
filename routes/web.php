@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ConfirmPasswordController;
+use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\MagicLinkController;
 use App\Http\Controllers\Auth\TwoFactorLoginController;
 use App\Http\Controllers\SecuritySettingsController;
@@ -61,8 +62,16 @@ Route::post('/logout', [LoginController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
-// Protected routes
+// E-Mail-Adresse bestätigen. Der Link aus der Mail geht ohne Anmeldung, auch auf einem anderen Gerät.
 Route::middleware('auth')->group(function () {
+    Route::get('/email/verify', [EmailVerificationController::class, 'notice'])->name('verification.notice');
+    Route::post('/email/verify', [EmailVerificationController::class, 'resend'])->name('verification.resend')->middleware('throttle:verify-email');
+});
+Route::get('/email/confirm', [EmailVerificationController::class, 'show'])->name('verification.confirm')->middleware('throttle:verify-email');
+Route::post('/email/confirm', [EmailVerificationController::class, 'confirm'])->name('verification.confirm.submit')->middleware('throttle:verify-email');
+
+// Protected routes
+Route::middleware(['auth', 'verified'])->group(function () {
     // CRITICAL: Cover routes MUST be first to avoid being caught by destroy route
     Route::delete('/books/{book}/delete-cover', [BookController::class, 'deleteCover'])->name('books.delete-cover')->where('book', '[0-9]+');
     Route::post('/books/{book}/covers', [BookController::class, 'uploadCover'])->name('books.covers.upload')->where('book', '[0-9]+');
@@ -155,7 +164,7 @@ Route::middleware('auth')->group(function () {
 });
 
 // Admin routes
-Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'verified', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('index');
     Route::get('/users', [AdminController::class, 'users'])->name('users');
     Route::get('/users/{user}/edit', [AdminController::class, 'editUser'])->name('users.edit');

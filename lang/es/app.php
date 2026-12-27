@@ -542,6 +542,25 @@ return [
     ],
 
     // Magic link sign-in
+    'verify_email' => [
+        'title' => 'Confirma tu correo electrónico',
+        'intro' => 'Hemos enviado un enlace a :email. Ábrelo para terminar de crear tu cuenta.',
+        'hint' => 'El enlace es válido durante 60 minutos. ¿No ha llegado? Revisa la carpeta de spam. Si la dirección es incorrecta, cierra sesión y regístrate de nuevo.',
+        'resend_button' => 'Enviar el enlace de nuevo',
+        'resent' => 'Te hemos enviado un nuevo enlace.',
+        'send_failed' => 'No se ha podido enviar el correo. Inténtalo de nuevo más tarde.',
+        'change_sent' => 'Tus cambios se han guardado. Hemos enviado un enlace a :email. La nueva dirección se aplicará cuando la confirmes.',
+        'confirm_title' => 'Confirmar correo electrónico',
+        'confirm_intro' => '¿Quieres usar :email para tu cuenta de Leafmark? Confirma solo si lo has solicitado tú.',
+        'confirm_button' => 'Confirmar dirección',
+        'confirmed' => 'Tu correo electrónico está confirmado.',
+        'invalid' => 'Este enlace de confirmación no es válido, ha caducado o ya se ha usado.',
+        'email_subject' => 'Confirma tu correo electrónico para Leafmark',
+        'email_intro' => 'La dirección :email se ha indicado para una cuenta de Leafmark. Haz clic en el botón para confirmarla.',
+        'email_button' => 'Confirmar dirección',
+        'email_expiry' => 'El enlace es válido durante :minutes minutos y solo funciona una vez.',
+        'email_ignore' => 'Si no has sido tú, ignora este correo. La dirección no se confirmará.',
+    ],
     'magic_link' => [
         'title' => 'Iniciar sesión con enlace por correo',
         'intro' => 'Introduce tu correo electrónico. Te enviaremos un enlace para iniciar sesión sin contraseña.',

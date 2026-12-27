@@ -7,6 +7,7 @@ use App\Mail\MagicLinkMail;
 use App\Models\LoginToken;
 use App\Models\SystemSetting;
 use App\Models\User;
+use App\Services\EmailVerificationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -30,7 +31,7 @@ class MagicLinkController extends Controller
         return view('auth.magic-link');
     }
 
-    public function send(Request $request): RedirectResponse
+    public function send(Request $request, EmailVerificationService $verification): RedirectResponse
     {
         abort_unless(SystemSetting::isSmtpEnabled(), 404);
 
@@ -40,7 +41,11 @@ class MagicLinkController extends Controller
 
         $user = User::where('email', $validated['email'])->first();
 
-        if ($user) {
+        if ($user && ! $user->email_verified_at) {
+            // Erst die Adresse bestätigen: Sonst könnte jemand ein Konto mit fremder Adresse anlegen
+            // und behielte sein Passwort, wenn die echte Person sich per Link anmeldet
+            $verification->send($user);
+        } elseif ($user) {
             $token = LoginToken::issueFor($user);
             $url = URL::temporarySignedRoute(
                 'login.magic.confirm',
@@ -90,11 +95,6 @@ class MagicLinkController extends Controller
         $request->session()->regenerate();
         // Frische Anmeldung über das Postfach: gilt als Passwort-Bestätigung (Passkey direkt einrichtbar)
         $request->session()->passwordConfirmed();
-
-        // Wer den Link aus dem Postfach öffnet, hat die Adresse bestätigt
-        if (! $user->email_verified_at) {
-            $user->forceFill(['email_verified_at' => now()])->save();
-        }
 
         // Standard: Nach der ersten Anmeldung per Magic Link einen Passkey anbieten (einmalig)
         if (! $user->passkey_prompted_at && ! $user->passkeys()->exists()) {
