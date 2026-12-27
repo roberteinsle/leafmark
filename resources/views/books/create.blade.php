@@ -16,16 +16,17 @@
                 <label for="search" class="block text-sm font-medium text-gray-700 mb-2">
                     {{ __('app.books.search_for_books') }}
                 </label>
-                <div class="flex gap-2">
+                <div class="flex flex-col lg:flex-row gap-3 lg:gap-2">
                     <input type="text"
                            name="q"
                            id="search"
                            value="{{ $searchQuery ?? '' }}"
                            placeholder="{{ __('app.books.search_placeholder') }}"
-                           class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                           class="w-full lg:w-auto lg:flex-1 min-w-0 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                            autofocus>
                     <select name="provider"
-                            class="px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            aria-label="{{ __('app.books.source') }}"
+                            class="w-full lg:w-auto px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                         @php($defaultProvider = 'both')
                         <option value="openlibrary" {{ request('provider', $defaultProvider) === 'openlibrary' ? 'selected' : '' }}>{{ __('app.books.openlibrary') }}</option>
                         <option value="bookbrainz" {{ request('provider', $defaultProvider) === 'bookbrainz' ? 'selected' : '' }}>BookBrainz</option>
@@ -39,7 +40,8 @@
                         <option value="both" {{ request('provider', $defaultProvider) === 'both' ? 'selected' : '' }}>{{ __('app.books.all_sources') }}</option>
                     </select>
                     <select name="lang"
-                            class="px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            aria-label="{{ __('app.books.language') }}"
+                            class="w-full lg:w-auto px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                         <option value="{{ auth()->user()->preferred_language ?? 'en' }}" {{ !request('lang') ? 'selected' : '' }}>
                             {{ auth()->user()->preferred_language === 'de' ? 'Deutsch' : 'English' }} (Default)
                         </option>
@@ -100,18 +102,18 @@
                 <h2 class="text-xl font-semibold text-gray-900">{{ __('app.books.search_results') }}</h2>
 
                 @foreach($searchResults as $result)
-                    <div class="bg-white rounded-lg shadow-sm p-6 flex gap-6">
+                    <div class="bg-white rounded-lg shadow-sm p-4 sm:p-6 flex gap-4 sm:gap-6">
                         @if($result['thumbnail'])
                             <img src="{{ $result['thumbnail'] }}"
                                  alt="{{ $result['title'] }}"
-                                 class="w-24 h-32 object-cover rounded">
+                                 class="w-16 h-24 sm:w-24 sm:h-32 flex-shrink-0 object-cover rounded">
                         @else
-                            <div class="w-24 h-32 bg-gray-200 rounded flex items-center justify-center">
+                            <div class="w-16 h-24 sm:w-24 sm:h-32 flex-shrink-0 bg-gray-200 rounded flex items-center justify-center">
                                 <span class="text-gray-400 text-4xl">📚</span>
                             </div>
                         @endif
 
-                        <div class="flex-1">
+                        <div class="flex-1 min-w-0 break-words">
                             <h3 class="text-lg font-semibold text-gray-900">{{ $result['title'] }}</h3>
                             @if($result['author'])
                                 <p class="text-gray-600">{{ __('app.books.by_author') }}
@@ -160,7 +162,7 @@
                                     <input type="hidden" name="open_library_id" value="{{ $result['open_library_id'] }}">
                                 @endif
 
-                                <div class="flex gap-3 items-center">
+                                <div class="flex flex-wrap gap-3 items-center">
                                     <select name="status" required class="px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
                                         <option value="want_to_read">{{ __('app.books.want_to_read') }}</option>
                                         <option value="currently_reading">{{ __('app.books.currently_reading') }}</option>
