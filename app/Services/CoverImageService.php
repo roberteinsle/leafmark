@@ -4,12 +4,47 @@ namespace App\Services;
 
 use App\Models\Book;
 use App\Models\BookCover;
+use GuzzleHttp\Psr7\Uri;
+use GuzzleHttp\Psr7\UriResolver;
+use Illuminate\Http\Client\Response;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 
 class CoverImageService
 {
+    /** Accepted image types. The file extension always follows from the content, never from a file name. */
+    private const EXTENSIONS = [
+        'image/jpeg' => 'jpg',
+        'image/png' => 'png',
+        'image/gif' => 'gif',
+        'image/webp' => 'webp',
+    ];
+
+    private const MAX_DOWNLOAD_BYTES = 25 * 1024 * 1024;
+
+    private const MAX_REDIRECTS = 5;
+
+    /**
+     * Store an uploaded cover image.
+     *
+     * @return string|null The path on the public disk, or null if the content is not an accepted image
+     */
+    public function storeUpload(UploadedFile $file, string $identifier): ?string
+    {
+        $extension = self::EXTENSIONS[$file->getMimeType()] ?? null;
+
+        if ($extension === null) {
+            return null;
+        }
+
+        $sanitized = preg_replace('/[^a-zA-Z0-9_-]/', '_', $identifier);
+        $filename = $sanitized . '_' . time() . '_' . uniqid() . '.' . $extension;
+
+        return $file->storeAs('covers', $filename, 'public') ?: null;
+    }
+
     /**
      * Download and store a cover image from a URL
      *
@@ -20,19 +55,12 @@ class CoverImageService
     public function downloadAndStore(string $url, ?string $bookIdentifier = null): ?string
     {
         try {
-            // Validate URL — only http/https to prevent SSRF via other schemes
-            if (!filter_var($url, FILTER_VALIDATE_URL)) {
-                Log::warning('Invalid cover URL provided', ['url' => $url]);
-                return null;
-            }
-            $scheme = strtolower(parse_url($url, PHP_URL_SCHEME) ?? '');
-            if (!in_array($scheme, ['http', 'https'], true)) {
-                Log::warning('Cover URL scheme not allowed', ['url' => $url, 'scheme' => $scheme]);
-                return null;
-            }
+            $response = $this->fetch($url);
 
-            // Download the image
-            $response = Http::timeout(30)->get($url);
+            if (!$response) {
+                Log::warning('Cover URL not allowed', ['url' => $url]);
+                return null;
+            }
 
             if (!$response->successful()) {
                 Log::warning('Failed to download cover image', [
@@ -49,22 +77,15 @@ class CoverImageService
             $finfo = new \finfo(FILEINFO_MIME_TYPE);
             $mimeType = $finfo->buffer($imageContent);
 
-            if (!str_starts_with($mimeType, 'image/')) {
-                Log::warning('Downloaded file is not an image', [
+            $extension = self::EXTENSIONS[$mimeType] ?? null;
+
+            if ($extension === null) {
+                Log::warning('Downloaded file is not an accepted image', [
                     'url' => $url,
                     'mime_type' => $mimeType,
                 ]);
                 return null;
             }
-
-            // Determine file extension
-            $extension = match ($mimeType) {
-                'image/jpeg' => 'jpg',
-                'image/png' => 'png',
-                'image/gif' => 'gif',
-                'image/webp' => 'webp',
-                default => 'jpg',
-            };
 
             // Generate filename
             $filename = $this->generateFilename($bookIdentifier, $extension);
@@ -91,6 +112,80 @@ class CoverImageService
 
             return null;
         }
+    }
+
+    /**
+     * Fetch a URL from the public internet. Every redirect target is checked like the first URL.
+     *
+     * @return Response|null null if a URL is not allowed or there are too many redirects
+     */
+    private function fetch(string $url): ?Response
+    {
+        $uri = new Uri($url);
+
+        for ($i = 0; $i <= self::MAX_REDIRECTS; $i++) {
+            $ip = $this->publicIpFor($uri);
+
+            if ($ip === null) {
+                return null;
+            }
+
+            $port = $uri->getScheme() === 'https' ? 443 : 80;
+
+            $response = Http::timeout(30)
+                ->withoutRedirecting()
+                ->withOptions([
+                    // Connect to exactly the address that was checked, without a second DNS lookup
+                    'curl' => [CURLOPT_RESOLVE => ["{$uri->getHost()}:{$port}:{$ip}"]],
+                    'progress' => function ($total, $downloaded) {
+                        if (max($total, $downloaded) > self::MAX_DOWNLOAD_BYTES) {
+                            throw new \RuntimeException('Cover image is too large');
+                        }
+                    },
+                ])
+                ->get((string) $uri);
+
+            if (!$response->redirect()) {
+                return $response;
+            }
+
+            $uri = UriResolver::resolve($uri, new Uri($response->header('Location')));
+        }
+
+        return null;
+    }
+
+    /**
+     * Resolve the host of a URL. Returns null unless every address is a public one.
+     */
+    private function publicIpFor(Uri $uri): ?string
+    {
+        $host = $uri->getHost();
+
+        if (!in_array($uri->getScheme(), ['http', 'https'], true)
+            || $uri->getPort() !== null // only the default ports
+            || $uri->getUserInfo() !== ''
+            || !preg_match('/^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$/', $host)) {
+            return null;
+        }
+
+        $ips = $this->resolveHost($host);
+
+        foreach ($ips as $ip) {
+            if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 | FILTER_FLAG_GLOBAL_RANGE)) {
+                return null;
+            }
+        }
+
+        return $ips[0] ?? null;
+    }
+
+    /**
+     * @return string[] IPv4 addresses
+     */
+    protected function resolveHost(string $host): array
+    {
+        return gethostbynamel($host) ?: [];
     }
 
     /**
