@@ -141,6 +141,8 @@ class BookController extends Controller implements HasMiddleware
             'read' => (clone $baseQuery)->where('status', 'read')->count(),
         ];
 
+        $missingCovers = auth()->user()->books()->withoutCover()->count();
+
         // Get current year's reading challenge
         $currentYear = now()->year;
         $challenge = auth()->user()->readingChallenges()->where('year', $currentYear)->first();
@@ -166,7 +168,7 @@ class BookController extends Controller implements HasMiddleware
             }
         }
 
-        return view('books.index', compact('books', 'counts', 'challenge', 'viewPref', 'userTags', 'familyReading'));
+        return view('books.index', compact('books', 'counts', 'challenge', 'viewPref', 'userTags', 'familyReading', 'missingCovers'));
     }
 
     public function create(Request $request, GoogleBooksService $googleBooks, OpenLibraryService $openLibrary, BookBrainzService $bookBrainz, BigBookApiService $bigBook, DnbService $dnb): View

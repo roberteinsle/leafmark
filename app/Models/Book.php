@@ -53,6 +53,7 @@ class Book extends Model
         'added_at' => 'datetime',
         'started_at' => 'datetime',
         'finished_at' => 'datetime',
+        'cover_skipped_at' => 'datetime',
         'page_count' => 'integer',
         'current_page' => 'integer',
         'series_position' => 'integer',
@@ -123,6 +124,14 @@ class Book extends Model
         }
 
         return null;
+    }
+
+    /** Books that show the placeholder: no stored cover and no external image */
+    public function scopeWithoutCover($query)
+    {
+        return $query->whereDoesntHave('covers')
+            ->whereNull('local_cover_path')
+            ->where(fn ($q) => $q->whereNull('cover_url')->orWhere('cover_url', ''));
     }
 
     // Scopes for filtering

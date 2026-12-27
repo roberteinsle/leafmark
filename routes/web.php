@@ -15,6 +15,7 @@ use App\Http\Controllers\ImportController;
 use App\Http\Controllers\StatsController;
 use App\Http\Controllers\LegalController;
 use App\Http\Controllers\LibraryTransferController;
+use App\Http\Controllers\MissingCoverController;
 use App\Http\Controllers\Admin\AdminController;
 use Illuminate\Support\Facades\Route;
 
@@ -103,6 +104,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Define destroy route explicitly AFTER cover route to ensure proper ordering
     Route::delete('/books/{book}', [BookController::class, 'destroy'])->name('books.destroy')->where('book', '[0-9]+');
+
+    // Find missing covers, one book at a time. store() needs no limit: it only downloads what next() offered.
+    Route::get('/covers/missing', [MissingCoverController::class, 'index'])->name('covers.missing');
+    Route::get('/covers/missing/next', [MissingCoverController::class, 'next'])->name('covers.missing.next')->middleware('throttle:external-api');
+    Route::post('/covers/missing', [MissingCoverController::class, 'store'])->name('covers.missing.store');
 
     // Tags routes
     Route::resource('tags', TagController::class);

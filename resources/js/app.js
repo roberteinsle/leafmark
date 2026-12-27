@@ -71,5 +71,88 @@ Alpine.data('passkeyRegister', (messages = {}) => ({
     },
 }));
 
+// Fehlende Cover: Buch für Buch vorschlagen, das nächste Buch wird schon im Hintergrund geladen
+Alpine.data('missingCovers', ({ nextUrl, storeUrl, since, total, messages }) => ({
+    total,
+    done: 0,
+    found: 0,
+    current: null,
+    upcoming: null,
+    loading: true,
+    saving: null,
+    finished: false,
+    error: null,
+
+    init() {
+        this.advance();
+    },
+
+    async request(url, options = {}) {
+        const response = await fetch(url, {
+            ...options,
+            headers: {
+                Accept: 'application/json',
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+            },
+        });
+        if (response.ok) return response.json();
+        if (response.status === 429) throw new Error(messages.throttled);
+        const body = await response.json().catch(() => ({}));
+        throw new Error(response.status === 502 && body.message ? body.message : messages.failed);
+    },
+
+    load(exclude = '') {
+        return this.request(`${nextUrl}?since=${since}&exclude=${exclude}`);
+    },
+
+    async advance() {
+        this.loading = true;
+        this.error = null;
+        this.current = null;
+        try {
+            const next = await (this.upcoming ?? this.load());
+            this.upcoming = null;
+            if (!next.book) {
+                this.finished = true;
+                return;
+            }
+            this.current = next;
+            this.upcoming = this.load(next.book.id);
+            this.upcoming.catch(() => {}); // Fehler zeigt erst der nächste Schritt
+        } catch (error) {
+            this.upcoming = null;
+            this.error = error.message;
+        } finally {
+            this.loading = false;
+        }
+    },
+
+    // url = null: überspringen
+    async choose(url) {
+        if (this.saving !== null || !this.current) return;
+        this.saving = url ?? '';
+        this.error = null;
+        try {
+            await this.request(storeUrl, {
+                method: 'POST',
+                body: JSON.stringify({ book_id: this.current.book.id, url }),
+            });
+            this.done++;
+            if (url) this.found++;
+            await this.advance();
+        } catch (error) {
+            this.error = error.message;
+        } finally {
+            this.saving = null;
+        }
+    },
+
+    // Kein Bild oder nur ein leerer 1×1-Platzhalter
+    drop(candidate) {
+        this.current.candidates = this.current.candidates.filter((item) => item.url !== candidate.url);
+    },
+}));
+
 window.Alpine = Alpine;
 Alpine.start();
