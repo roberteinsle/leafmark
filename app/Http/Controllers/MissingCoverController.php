@@ -63,8 +63,7 @@ class MissingCoverController extends Controller
                     $book->published_date?->format('Y'),
                     ($isbn = $book->isbn13 ?: $book->isbn) ? 'ISBN '.$isbn : null,
                 ])),
-                // The ID instead of the route key: imported books can share the same added_at
-                'edit_url' => route('books.edit', $book->id),
+                'edit_url' => route('books.edit', $book),
             ],
             'candidates' => $candidates,
             'notice' => $search->googleError

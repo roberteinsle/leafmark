@@ -17,6 +17,7 @@ use App\Http\Controllers\LegalController;
 use App\Http\Controllers\LibraryTransferController;
 use App\Http\Controllers\MissingCoverController;
 use App\Http\Controllers\Admin\AdminController;
+use App\Models\Book;
 use Illuminate\Support\Facades\Route;
 
 // Landing page
@@ -74,10 +75,10 @@ Route::post('/email/confirm', [EmailVerificationController::class, 'confirm'])->
 // Protected routes
 Route::middleware(['auth', 'verified'])->group(function () {
     // CRITICAL: Cover routes MUST be first to avoid being caught by destroy route
-    Route::delete('/books/{book}/delete-cover', [BookController::class, 'deleteCover'])->name('books.delete-cover')->where('book', '[0-9]+');
-    Route::post('/books/{book}/covers', [BookController::class, 'uploadCover'])->name('books.covers.upload')->where('book', '[0-9]+');
-    Route::delete('/books/{book}/covers/{cover}', [BookController::class, 'deleteSingleCover'])->name('books.covers.delete')->where(['book' => '[0-9]+', 'cover' => '[0-9]+']);
-    Route::patch('/books/{book}/covers/{cover}/primary', [BookController::class, 'setPrimaryCover'])->name('books.covers.primary')->where(['book' => '[0-9]+', 'cover' => '[0-9]+']);
+    Route::delete('/books/{book}/delete-cover', [BookController::class, 'deleteCover'])->name('books.delete-cover')->where('book', Book::ROUTE_PATTERN);
+    Route::post('/books/{book}/covers', [BookController::class, 'uploadCover'])->name('books.covers.upload')->where('book', Book::ROUTE_PATTERN);
+    Route::delete('/books/{book}/covers/{cover}', [BookController::class, 'deleteSingleCover'])->name('books.covers.delete')->where(['book' => Book::ROUTE_PATTERN, 'cover' => '[0-9]+']);
+    Route::patch('/books/{book}/covers/{cover}/primary', [BookController::class, 'setPrimaryCover'])->name('books.covers.primary')->where(['book' => Book::ROUTE_PATTERN, 'cover' => '[0-9]+']);
 
     // Books routes - specific routes MUST come before resource routes
     Route::post('/books/scrape-amazon', [BookController::class, 'scrapeAmazon'])->name('books.scrape-amazon');
@@ -92,18 +93,18 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/books/update-column-settings', [BookController::class, 'updateColumnSettings'])->name('books.update-column-settings');
 
     // Book-specific routes with numeric ID constraint
-    Route::patch('/books/{book}/progress', [BookController::class, 'updateProgress'])->name('books.progress')->where('book', '[0-9]+');
-    Route::patch('/books/{book}/status', [BookController::class, 'updateStatus'])->name('books.status')->where('book', '[0-9]+');
-    Route::patch('/books/{book}/rating', [BookController::class, 'updateRating'])->name('books.update-rating')->where('book', '[0-9]+');
-    Route::delete('/books/{book}/progress/{entry}', [BookController::class, 'deleteProgressEntry'])->name('books.progress.delete')->where(['book' => '[0-9]+', 'entry' => '[0-9]+']);
-    Route::get('/books/{book}/fetch-api-data', [BookController::class, 'fetchApiData'])->name('books.fetch-api-data')->where('book', '[0-9]+');
-    Route::post('/books/{book}/refresh-from-api', [BookController::class, 'refreshFromApi'])->name('books.refresh-from-api')->where('book', '[0-9]+');
+    Route::patch('/books/{book}/progress', [BookController::class, 'updateProgress'])->name('books.progress')->where('book', Book::ROUTE_PATTERN);
+    Route::patch('/books/{book}/status', [BookController::class, 'updateStatus'])->name('books.status')->where('book', Book::ROUTE_PATTERN);
+    Route::patch('/books/{book}/rating', [BookController::class, 'updateRating'])->name('books.update-rating')->where('book', Book::ROUTE_PATTERN);
+    Route::delete('/books/{book}/progress/{entry}', [BookController::class, 'deleteProgressEntry'])->name('books.progress.delete')->where(['book' => Book::ROUTE_PATTERN, 'entry' => '[0-9]+']);
+    Route::get('/books/{book}/fetch-api-data', [BookController::class, 'fetchApiData'])->name('books.fetch-api-data')->where('book', Book::ROUTE_PATTERN);
+    Route::post('/books/{book}/refresh-from-api', [BookController::class, 'refreshFromApi'])->name('books.refresh-from-api')->where('book', Book::ROUTE_PATTERN);
 
     // Resource route MUST come AFTER all specific routes to avoid conflicts
-    Route::resource('books', BookController::class)->where(['book' => '[0-9]+'])->except(['destroy']);
+    Route::resource('books', BookController::class)->where(['book' => Book::ROUTE_PATTERN])->except(['destroy']);
 
     // Define destroy route explicitly AFTER cover route to ensure proper ordering
-    Route::delete('/books/{book}', [BookController::class, 'destroy'])->name('books.destroy')->where('book', '[0-9]+');
+    Route::delete('/books/{book}', [BookController::class, 'destroy'])->name('books.destroy')->where('book', Book::ROUTE_PATTERN);
 
     // Find missing covers, one book at a time. store() needs no limit: it only downloads what next() offered.
     Route::get('/covers/missing', [MissingCoverController::class, 'index'])->name('covers.missing');

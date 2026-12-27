@@ -89,41 +89,45 @@ class Book extends Model
         return $this->hasMany(ReadingProgressHistory::class)->orderBy('recorded_at', 'desc');
     }
 
+    /** Route pattern: "<timestamp>-<id>", or only the timestamp or ID (older links) */
+    public const ROUTE_PATTERN = '[0-9]+(-[0-9]+)?';
+
     /**
-     * Get the route key - use Unix timestamp from added_at
+     * Unix timestamp of added_at plus the ID. The timestamp alone is not unique: Goodreads
+     * exports only contain the day, so all books added on one day share it.
      */
     public function getRouteKey()
     {
-        // Use Unix timestamp as unique identifier
-        // Fall back to ID if added_at is not set yet (e.g., during creation)
-        return $this->added_at ? $this->added_at->timestamp : $this->id;
+        return $this->added_at ? $this->added_at->timestamp.'-'.$this->id : $this->id;
     }
 
     /**
-     * Retrieve the model for a bound value using Unix timestamp
+     * Find the current user's book for a route key
      */
     public function resolveRouteBinding($value, $field = null)
     {
         // Scope to current user's books for security
         $query = $this->where('user_id', auth()->id());
 
-        // If it's a Unix timestamp, find by added_at
-        if (is_numeric($value) && $value > 1000000000) {
-            // Convert timestamp to datetime and find the book
-            $datetime = \Carbon\Carbon::createFromTimestamp($value);
-            $book = $query->where('added_at', $datetime)->first();
+        // The ID decides, so links keep working when added_at changes
+        if (preg_match('/^[0-9]+-([0-9]+)$/', (string) $value, $match)) {
+            return $query->where('id', $match[1])->first();
+        }
+
+        if (! is_numeric($value)) {
+            return null;
+        }
+
+        // Older links: only the timestamp
+        if ($value > 1000000000) {
+            $book = (clone $query)->where('added_at', \Carbon\Carbon::createFromTimestamp($value))->orderBy('id')->first();
 
             if ($book) {
                 return $book;
             }
         }
 
-        // Fallback to ID for backwards compatibility
-        if (is_numeric($value)) {
-            return $query->where('id', $value)->first();
-        }
-
-        return null;
+        return $query->where('id', $value)->first();
     }
 
     /** Books that show the placeholder: no stored cover and no external image */
