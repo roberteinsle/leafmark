@@ -154,5 +154,12 @@ Alpine.data('missingCovers', ({ nextUrl, storeUrl, since, total, messages }) => 
     },
 }));
 
+// Fehler direkt auf der Seite zeigen (partials/inline-error), nie mit alert(). Leerer Text blendet aus.
+window.showInlineError = (id, message) => {
+    const text = document.querySelector(`#${id} p`);
+    text.textContent = message;
+    text.classList.toggle('hidden', !message);
+};
+
 window.Alpine = Alpine;
 Alpine.start();

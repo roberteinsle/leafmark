@@ -103,7 +103,7 @@ Both record runs in `ImportHistory`.
 
 ### Frontend
 
-Blade views per feature in `resources/views/`; layout `layouts/app.blade.php`. The main navigation is one `$navItems` array rendered as a top bar on desktop and a bottom tab bar on mobile. Alpine and the passkey client are bundled in `resources/js/app.js`; Chart.js only loads on the stats page (`resources/js/charts.js`). Tailwind scans `resources/views`, `resources/js`, `app` and `lang`, so dynamic class names must appear literally somewhere.
+Blade views per feature in `resources/views/`; layout `layouts/app.blade.php`. The main navigation is one `$navItems` array rendered as a top bar on desktop and a bottom tab bar on mobile. Alpine and the passkey client are bundled in `resources/js/app.js`; Chart.js only loads on the stats page (`resources/js/charts.js`). Errors appear on the page next to their trigger, never via `alert()`: use Alpine state, or `partials/inline-error` with `showInlineError(id, message)` in plain scripts. Tailwind scans `resources/views`, `resources/js`, `app` and `lang`, so dynamic class names must appear literally somewhere.
 
 ### Landing page
 

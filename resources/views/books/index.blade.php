@@ -780,6 +780,7 @@
                     @endforeach
                 </div>
             </div>
+            @include('partials.inline-error', ['id' => 'add-tags-error'])
             <div class="mt-4 flex justify-between items-center">
                 <button type="button" id="select-all-tags" class="text-sm text-indigo-600 hover:text-indigo-800">{{ __('app.books.select_all') }}</button>
                 <div class="flex gap-2">
@@ -802,6 +803,7 @@
                     <option value="">{{ __('app.books.select_tag') }}</option>
                 </select>
             </div>
+            @include('partials.inline-error', ['id' => 'remove-tag-error'])
             <div class="mt-4 flex justify-end gap-2">
                 <button type="button" id="cancel-remove-tag" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300">{{ __('app.books.cancel') }}</button>
                 <button type="button" id="confirm-remove-tag" class="px-4 py-2 bg-orange-600 text-white rounded-md hover:bg-orange-700">{{ __('app.books.remove_tag') }}</button>
@@ -916,6 +918,8 @@ document.addEventListener('DOMContentLoaded', function() {
             document.querySelectorAll('.tag-checkbox').forEach(cb => cb.checked = false);
             document.querySelectorAll('.tag-option').forEach(opt => opt.style.display = '');
 
+            showInlineError('add-tags-error', '');
+
             // Show modal
             addTagsModal.classList.remove('hidden');
         });
@@ -957,7 +961,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const selectedTags = Array.from(document.querySelectorAll('.tag-checkbox:checked')).map(cb => cb.value);
 
             if (bookIds.length === 0 || selectedTags.length === 0) {
-                alert('{{ __('app.books.select_books_and_tags') }}');
+                showInlineError('add-tags-error', @json(__('app.books.select_books_and_tags')));
                 return;
             }
 
@@ -1040,6 +1044,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             });
 
+            showInlineError('remove-tag-error', '');
+
             // Show modal
             removeTagModal.classList.remove('hidden');
         });
@@ -1058,7 +1064,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const tagId = tagToRemove.value;
 
             if (bookIds.length === 0 || !tagId) {
-                alert('{{ __('app.books.select_books_and_tag') }}');
+                showInlineError('remove-tag-error', @json(__('app.books.select_books_and_tag')));
                 return;
             }
 
