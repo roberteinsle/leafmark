@@ -1,7 +1,7 @@
 {{-- Describes what the code does. Change it together with the code (see CLAUDE.md), also in legal/en. --}}
 <h1>Datenschutzerklärung</h1>
 <p>Stand: Dezember 2026</p>
-<p>Leafmark ist eine Web-App, mit der du deine Bücher und deinen Lesefortschritt verwaltest. Hier steht, welche personenbezogenen Daten dabei verarbeitet werden. Es gibt keine Werbung, keine Analyse-Dienste und kein Tracking.</p>
+<p>Leafmark ist eine Web-App, mit der du deine Bücher und deinen Lesefortschritt verwaltest. Hier steht, welche personenbezogenen Daten dabei verarbeitet werden. @if($usesCloudflareAnalytics)Es gibt keine Werbung und kein Tracking einzelner Personen, nur eine Besucherstatistik ohne Cookies (Abschnitt 2).@else Es gibt keine Werbung, keine Analyse-Dienste und kein Tracking.@endif</p>
 
 <h2>1. Verantwortlicher</h2>
 @include('legal.partials.operator')
@@ -12,6 +12,13 @@
 <p>Bei jedem Aufruf verarbeitet der Server technisch notwendige Daten: IP-Adresse, Datum und Uhrzeit, aufgerufene Adresse, Statuscode, übertragene Datenmenge, zuvor besuchte Seite und Angaben zum Browser. Die Anwendung protokolliert außerdem Fehler und einzelne Vorgänge wie das Löschen eines Buches, teilweise mit der internen Nummer deines Kontos. Die Protokolle dienen dem sicheren und störungsfreien Betrieb. Sie werden nicht ausgewertet, um dein Verhalten zu verfolgen, und fortlaufend überschrieben, sobald sie ihre maximale Größe erreichen.</p>
 <p>Zum Schutz vor Missbrauch begrenzt die Anwendung die Zahl der Anmelde- und Registrierungsversuche. Dafür speichert sie kurzzeitig einen Zähler, der aus IP-Adresse und gegebenenfalls E-Mail-Adresse gebildet wird.</p>
 <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse ist der sichere Betrieb der Anwendung.</p>
+
+@if($usesCloudflareAnalytics)
+<h3>Besucherstatistik</h3>
+<p>Diese Website nutzt Cloudflare Web Analytics von Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA. <strong>Bei Besuchern aus der EU ist die Statistik abgeschaltet: Das Skript wird für sie nicht geladen.</strong></p>
+<p>Bei allen anderen Besuchern erfasst ein Skript, welche Seite aufgerufen wurde, von welcher Seite der Besuch kam, wie schnell die Seite geladen hat und welcher Browser und welches Betriebssystem genutzt wurden. Die IP-Adresse wird dabei übertragen, nach Angaben von Cloudflare aber nicht gespeichert. Das Skript setzt keine Cookies, speichert nichts im Browser und erkennt einzelne Personen nicht wieder. Cloudflare stellt die Auswertung bis zu sechs Monate bereit.</p>
+<p>Die Statistik hilft, die Website schneller und zuverlässiger zu machen. Darin liegt das berechtigte Interesse nach Art. 6 Abs. 1 lit. f DSGVO. Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO).</p>
+@endif
 
 <h2>3. Konto und Anmeldung</h2>
 <p>Für dein Konto speichert die Anwendung:</p>

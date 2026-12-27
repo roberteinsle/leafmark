@@ -220,6 +220,15 @@
 
             <div>
                 <label class="flex items-center">
+                    <input type="hidden" name="legal_cloudflare_analytics" value="0">
+                    <input type="checkbox" name="legal_cloudflare_analytics" value="1" {{ old('legal_cloudflare_analytics', $cloudflareAnalytics) ? 'checked' : '' }} class="rounded border-gray-300 text-indigo-600">
+                    <span class="ml-2 text-sm text-gray-700">{{ __('app.admin.legal_cloudflare_analytics') }}</span>
+                </label>
+                <p class="mt-1 text-xs text-gray-500">{{ __('app.admin.legal_cloudflare_analytics_help') }}</p>
+            </div>
+
+            <div>
+                <label class="flex items-center">
                     <input type="hidden" name="legal_published" value="0">
                     <input type="checkbox" name="legal_published" value="1" {{ old('legal_published', $legalPublished) ? 'checked' : '' }} class="rounded border-gray-300 text-indigo-600">
                     <span class="ml-2 text-sm text-gray-700">{{ __('app.admin.legal_published') }}</span>

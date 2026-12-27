@@ -463,6 +463,8 @@ return [
         'legal_hosting_help' => 'Name und Anschrift der Firma, die den Server betreibt. Steht der Server bei dir zu Hause, schreib das hinein.',
         'legal_mail_provider' => 'E-Mail-Anbieter',
         'legal_mail_provider_help' => 'Name und Anschrift des SMTP-Anbieters. Erscheint nur, wenn der E-Mail-Versand aktiv ist.',
+        'legal_cloudflare_analytics' => 'Cloudflare Web Analytics ist aktiv, ohne Besucher aus der EU',
+        'legal_cloudflare_analytics_help' => 'Ergänzt einen Abschnitt in der Datenschutzerklärung. Die Statistik selbst schaltest du in Cloudflare ein oder aus. Wähle dort „Enable, excluding visitor data in the EU“: Sonst brauchst du wahrscheinlich einen Einwilligungs-Banner, den Leafmark nicht hat.',
         'legal_published' => 'Beide Seiten veröffentlichen',
         'legal_published_help' => 'Setzt Links in Fußzeile, Landingpage und Registrierung. Bis dahin sehen nur Admins die Seiten.',
         'legal_preview_imprint' => 'Vorschau Impressum',

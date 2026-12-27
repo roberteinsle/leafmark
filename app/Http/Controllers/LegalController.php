@@ -42,6 +42,7 @@ class LegalController extends Controller
             'usesMail' => SystemSetting::isSmtpEnabled(),
             'usesGoogleBooks' => SystemSetting::getSecret('google_books_api_key') || config('services.google_books.api_key'),
             'usesBigBook' => (bool) SystemSetting::getSecret('bigbook_api_key'),
+            'usesCloudflareAnalytics' => SystemSetting::usesCloudflareAnalytics(),
             'sessionMinutes' => (int) config('session.lifetime'),
             'sessionCookie' => config('session.cookie'),
         ]);
