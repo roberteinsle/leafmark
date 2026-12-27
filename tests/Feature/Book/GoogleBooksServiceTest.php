@@ -62,6 +62,22 @@ class GoogleBooksServiceTest extends TestCase
         Http::assertSentCount(2);
     }
 
+    public function test_rejected_key_is_not_reported_as_quota_when_the_keyless_retry_hits_429(): void
+    {
+        SystemSetting::setSecret('google_books_api_key', 'AIza-test-key');
+        Http::fake([
+            'www.googleapis.com/*' => Http::sequence()
+                ->push(['error' => ['message' => 'IP blocked']], 403)
+                ->push(['error' => ['message' => 'Quota exceeded']], 429),
+        ]);
+
+        $service = new GoogleBooksService;
+
+        $this->assertSame([], $service->search('Buch', 10, 'de'));
+        $this->assertSame(GoogleBooksService::ERROR_KEY_REJECTED, $service->lastError);
+        Http::assertSentCount(2);
+    }
+
     public function test_quota_error_is_reported(): void
     {
         Http::fake(['www.googleapis.com/*' => Http::response(['error' => ['message' => 'Quota exceeded']], 429)]);

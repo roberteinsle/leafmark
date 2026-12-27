@@ -137,7 +137,9 @@ class GoogleBooksService
                 $response = Http::timeout(10)->get("{$this->baseUrl}/{$path}", $params);
             }
 
-            if ($response->status() === 429) {
+            // Ohne Schlüssel erlaubt Google 0 Abfragen pro Tag. Ein 429 der Wiederholung sagt daher
+            // nichts über das eigene Kontingent aus, der Grund bleibt der abgelehnte Schlüssel.
+            if ($response->status() === 429 && $this->lastError === null) {
                 $this->lastError = self::ERROR_QUOTA;
             } elseif (! $response->successful() && $this->lastError === null) {
                 $this->lastError = self::ERROR_UNAVAILABLE;

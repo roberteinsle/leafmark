@@ -24,7 +24,7 @@ Wird nichts Passendes gefunden, lässt sich das Buch auch von Hand anlegen.
 Die Schlüssel setzt ein Admin unter [Administration](Administration.md#api-schlüssel). Kann eine Quelle nicht antworten, zeigt die Suche einen Hinweis über den Treffern, statt einfach „keine Treffer“ zu melden:
 
 - **Kontingent aufgebraucht:** Das Tageslimit bei Google ist erreicht; Treffer aus dieser Quelle fehlen bis zum nächsten Tag.
-- **Schlüssel abgelehnt:** Google akzeptiert den Schlüssel nicht, meist wegen einer IP-Einschränkung. Leafmark sucht dann ohne Schlüssel weiter.
+- **Schlüssel abgelehnt:** Google akzeptiert den Schlüssel nicht, meist wegen einer IP-Einschränkung. Leafmark versucht es dann einmal ohne Schlüssel, was meist keine Treffer bringt. Admins sehen in der Meldung einen Link zu den Systemeinstellungen.
 - **Nicht erreichbar:** Zeitüberschreitung oder Serverfehler der Quelle.
 
 Externe Abfragen sind pro Nutzer auf 30 pro Minute und 500 pro Tag begrenzt.
