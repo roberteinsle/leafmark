@@ -54,5 +54,6 @@ Wer sich mit Passwort anmeldet, braucht immer einen zweiten Faktor: einen 6-stel
 ## Schutzmaßnahmen
 
 - Anmeldeversuche (Passwort, E-Mail-Link, 2FA-Code, Passwortbestätigung) sind auf 5 pro Minute je Adresse und IP und 20 pro Stunde je IP begrenzt.
+- Anmelde- und Bestätigungslinks: höchstens 10 Mails pro Tag an dieselbe Adresse und 500 pro Tag für die ganze Instanz. Danach geht die Anmeldung mit Passkey oder Passwort weiter.
 - 2FA-Schlüssel und Wiederherstellungscodes, das SMTP-Passwort und die API-Schlüssel werden verschlüsselt gespeichert.
 - Passwort ändern: **Einstellungen → Sicherheit**, mit dem aktuellen Passwort.

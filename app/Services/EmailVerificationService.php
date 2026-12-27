@@ -25,6 +25,10 @@ class EmailVerificationService
 
     private const MAX_MAILS_PER_HOUR = 5;
 
+    public function __construct(private DailyLimitService $limits)
+    {
+    }
+
     public function isRequired(): bool
     {
         return SystemSetting::isSmtpEnabled();
@@ -44,6 +48,10 @@ class EmailVerificationService
             return false;
         }
         RateLimiter::hit($key, 3600);
+
+        if (! $this->limits->allowMail($email)) {
+            return false;
+        }
 
         $token = Crypt::encrypt([
             'purpose' => self::PURPOSE,

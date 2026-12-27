@@ -212,6 +212,7 @@ return [
         'current_label' => 'Actuelle',
         'new_from_api' => 'Nouvelle depuis l\'API',
         'invalid_image_type' => 'Veuillez télécharger un fichier image valide (JPEG, PNG, GIF ou WebP).',
+        'upload_limit_reached' => 'Vous avez atteint la limite de téléversement du jour. Veuillez réessayer demain.',
         'file_too_large' => 'La taille du fichier doit être inférieure à 25 Mo.',
         'selected_file' => 'Sélectionné',
         'selected_files' => ':count fichier(s) sélectionné(s)',

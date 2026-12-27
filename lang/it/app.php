@@ -248,6 +248,7 @@ return [
         'current_label' => 'Attuale',
         'new_from_api' => 'Nuova da API',
         'invalid_image_type' => 'Carica un file immagine valido (JPEG, PNG, GIF o WebP).',
+        'upload_limit_reached' => 'Hai raggiunto il limite giornaliero di caricamento. Riprova domani.',
         'file_too_large' => 'La dimensione del file deve essere inferiore a 25 MB.',
         'selected_file' => 'Selezionato',
         'selected_files' => ':count file selezionato/i',

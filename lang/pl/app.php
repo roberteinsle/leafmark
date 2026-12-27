@@ -263,6 +263,7 @@ return [
         'current_label' => 'Aktualna',
         'new_from_api' => 'Nowa z API',
         'invalid_image_type' => 'Proszę przesłać prawidłowy plik obrazu (JPEG, PNG, GIF lub WebP).',
+        'upload_limit_reached' => 'Osiągnięto dzienny limit przesyłania plików. Spróbuj ponownie jutro.',
         'file_too_large' => 'Rozmiar pliku musi być mniejszy niż 25 MB.',
         'selected_file' => 'Wybrano',
         'selected_files' => 'Wybrano :count plik(ów)',

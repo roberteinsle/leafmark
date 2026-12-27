@@ -49,7 +49,7 @@ Auf der Buchseite lassen sich alle Angaben ändern: Reihe und Band, Bewertung un
 
 ### Cover
 
-Pro Buch sind mehrere Cover möglich (JPEG, PNG, GIF, WebP, bis 25 MB je Bild, bis zu 10 auf einmal). Eines davon ist das Hauptcover. Gibt es kein eigenes Cover, nutzt Leafmark das Bild der Buchquelle.
+Pro Buch sind mehrere Cover möglich (JPEG, PNG, GIF, WebP, bis 25 MB je Bild, bis zu 10 auf einmal, zusammen höchstens 2 GB pro Tag). Eines davon ist das Hauptcover. Gibt es kein eigenes Cover, nutzt Leafmark das Bild der Buchquelle.
 
 ### Fehlende Cover ergänzen
 

@@ -168,6 +168,7 @@ return [
         'current_label' => 'Aktuell',
         'new_from_api' => 'Neu von API',
         'invalid_image_type' => 'Bitte laden Sie ein gültiges Bild hoch (JPEG, PNG, GIF oder WebP).',
+        'upload_limit_reached' => 'Du hast das heutige Limit für Uploads erreicht. Bitte versuche es morgen wieder.',
         'file_too_large' => 'Die Datei darf maximal 25MB groß sein.',
         'selected_file' => 'Ausgewählt',
         'selected_files' => ':count Datei(en) ausgewählt',
