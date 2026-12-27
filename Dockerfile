@@ -38,6 +38,8 @@ USER root
 RUN install-php-extensions intl gd zip bcmath exif pdo_pgsql
 # Legt fehlende storage-Ordner im Volume an, bevor AUTORUN läuft
 COPY --chmod=755 docker/entrypoint.d/40-leafmark-storage.sh /etc/entrypoint.d/40-leafmark-storage.sh
+# Auslieferung hochgeladener Dateien (/storage)
+COPY docker/nginx/storage.conf /etc/nginx/server-opts.d/storage.conf
 USER www-data
 
 WORKDIR /var/www/html

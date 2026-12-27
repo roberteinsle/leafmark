@@ -491,13 +491,13 @@ class BookController extends Controller implements HasMiddleware
         if ($request->hasFile('cover_image')) {
             $file = $request->file('cover_image');
 
-            // Generate filename based on ISBN or book ID
+            // File name based on ISBN or book ID
             $identifier = $book->isbn13 ?? $book->isbn ?? $book->id;
-            $extension = $file->getClientOriginalExtension();
-            $filename = preg_replace('/[^a-zA-Z0-9_-]/', '_', $identifier) . '_' . time() . '.' . $extension;
+            $path = $coverService->storeUpload($file, (string) $identifier);
 
-            // Store the file
-            $path = $file->storeAs('covers', $filename, 'public');
+            if ($path === null) {
+                return back()->withErrors(['cover_image' => __('app.books.invalid_image_type')])->withInput();
+            }
 
             // Delete old cover if exists
             if ($book->local_cover_path && $book->local_cover_path !== $path) {
@@ -780,13 +780,12 @@ class BookController extends Controller implements HasMiddleware
         $uploadedCount = 0;
 
         foreach ($request->file('cover_images') as $file) {
-            // Generate filename
             $identifier = $book->isbn13 ?? $book->isbn ?? $book->id;
-            $extension = $file->getClientOriginalExtension();
-            $filename = preg_replace('/[^a-zA-Z0-9_-]/', '_', $identifier) . '_' . time() . '_' . uniqid() . '.' . $extension;
+            $path = $coverService->storeUpload($file, (string) $identifier);
 
-            // Store the file
-            $path = $file->storeAs('covers', $filename, 'public');
+            if ($path === null) {
+                return back()->withErrors(['cover_images' => __('app.books.invalid_image_type')]);
+            }
 
             // Create BookCover record
             $book->covers()->create([
@@ -926,6 +925,8 @@ class BookController extends Controller implements HasMiddleware
         }
 
         try {
+            // refreshFromApi() only downloads the cover that was offered here
+            $request->session()->put("cover_offers.{$book->id}", $bookData['cover_url'] ?? null);
 
             // Return comparison data
             return response()->json([
@@ -1013,8 +1014,9 @@ class BookController extends Controller implements HasMiddleware
                 // Download and update cover
                 $coverUrl = $validated['data']['cover_url'];
 
-                // Skip if cover URL is empty or same as current
-                if (!$coverUrl || $coverUrl === $book->cover_url) {
+                // Skip if cover URL is empty, same as current or not the one offered by fetchApiData()
+                if (!$coverUrl || $coverUrl === $book->cover_url
+                    || $coverUrl !== $request->session()->get("cover_offers.{$book->id}")) {
                     continue;
                 }
 
