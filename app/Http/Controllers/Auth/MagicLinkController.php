@@ -54,7 +54,9 @@ class MagicLinkController extends Controller
             );
 
             try {
-                Mail::to($user->email)->send(new MagicLinkMail($url));
+                Mail::to($user->email)
+                    ->locale($user->preferred_language)
+                    ->send(new MagicLinkMail($url));
             } catch (\Throwable $e) {
                 Log::error('Magic link email failed: '.$e->getMessage());
             }

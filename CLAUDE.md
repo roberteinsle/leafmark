@@ -109,4 +109,4 @@ Blade views per feature in `resources/views/`; layout `layouts/app.blade.php`. T
 
 ### Internationalization
 
-English is the development language. **Every UI string goes into `lang/en/app.php` and the same keys into `de`, `fr`, `it`, `pl`, `es`.** The locale is per user (`users.preferred_language`, set by `SetUserLocale` middleware), falling back to `APP_LOCALE`. URLs carry no locale prefix, and old `/de/...` URLs 301-redirect.
+English is the development language. **Every UI string goes into `lang/en/app.php` and the same keys into `de`, `fr`, `it`, `pl`, `es`.** The locale is per user (`users.preferred_language`, taken from the browser at registration, applied by `SetUserLocale` middleware), falling back to `APP_LOCALE`. Mails to users need `->locale($user->preferred_language)`, because guest requests run in `APP_LOCALE`. URLs carry no locale prefix, and old `/de/...` URLs 301-redirect.

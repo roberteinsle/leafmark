@@ -35,7 +35,7 @@ Ein Worker oder Scheduler ist nicht nötig: Leafmark stellt keine Jobs in eine W
 | `DB_HOST` | ja | interner Hostname der Postgres-Resource |
 | `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | ja | Zugangsdaten der Postgres-Resource |
 | `DB_PORT` | nein | Standard 5432 |
-| `APP_LOCALE` | nein | Standardsprache: `en`, `de`, `fr`, `it`, `pl`, `es` |
+| `APP_LOCALE` | nein | Standardsprache für Besucher und für neue Konten ohne passende Browsersprache: `en`, `de`, `fr`, `it`, `pl`, `es` |
 | `ADMIN_EMAIL` | nein | wer sich mit dieser Adresse registriert, wird Admin (mit SMTP erst nach Bestätigung der Adresse) |
 | `GOOGLE_BOOKS_API_KEY` | nein | Ersatz, falls kein Schlüssel in den Systemeinstellungen steht |
 | `GOOGLE_SITE_VERIFICATION` | nein | Token der Google Search Console, erzeugt das passende Meta-Tag |

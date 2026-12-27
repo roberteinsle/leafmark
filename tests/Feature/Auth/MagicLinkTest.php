@@ -52,6 +52,14 @@ class MagicLinkTest extends TestCase
         $this->get(route('login'))->assertSee(route('login.magic'));
     }
 
+    public function test_mail_uses_the_language_of_the_account(): void
+    {
+        $user = $this->createUser(['preferred_language' => 'de']);
+        $this->requestLinkFor($user->email);
+
+        Mail::assertSent(MagicLinkMail::class, fn (MagicLinkMail $mail) => $mail->locale === 'de');
+    }
+
     public function test_full_flow_signs_user_in(): void
     {
         $user = $this->createUser();

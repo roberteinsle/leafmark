@@ -164,6 +164,21 @@ class RegistrationTest extends TestCase
         $this->assertDatabaseHas('users', ['email' => 'test@example.com']);
     }
 
+    public function test_new_account_uses_the_browser_language(): void
+    {
+        foreach (['de-AT,de;q=0.9,en;q=0.8' => 'de', 'ja' => 'en'] as $header => $expected) {
+            $this->withHeader('Accept-Language', $header)->post('/register', [
+                'name' => 'Test User',
+                'email' => $expected.'@example.com',
+                'password' => 'password123',
+                'password_confirmation' => 'password123',
+            ]);
+
+            $this->assertDatabaseHas('users', ['email' => $expected.'@example.com', 'preferred_language' => $expected]);
+            auth()->logout();
+        }
+    }
+
     public function test_authenticated_user_redirected_from_register(): void
     {
         $this->actingAsUser();
