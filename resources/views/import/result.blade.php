@@ -87,6 +87,14 @@
         </div>
         @endif
 
+        <!-- Goodreads exports contain no covers -->
+        @if($importHistory->imported_count > 0 && auth()->user()->books()->withoutCover()->exists())
+        <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-6">
+            <p class="text-sm text-gray-700 mb-2">{{ __('app.covers.import_hint') }}</p>
+            <a href="{{ route('covers.missing') }}" class="text-indigo-600 hover:text-indigo-700 text-sm font-medium">{{ __('app.covers.title') }} →</a>
+        </div>
+        @endif
+
         <!-- Actions -->
         <div class="flex gap-4">
             <a href="{{ route('books.index') }}" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3 px-6 rounded-lg text-center">

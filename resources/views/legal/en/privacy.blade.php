@@ -56,7 +56,7 @@
 <p>The legal basis is Art. 6(1)(b) GDPR, because the search is a function you request.</p>
 
 <h3>Cover images from external servers</h3>
-<p>The application usually stores the covers of books you add on its own server. In search results, when comparing book data and for books without a stored cover, however, your browser loads the image directly from the respective provider, for example Open Library (Internet Archive){{ $usesGoogleBooks ? ' or Google' : '' }}. That provider then receives your IP address, browser details and the address of this website, and may set its own cookies. We have no influence on this.</p>
+<p>The application usually stores the covers of books you add on its own server. In search results, when comparing book data, in the suggestions for missing covers and for books without a stored cover, however, your browser loads the image directly from the respective provider, for example Open Library (Internet Archive){{ $usesGoogleBooks ? ' or Google' : '' }}. That provider then receives your IP address, browser details and the address of this website, and may set its own cookies. We have no influence on this.</p>
 <p>The legal basis is Art. 6(1)(f) GDPR. The legitimate interest is that you can recognise the right edition by its cover.</p>
 <p>Data may be transferred to the USA in the process. @if($usesGoogleBooks)Google LLC is covered by the European Commission's adequacy decision on the EU-US Data Privacy Framework (Art. 45 GDPR). @endif We are not aware of such a certification for the Internet Archive; the transfer is only needed to display the search you started (Art. 49(1)(b) GDPR).</p>
 

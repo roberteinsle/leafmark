@@ -8,11 +8,18 @@
     {{-- Main Content --}}
     <div class="{{ $familyReading->isNotEmpty() ? 'lg:flex-1 lg:min-w-0' : 'w-full' }}">
 
-    <div class="flex justify-between items-center mb-8">
+    <div class="flex flex-wrap justify-between items-center gap-3 mb-8">
         <h1 class="text-3xl font-bold text-gray-900">{{ __('app.books.title') }}</h1>
-        <a href="{{ route('books.create') }}" class="hidden sm:inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-lg">
-            {{ __('app.books.add_book') }}
-        </a>
+        <div class="flex items-center gap-3">
+            @if($missingCovers > 0)
+            <a href="{{ route('covers.missing') }}" class="inline-block bg-white hover:bg-gray-50 border border-gray-300 text-gray-700 font-medium py-2 px-4 rounded-lg">
+                {{ __('app.covers.link', ['count' => $missingCovers]) }}
+            </a>
+            @endif
+            <a href="{{ route('books.create') }}" class="hidden sm:inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-lg">
+                {{ __('app.books.add_book') }}
+            </a>
+        </div>
     </div>
 
     <!-- Reading Challenge Widget -->

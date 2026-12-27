@@ -51,6 +51,12 @@ Auf der Buchseite lassen sich alle Angaben ändern: Reihe und Band, Bewertung un
 
 Pro Buch sind mehrere Cover möglich (JPEG, PNG, GIF, WebP, bis 25 MB je Bild, bis zu 10 auf einmal). Eines davon ist das Hauptcover. Gibt es kein eigenes Cover, nutzt Leafmark das Bild der Buchquelle.
 
+### Fehlende Cover ergänzen
+
+Haben Bücher noch kein Cover, erscheint in der Bücherliste der Knopf **Fehlende Cover** mit der Anzahl. Er führt Buch für Buch durch die Bibliothek: Leafmark sucht Cover bei Google Books (nur mit API-Schlüssel) und Open Library, zuerst über die ISBN, sonst über Titel und Autor. Ein Klick auf das passende Bild speichert es und zeigt das nächste Buch. **Keins davon, überspringen** stellt das Buch ans Ende; beim nächsten Aufruf kommen zuerst die noch nicht gesehenen Bücher. Du kannst jederzeit aufhören und später weitermachen. Vorhandene Cover werden nie ersetzt.
+
+Jedes Buch verbraucht ein bis zwei Abfragen des Google-Kontingents der Instanz (kostenlos sind 1.000 pro Tag für alle Nutzer zusammen).
+
 ## Mehrere Bücher auf einmal
 
 In der Bücherliste lassen sich Bücher markieren und gemeinsam löschen, mit Tags versehen oder von einem Tag lösen.
@@ -81,6 +87,8 @@ Jede Liste (Alle, Lese ich gerade, Möchte ich lesen, Gelesen) merkt sich ihre e
 | Date Added, Date Read | Hinzugefügt am, Beendet am; bei „Lese ich gerade“ gilt Hinzugefügt als Beginn |
 
 Unsichtbare Steuerzeichen und doppelte Leerzeichen aus Goodreads werden entfernt.
+
+Cover enthält die CSV-Datei nicht. Sie lassen sich nach dem Import über [Fehlende Cover ergänzen](#fehlende-cover-ergänzen) nachladen.
 
 **Dubletten** werden immer übersprungen. Erkannt werden sie an Goodreads-ID, ISBN-13, ISBN-10 oder Titel plus Autor. Ein zweiter Import derselben Datei legt also nichts doppelt an, ergänzt aber fehlende Regal-Tags.
 

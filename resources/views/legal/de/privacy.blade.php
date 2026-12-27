@@ -56,7 +56,7 @@
 <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, weil die Suche eine von dir angeforderte Funktion ist.</p>
 
 <h3>Cover-Bilder von externen Servern</h3>
-<p>Übernommene Cover speichert die Anwendung in der Regel auf dem eigenen Server. In den Suchergebnissen, beim Abgleich von Buchdaten und bei Büchern ohne gespeichertes Cover lädt dein Browser das Bild aber direkt beim jeweiligen Anbieter, zum Beispiel bei Open Library (Internet Archive){{ $usesGoogleBooks ? ' oder Google' : '' }}. Dieser Anbieter erhält dabei deine IP-Adresse, Angaben zu deinem Browser und die Adresse dieser Website und kann eigene Cookies setzen. Darauf haben wir keinen Einfluss.</p>
+<p>Übernommene Cover speichert die Anwendung in der Regel auf dem eigenen Server. In den Suchergebnissen, beim Abgleich von Buchdaten, bei den Vorschlägen für fehlende Cover und bei Büchern ohne gespeichertes Cover lädt dein Browser das Bild aber direkt beim jeweiligen Anbieter, zum Beispiel bei Open Library (Internet Archive){{ $usesGoogleBooks ? ' oder Google' : '' }}. Dieser Anbieter erhält dabei deine IP-Adresse, Angaben zu deinem Browser und die Adresse dieser Website und kann eigene Cookies setzen. Darauf haben wir keinen Einfluss.</p>
 <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse ist, dass du die richtige Ausgabe am Cover erkennst.</p>
 <p>Dabei können Daten in die USA gelangen. @if($usesGoogleBooks)Für Google LLC gilt der Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework (Art. 45 DSGVO). @endif Für das Internet Archive ist uns keine solche Zertifizierung bekannt; die Übermittlung ist nur nötig, um die von dir ausgelöste Suche anzuzeigen (Art. 49 Abs. 1 lit. b DSGVO).</p>
 
