@@ -7,6 +7,7 @@ use App\Mail\MagicLinkMail;
 use App\Models\LoginToken;
 use App\Models\SystemSetting;
 use App\Models\User;
+use App\Services\DailyLimitService;
 use App\Services\EmailVerificationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -31,7 +32,7 @@ class MagicLinkController extends Controller
         return view('auth.magic-link');
     }
 
-    public function send(Request $request, EmailVerificationService $verification): RedirectResponse
+    public function send(Request $request, EmailVerificationService $verification, DailyLimitService $limits): RedirectResponse
     {
         abort_unless(SystemSetting::isSmtpEnabled(), 404);
 
@@ -45,7 +46,7 @@ class MagicLinkController extends Controller
             // Erst die Adresse bestätigen: Sonst könnte jemand ein Konto mit fremder Adresse anlegen
             // und behielte sein Passwort, wenn die echte Person sich per Link anmeldet
             $verification->send($user);
-        } elseif ($user) {
+        } elseif ($user && $limits->allowMail($user->email)) {
             $token = LoginToken::issueFor($user);
             $url = URL::temporarySignedRoute(
                 'login.magic.confirm',

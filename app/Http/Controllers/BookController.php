@@ -8,6 +8,7 @@ use App\Services\AmazonScraperService;
 use App\Services\BigBookApiService;
 use App\Services\BookBrainzService;
 use App\Services\CoverImageService;
+use App\Services\DailyLimitService;
 use App\Services\DnbService;
 use App\Services\GoogleBooksService;
 use App\Services\OpenLibraryService;
@@ -457,7 +458,7 @@ class BookController extends Controller implements HasMiddleware
         return view('books.edit', compact('book'));
     }
 
-    public function update(Request $request, Book $book, CoverImageService $coverService): RedirectResponse
+    public function update(Request $request, Book $book, CoverImageService $coverService, DailyLimitService $limits): RedirectResponse
     {
         if ($book->user_id !== auth()->id()) {
             abort(403, 'Unauthorized action.');
@@ -492,6 +493,10 @@ class BookController extends Controller implements HasMiddleware
         // Handle cover image upload
         if ($request->hasFile('cover_image')) {
             $file = $request->file('cover_image');
+
+            if (! $limits->allowUpload($request->user(), [$file])) {
+                return back()->with('error', __('app.books.upload_limit_reached'))->withInput();
+            }
 
             // File name based on ISBN or book ID
             $identifier = $book->isbn13 ?? $book->isbn ?? $book->id;
@@ -768,7 +773,7 @@ class BookController extends Controller implements HasMiddleware
         return back()->with('success', 'Progress entry deleted!');
     }
 
-    public function uploadCover(Request $request, Book $book, CoverImageService $coverService): RedirectResponse
+    public function uploadCover(Request $request, Book $book, CoverImageService $coverService, DailyLimitService $limits): RedirectResponse
     {
         if ($book->user_id !== auth()->id()) {
             abort(403, 'Unauthorized action.');
@@ -778,6 +783,10 @@ class BookController extends Controller implements HasMiddleware
             'cover_images' => 'required|array|max:10',
             'cover_images.*' => 'image|mimes:jpeg,jpg,png,gif,webp|max:25600', // 25MB each
         ]);
+
+        if (! $limits->allowUpload($request->user(), $request->file('cover_images'))) {
+            return back()->with('error', __('app.books.upload_limit_reached'));
+        }
 
         $uploadedCount = 0;
 

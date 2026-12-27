@@ -84,6 +84,8 @@ First registered user, or the user whose email matches `ADMIN_EMAIL`, becomes ad
 
 Named limiters live in `AppServiceProvider::configureRateLimiting()`: `login` (password, magic link, 2FA, confirm), `register`, `verify-email` (email confirmation; mails per account are limited in `EmailVerificationService`), `external-api` (30/min and 500/day per user, applied in `BookController::middleware()` to every action that calls external book APIs or Amazon), and `expensive` (imports and exports). New endpoints that are costly or call external services need one of these.
 
+Daily limits that span several routes live in `DailyLimitService`: mails to users (per recipient and for the whole instance; call `allowMail()` before every new kind of mail) and cover uploads (volume per user). They must never block passkey or password sign-in.
+
 ### Data model
 
 User → Books, Tags, ReadingChallenges, ImportHistory, BookViewPreferences, Passkeys, LoginTokens; User ↔ Family (`family_id`, family `owner_id`, so the relationship is circular). Book → BookCovers, ReadingProgressHistory; Book ↔ Tag via `book_tag`. Books have status `want_to_read` / `currently_reading` / `read` with `added_at` / `started_at` / `finished_at`. Everything is user-scoped. Family membership does **not** share the library; members only see each other's name, email, book count and the book currently being read (`books/partials/family-reading-widget`). Admins cannot see other users' books. Deleting books or users cascades in the database only, so cover files are removed explicitly (`CoverImageService::pathsForBooks()` before, `deleteUnused()` after).

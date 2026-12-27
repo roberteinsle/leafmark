@@ -199,6 +199,7 @@ return [
         'current_label' => 'Current',
         'new_from_api' => 'New from API',
         'invalid_image_type' => 'Please upload a valid image file (JPEG, PNG, GIF, or WebP).',
+        'upload_limit_reached' => 'You have reached today\'s limit for uploads. Please try again tomorrow.',
         'file_too_large' => 'File size must be less than 25MB.',
         'selected_file' => 'Selected',
         'selected_files' => 'Selected :count file(s)',
