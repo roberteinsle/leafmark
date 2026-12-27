@@ -774,7 +774,7 @@ return [
         'secret_keep' => 'Enregistré – laisse vide pour conserver',
         'mail_test_sent' => 'E-mail de test envoyé à :email.',
         'mail_test_failed' => 'L\'e-mail de test n\'a pas pu être envoyé : :error',
-        'mail_test_body' => 'Ceci est un e-mail de test de Leafmark. Tes paramètres SMTP fonctionnent.',
+        'mail_test_body' => 'Ceci est un e-mail de test de Leafmark. Vos paramètres SMTP fonctionnent.',
         'mail_test_subject' => 'E-mail de test Leafmark',
         'mail_test_disabled' => 'Active et enregistre d\'abord les paramètres SMTP.',
         'mail_saved' => 'Paramètres e-mail enregistrés.',

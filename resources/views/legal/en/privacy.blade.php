@@ -23,7 +23,7 @@
 <h2>3. Account and sign-in</h2>
 <p>For your account, the application stores:</p>
 <ul>
-    <li>name, email address, chosen language, time of registration and of the last sign-in</li>
+    <li>name, email address, language (taken from your browser settings at registration, can be changed later), time of registration and of the last sign-in</li>
     <li>your password, only as an irreversible hash</li>
     <li>for two-factor authentication, the key and the recovery codes, encrypted</li>
     <li>for passkeys, the public key, its identifier, the name you gave it and when it was last used; biometric data such as your fingerprint or face never leaves your device</li>

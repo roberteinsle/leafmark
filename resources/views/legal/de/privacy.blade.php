@@ -23,7 +23,7 @@
 <h2>3. Konto und Anmeldung</h2>
 <p>Für dein Konto speichert die Anwendung:</p>
 <ul>
-    <li>Name, E-Mail-Adresse, gewählte Sprache, Zeitpunkt der Registrierung und der letzten Anmeldung</li>
+    <li>Name, E-Mail-Adresse, Sprache (bei der Registrierung aus den Browsereinstellungen übernommen, später änderbar), Zeitpunkt der Registrierung und der letzten Anmeldung</li>
     <li>dein Passwort, nur als nicht umkehrbaren Hash-Wert</li>
     <li>bei Zwei-Faktor-Anmeldung den Schlüssel und die Wiederherstellungscodes, verschlüsselt</li>
     <li>bei Passkeys den öffentlichen Schlüssel, seine Kennung, den von dir vergebenen Namen und die letzte Nutzung; biometrische Daten wie Fingerabdruck oder Gesicht verlassen dein Gerät nicht</li>

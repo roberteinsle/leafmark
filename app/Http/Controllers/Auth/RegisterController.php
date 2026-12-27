@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Models\SystemSetting;
 use App\Services\EmailVerificationService;
+use App\Services\LanguageService;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -26,7 +27,7 @@ class RegisterController extends Controller
         return view('auth.register');
     }
 
-    public function register(Request $request, EmailVerificationService $verification): RedirectResponse
+    public function register(Request $request, EmailVerificationService $verification, LanguageService $languages): RedirectResponse
     {
         // Check if registration is enabled
         if (!SystemSetting::isRegistrationEnabled()) {
@@ -78,13 +79,18 @@ class RegisterController extends Controller
         // If the address must be confirmed, ADMIN_EMAIL applies after that (EmailVerificationService::confirm)
         $isAdmin = $isFirstUser || ($isAdminEmail && !$needsVerification);
 
+        // Browser language if available; the first entry (APP_LOCALE) applies when nothing matches
+        $language = $request->getPreferredLanguage(
+            array_values(array_unique([config('app.locale', 'en'), ...$languages->getAvailableLanguages()]))
+        );
+
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
             'email_verified_at' => $needsVerification ? null : now(),
             'is_admin' => $isAdmin,
-            'preferred_language' => config('app.locale', 'en'), // Set default language from APP_LOCALE
+            'preferred_language' => $language,
         ]);
 
         event(new Registered($user));
