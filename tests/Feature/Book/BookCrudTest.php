@@ -185,8 +185,27 @@ class BookCrudTest extends TestCase
         $book = Book::factory()->create(['user_id' => $user->id]);
 
         $timestamp = $book->added_at->timestamp;
-        $this->assertEquals($timestamp, $book->getRouteKey());
+        $this->assertEquals("{$timestamp}-{$book->id}", $book->getRouteKey());
 
         $this->get("/books/{$timestamp}")->assertStatus(200);
+    }
+
+    public function test_books_added_at_the_same_moment_have_their_own_address(): void
+    {
+        $user = $this->actingAsUser();
+        $day = '2020-01-05 00:00:00';
+        $first = Book::factory()->create(['user_id' => $user->id, 'title' => 'First', 'added_at' => $day]);
+        $second = Book::factory()->create(['user_id' => $user->id, 'title' => 'Second', 'added_at' => $day]);
+        $foreign = Book::factory()->create(['added_at' => $day]);
+
+        $this->get(route('books.show', $second))->assertOk()->assertViewHas('book', fn ($book) => $book->is($second));
+        $this->patch(route('books.status', $second), ['status' => 'read']);
+        $this->assertSame('want_to_read', $first->fresh()->status);
+        $this->assertSame('read', $second->fresh()->status);
+
+        $this->get(route('books.show', $foreign))->assertNotFound();
+        // Older links: only the timestamp, or the ID
+        $this->get("/books/{$first->added_at->timestamp}")->assertOk()->assertViewHas('book', fn ($book) => $book->is($first));
+        $this->get("/books/{$second->id}")->assertOk()->assertViewHas('book', fn ($book) => $book->is($second));
     }
 }

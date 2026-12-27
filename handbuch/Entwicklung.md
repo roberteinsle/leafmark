@@ -41,7 +41,7 @@ Das kostenlose Kontingent sind 120 Core-Stunden im Monat (60 Stunden auf einer 2
 ## Grundregeln
 
 - **Nur Postgres.** `LIKE` unterscheidet dort Groß- und Kleinschreibung; für Suchen `whereLike()` verwenden.
-- **Book-URLs nutzen den Zeitstempel von `added_at`**, nicht die ID.
+- **Book-URLs bestehen aus dem Zeitstempel von `added_at` und der ID** (`/books/1700000000-42`). Der Zeitstempel allein ist nicht eindeutig, weil Goodreads nur den Tag liefert. Ältere Links nur mit Zeitstempel funktionieren weiter.
 - **`env()` nur in `config/`**, weil der Container die Konfiguration cacht.
 - **Neue Texte** zuerst in `lang/en/app.php`, dieselben Schlüssel in `de`, `fr`, `it`, `pl`, `es`.
 - **Keine persönlichen Daten des Maintainers** im Repository: Platzhalter (`<owner>`, `example.com`) und Umgebungsvariablen verwenden.

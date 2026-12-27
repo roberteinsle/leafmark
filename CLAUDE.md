@@ -12,7 +12,7 @@ Version: `app.version` in `config/app.php`, shown in the footer with the commit 
 
 ## ⚠️ Things that bite
 
-- **Book route keys are Unix timestamps of `added_at`, not IDs.** `Book::getRouteKey()` / `resolveRouteBinding()` resolve by timestamp (fallback: ID) and always scope to `auth()->id()`. Routes use `where('book', '[0-9]+')`.
+- **Book route keys are `<timestamp of added_at>-<id>`.** The timestamp alone is not unique (Goodreads only exports the day). Older links with only the timestamp or ID still resolve. `Book::resolveRouteBinding()` always scopes to `auth()->id()`. Routes use `where('book', Book::ROUTE_PATTERN)`.
 - **Route order in `routes/web.php` matters:** cover routes before `DELETE /books/{book}`; specific `/books/...` routes before `Route::resource('books')`.
 - **Postgres only** (production, CI and tests). Postgres `LIKE` is case-sensitive: use `whereLike()` for user-facing search. Tests need the Postgres container running (`docker compose up -d db`).
 - **`APP_KEY` must never change in production**: 2FA secrets and recovery codes are stored with the `encrypted` cast.

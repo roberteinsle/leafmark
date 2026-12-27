@@ -73,7 +73,7 @@ class BookTest extends TestCase
         $user = $this->createUser();
         $book = Book::factory()->create(['user_id' => $user->id]);
 
-        $this->assertEquals($book->added_at->timestamp, $book->getRouteKey());
+        $this->assertEquals($book->added_at->timestamp.'-'.$book->id, $book->getRouteKey());
     }
 
     public function test_scopes_filter_correctly(): void
