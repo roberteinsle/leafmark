@@ -92,13 +92,13 @@
                 form.submit();
             }
         }">
-            <div class="flex items-center justify-between mb-2">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
                 <h3 class="font-semibold text-blue-900">{{ __('app.books.refresh_from_api') }}</h3>
-                <div class="flex gap-2">
-                    <button type="button" @click="fetchData('google')" :disabled="loading" class="text-sm bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded disabled:opacity-50">Google Books</button>
-                    <button type="button" @click="fetchData('bigbook')" :disabled="loading" class="text-sm bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded disabled:opacity-50">Big Book</button>
-                    <button type="button" @click="fetchData('openlibrary')" :disabled="loading" class="text-sm bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded disabled:opacity-50">Open Library</button>
-                    <button type="button" @click="fetchData('dnb')" :disabled="loading" class="text-sm bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded disabled:opacity-50">DNB</button>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" @click="fetchData('google')" :disabled="loading" class="text-sm bg-blue-600 hover:bg-blue-700 text-white px-3 py-3 sm:py-1 rounded disabled:opacity-50">Google Books</button>
+                    <button type="button" @click="fetchData('bigbook')" :disabled="loading" class="text-sm bg-blue-600 hover:bg-blue-700 text-white px-3 py-3 sm:py-1 rounded disabled:opacity-50">Big Book</button>
+                    <button type="button" @click="fetchData('openlibrary')" :disabled="loading" class="text-sm bg-blue-600 hover:bg-blue-700 text-white px-3 py-3 sm:py-1 rounded disabled:opacity-50">Open Library</button>
+                    <button type="button" @click="fetchData('dnb')" :disabled="loading" class="text-sm bg-blue-600 hover:bg-blue-700 text-white px-3 py-3 sm:py-1 rounded disabled:opacity-50">DNB</button>
                 </div>
             </div>
             <p class="text-sm text-blue-700" x-show="!open">{{ __('app.books.refresh_hint') }}</p>
@@ -173,7 +173,7 @@
                 @enderror
             </div>
 
-            <div class="grid grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label for="series" class="block text-sm font-medium text-gray-700">{{ __('app.books.series') }}</label>
                     <input type="text" name="series" id="series" value="{{ old('series', $book->series) }}"
@@ -193,7 +193,7 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label for="isbn" class="block text-sm font-medium text-gray-700">{{ __('app.books.isbn') }}</label>
                     <input type="text" name="isbn" id="isbn" value="{{ old('isbn', $book->isbn) }}"
@@ -222,7 +222,7 @@
                 @enderror
             </div>
 
-            <div class="grid grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label for="published_date" class="block text-sm font-medium text-gray-700">{{ __('app.books.published_date') }}</label>
                     <input type="date" name="published_date" id="published_date" value="{{ old('published_date', $book->published_date ? $book->published_date->format('Y-m-d') : '') }}"
@@ -260,7 +260,7 @@
                 @enderror
             </div>
 
-            <div class="grid grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label for="started_at" class="block text-sm font-medium text-gray-700">{{ __('app.books.started_reading') }}</label>
                     <input type="date" name="started_at" id="started_at" value="{{ old('started_at', $book->started_at ? $book->started_at->format('Y-m-d') : '') }}"

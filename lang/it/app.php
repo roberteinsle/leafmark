@@ -74,6 +74,7 @@ return [
         'delete_cover_confirm' => 'Vuoi davvero eliminare questa copertina?',
         'bulk_delete_confirm' => 'Vuoi davvero eliminare :count libro/i?',
         'delete_confirm' => 'Vuoi davvero eliminare questo libro?',
+        'source' => 'Fonte',
         'all_sources' => 'Tutte le fonti',
         'bookbrainz' => 'BookBrainz',
         'google_books' => 'Google Books',

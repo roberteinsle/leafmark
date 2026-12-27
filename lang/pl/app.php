@@ -74,6 +74,7 @@ return [
         'delete_cover_confirm' => 'Czy na pewno chcesz usunąć tę okładkę?',
         'bulk_delete_confirm' => 'Czy na pewno chcesz usunąć zaznaczone książki (:count)?',
         'delete_confirm' => 'Czy na pewno chcesz usunąć tę książkę?',
+        'source' => 'Źródło',
         'all_sources' => 'Wszystkie źródła',
         'bookbrainz' => 'BookBrainz',
         'google_books' => 'Google Books',

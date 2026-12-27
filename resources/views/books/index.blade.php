@@ -10,7 +10,7 @@
 
     <div class="flex justify-between items-center mb-8">
         <h1 class="text-3xl font-bold text-gray-900">{{ __('app.books.title') }}</h1>
-        <a href="{{ route('books.create') }}" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-lg">
+        <a href="{{ route('books.create') }}" class="hidden sm:inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-lg">
             {{ __('app.books.add_book') }}
         </a>
     </div>
@@ -18,7 +18,7 @@
     <!-- Reading Challenge Widget -->
     @if($challenge)
     <div class="mb-6 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-lg shadow-lg p-6 text-white">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 sm:gap-0">
             <div class="flex-1">
                 <div class="flex items-center gap-3 mb-3">
                     <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -59,8 +59,8 @@
                 @endif
             </div>
 
-            <div class="ml-6">
-                <a href="{{ route('challenge.index') }}" class="inline-block bg-white bg-opacity-20 hover:bg-opacity-30 text-white font-medium py-2 px-4 rounded-lg transition">
+            <div class="sm:ml-6">
+                <a href="{{ route('challenge.index') }}" class="block sm:inline-block text-center bg-white bg-opacity-20 hover:bg-opacity-30 text-white font-medium py-2 px-4 rounded-lg transition">
                     {{ __('app.challenge.view_details') }}
                 </a>
             </div>
@@ -71,7 +71,7 @@
     <!-- Active Author Filter Indicator -->
     @if(request('author'))
     <div class="mb-6 bg-blue-50 border-l-4 border-blue-500 p-4 rounded-lg">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
                 <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
@@ -103,12 +103,12 @@
 
     <!-- Search and Bulk Actions -->
     <div class="mb-6 bg-white rounded-lg shadow p-4">
-        <form action="{{ route('books.index') }}" method="GET" class="flex gap-4">
+        <form action="{{ route('books.index') }}" method="GET" class="flex flex-wrap sm:flex-nowrap gap-3 sm:gap-4">
             <input type="text"
                    name="search"
                    value="{{ request('search') }}"
                    placeholder="{{ __('app.books.search_placeholder') }}"
-                   class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                   class="w-full sm:w-auto sm:flex-1 min-w-0 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
 
             @if(request('status'))
                 <input type="hidden" name="status" value="{{ request('status') }}">
@@ -122,12 +122,12 @@
                 <input type="hidden" name="author" value="{{ request('author') }}">
             @endif
 
-            <button type="submit" class="px-6 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700">
+            <button type="submit" class="flex-1 sm:flex-none px-6 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700">
                 {{ __('app.books.search') }}
             </button>
 
             @if(request('search'))
-                <a href="{{ route('books.index', request()->only(['status', 'sort', 'author'])) }}" class="px-6 py-2 bg-gray-200 text-gray-700 font-medium rounded-lg hover:bg-gray-300">
+                <a href="{{ route('books.index', request()->only(['status', 'sort', 'author'])) }}" class="flex-1 sm:flex-none text-center px-6 py-2 bg-gray-200 text-gray-700 font-medium rounded-lg hover:bg-gray-300">
                     {{ __('app.books.clear') }}
                 </a>
             @endif
@@ -135,13 +135,13 @@
 
         <!-- Bulk Actions -->
         @if($books->isNotEmpty())
-        <div class="mt-4 flex items-center justify-between">
+        <div class="mt-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
             <div class="flex items-center gap-3">
                 <input type="checkbox" id="select-all" class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
                 <label for="select-all" class="text-sm text-gray-700">{{ __('app.books.select_all') }}</label>
                 <span id="selection-count" class="text-sm text-gray-600 ml-2"></span>
             </div>
-            <div class="flex gap-2">
+            <div class="flex flex-wrap gap-2">
                 <button type="button"
                         id="bulk-add-tags-btn"
                         class="px-4 py-2 bg-green-600 text-white font-medium rounded-lg hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed"
@@ -167,8 +167,8 @@
 
     <!-- Filter Tabs with Sort -->
     <div class="mb-6">
-        <div class="flex justify-between items-center">
-            <div class="flex space-x-4">
+        <div class="relative flex flex-wrap lg:flex-nowrap justify-between items-center gap-3 lg:gap-0">
+            <div class="flex flex-wrap lg:flex-nowrap gap-2 lg:gap-4 w-full lg:w-auto">
                 <a href="{{ route('books.index', request()->only(['search', 'sort'])) }}" class="px-4 py-2 rounded-lg {{ !request('status') ? 'bg-indigo-600 text-white' : 'bg-white text-gray-700' }}">
                     {{ __('app.books.all_books') }} <span class="ml-2 text-sm opacity-75">({{ $counts['all'] }})</span>
                 </a>
@@ -213,7 +213,7 @@
 
             <!-- Column Settings (only visible in table view) -->
             @if($viewPref->view_mode === 'table')
-            <div x-data="{ open: false }" class="relative">
+            <div x-data="{ open: false }" class="lg:relative">
                 <button @click="open = !open" class="px-3 py-1.5 border border-gray-300 rounded-lg bg-white text-gray-700 hover:bg-gray-50 transition-colors flex items-center gap-2">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
@@ -296,7 +296,7 @@
             @endif
 
             <!-- Sort Dropdown -->
-            <form action="{{ route('books.index') }}" method="GET" class="inline-block">
+            <form action="{{ route('books.index') }}" method="GET" class="inline-block max-w-full">
                 @if(request('status'))
                     <input type="hidden" name="status" value="{{ request('status') }}">
                 @endif
@@ -309,7 +309,7 @@
                 @endphp
                 <select name="sort"
                         onchange="this.form.submit()"
-                        class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white">
+                        class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white max-w-full">
                     <option value="added_at_desc" {{ $currentSort === 'added_at_desc' ? 'selected' : '' }}>{{ __('app.books.sort_added_newest') }}</option>
                     <option value="added_at_asc" {{ $currentSort === 'added_at_asc' ? 'selected' : '' }}>{{ __('app.books.sort_added_oldest') }}</option>
                     <option value="title_asc" {{ $currentSort === 'title_asc' ? 'selected' : '' }}>{{ __('app.books.sort_title_az') }}</option>
@@ -471,7 +471,7 @@
                                             {{ $book->status === 'read' ? 'bg-green-100 text-green-800' : '' }}
                                             {{ $book->status === 'currently_reading' ? 'bg-blue-100 text-blue-800' : '' }}
                                             {{ $book->status === 'want_to_read' ? 'bg-gray-100 text-gray-800' : '' }}">
-                                            {{ __('app.books' . $book->status) }}
+                                            {{ __('app.books.' . $book->status) }}
                                         </span>
                                     </td>
                                 @elseif($column === 'rating')
@@ -723,7 +723,7 @@
     @endif
     @endif
 
-    <div class="mt-6 flex items-center justify-between">
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
         <div>
             {{ $books->links() }}
         </div>
@@ -757,7 +757,7 @@
 
 <!-- Add Tags Modal -->
 <div id="add-tags-modal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
-    <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+    <div class="relative top-20 mx-auto p-5 border w-96 max-w-[calc(100%-2rem)] shadow-lg rounded-md bg-white">
         <div class="mt-3">
             <h3 class="text-lg font-medium text-gray-900 mb-4">{{ __('app.books.add_tags_to_books') }}</h3>
             <div class="mt-2">
@@ -786,7 +786,7 @@
 
 <!-- Remove Tag Modal -->
 <div id="remove-tag-modal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
-    <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+    <div class="relative top-20 mx-auto p-5 border w-96 max-w-[calc(100%-2rem)] shadow-lg rounded-md bg-white">
         <div class="mt-3">
             <h3 class="text-lg font-medium text-gray-900 mb-4">{{ __('app.books.remove_tag_from_books') }}</h3>
             <div class="mt-2">

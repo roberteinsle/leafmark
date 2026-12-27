@@ -209,6 +209,7 @@ return [
         'openlibrary' => 'Open Library',
         'google_books' => 'Google Books',
         'bookbrainz' => 'BookBrainz',
+        'source' => 'Source',
         'all_sources' => 'All Sources',
 
         // Messages

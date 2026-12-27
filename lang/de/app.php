@@ -178,6 +178,7 @@ return [
         'openlibrary' => 'Open Library',
         'google_books' => 'Google Books',
         'bookbrainz' => 'BookBrainz',
+        'source' => 'Quelle',
         'all_sources' => 'Alle Quellen',
 
         // Messages
