@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\SystemSetting;
+use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -15,6 +16,12 @@ class BigBookApiService
     {
         // Use global API key from system settings
         $this->apiKey = SystemSetting::getSecret('bigbook_api_key');
+    }
+
+    /** Schlüssel im Header statt in der URL: Adressen landen bei Verbindungsfehlern im Protokoll */
+    protected function http(): PendingRequest
+    {
+        return Http::timeout(10)->withHeaders(['x-api-key' => $this->apiKey]);
     }
 
     /**
@@ -30,7 +37,6 @@ class BigBookApiService
         try {
             // Build search parameters
             $params = [
-                'api-key' => $this->apiKey,
                 'number' => $limit,
             ];
 
@@ -48,7 +54,7 @@ class BigBookApiService
             // Note: Big Book API does not support language filtering in search
             // Language preference is ignored for this provider
 
-            $response = Http::timeout(10)->get("{$this->baseUrl}/search-books", $params);
+            $response = $this->http()->get("{$this->baseUrl}/search-books", $params);
 
             if ($response->successful()) {
                 $data = $response->json();
@@ -101,9 +107,7 @@ class BigBookApiService
         }
 
         try {
-            $response = Http::timeout(10)->get("{$this->baseUrl}/{$bigBookId}", [
-                'api-key' => $this->apiKey,
-            ]);
+            $response = $this->http()->get("{$this->baseUrl}/{$bigBookId}");
 
             if ($response->successful()) {
                 $data = $response->json();

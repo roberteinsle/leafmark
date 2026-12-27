@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\SystemSetting;
+use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -73,12 +74,9 @@ class GoogleBooksService
     public function testConnection(?string $apiKey = null): array
     {
         $params = ['q' => 'isbn:9780141439518', 'maxResults' => 1];
-        if ($apiKey ?? $this->apiKey) {
-            $params['key'] = $apiKey ?? $this->apiKey;
-        }
 
         try {
-            $response = Http::timeout(10)->get("{$this->baseUrl}/volumes", $params);
+            $response = $this->http($apiKey ?? $this->apiKey)->get("{$this->baseUrl}/volumes", $params);
         } catch (\Throwable $e) {
             return ['ok' => false, 'status' => null, 'message' => $e->getMessage()];
         }
@@ -119,6 +117,14 @@ class GoogleBooksService
         return $response?->successful() ? $this->formatResults($response->json()) : [];
     }
 
+    /** Schlüssel im Header statt in der URL: Adressen landen bei Verbindungsfehlern im Protokoll */
+    protected function http(?string $apiKey = null): PendingRequest
+    {
+        $request = Http::timeout(10);
+
+        return $apiKey ? $request->withHeaders(['X-Goog-Api-Key' => $apiKey]) : $request;
+    }
+
     /**
      * GET mit Timeout. Lehnt Google den Schlüssel ab (z. B. IP-Einschränkung passt nicht),
      * wird einmal ohne Schlüssel versucht und der Grund in $lastError festgehalten.
@@ -126,7 +132,7 @@ class GoogleBooksService
     protected function request(string $path, array $params): ?Response
     {
         try {
-            $response = Http::timeout(10)->get("{$this->baseUrl}/{$path}", $this->apiKey ? $params + ['key' => $this->apiKey] : $params);
+            $response = $this->http($this->apiKey)->get("{$this->baseUrl}/{$path}", $params);
 
             if ($this->apiKey && in_array($response->status(), [400, 403], true)) {
                 Log::warning('Google Books API rejected the API key, retrying without key', [
@@ -134,7 +140,7 @@ class GoogleBooksService
                     'reason' => $response->json('error.message'),
                 ]);
                 $this->lastError = self::ERROR_KEY_REJECTED;
-                $response = Http::timeout(10)->get("{$this->baseUrl}/{$path}", $params);
+                $response = $this->http()->get("{$this->baseUrl}/{$path}", $params);
             }
 
             // Ohne Schlüssel erlaubt Google 0 Abfragen pro Tag. Ein 429 der Wiederholung sagt daher

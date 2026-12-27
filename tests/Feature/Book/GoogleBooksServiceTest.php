@@ -3,6 +3,7 @@
 namespace Tests\Feature\Book;
 
 use App\Models\SystemSetting;
+use App\Services\BigBookApiService;
 use App\Services\GoogleBooksService;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
@@ -76,6 +77,24 @@ class GoogleBooksServiceTest extends TestCase
         $this->assertSame([], $service->search('Buch', 10, 'de'));
         $this->assertSame(GoogleBooksService::ERROR_KEY_REJECTED, $service->lastError);
         Http::assertSentCount(2);
+    }
+
+    public function test_api_keys_are_sent_as_header_and_never_in_the_url(): void
+    {
+        SystemSetting::setSecret('google_books_api_key', 'AIza-test-key');
+        SystemSetting::setSecret('bigbook_api_key', 'bb-test-key');
+        Http::fake(['*' => Http::response([])]);
+
+        $google = new GoogleBooksService;
+        $google->search('Buch', 10);
+        $google->testConnection();
+        $bigBook = new BigBookApiService;
+        $bigBook->search('Buch', 10);
+        $bigBook->getBook('123');
+
+        Http::assertSentCount(4);
+        Http::assertNotSent(fn ($request) => str_contains($request->url(), 'test-key'));
+        Http::assertNotSent(fn ($request) => ! $request->hasHeader('X-Goog-Api-Key', 'AIza-test-key') && ! $request->hasHeader('x-api-key', 'bb-test-key'));
     }
 
     public function test_quota_error_is_reported(): void
