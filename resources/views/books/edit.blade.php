@@ -21,10 +21,12 @@
         <div class="mb-8 border-l-4 border-blue-500 bg-blue-50 p-4" x-data="{
             open: false,
             loading: false,
+            error: null,
             data: null,
             selected: [],
             async fetchData(source) {
                 this.loading = true;
+                this.error = null;
                 try {
                     const response = await fetch('{{ route('books.fetch-api-data', $book) }}?source=' + source, {
                         method: 'GET',
@@ -41,10 +43,10 @@
                         this.data = result;
                         this.open = true;
                     } else {
-                        alert(result.error || result.message || @js(__('app.books.api_request_failed')));
+                        this.error = result.error || result.message || @js(__('app.books.api_request_failed'));
                     }
                 } catch (e) {
-                    alert(@js(__('app.books.api_request_failed')));
+                    this.error = @js(__('app.books.api_request_failed'));
                 } finally {
                     this.loading = false;
                 }
@@ -100,6 +102,9 @@
                     <button type="button" @click="fetchData('openlibrary')" :disabled="loading" class="text-sm bg-blue-600 hover:bg-blue-700 text-white px-3 py-3 sm:py-1 rounded disabled:opacity-50">Open Library</button>
                     <button type="button" @click="fetchData('dnb')" :disabled="loading" class="text-sm bg-blue-600 hover:bg-blue-700 text-white px-3 py-3 sm:py-1 rounded disabled:opacity-50">DNB</button>
                 </div>
+            </div>
+            <div role="alert">
+                <p x-show="error" x-text="error" x-cloak class="my-3 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded text-sm"></p>
             </div>
             <p class="text-sm text-blue-700" x-show="!open">{{ __('app.books.refresh_hint') }}</p>
             <div x-show="open" class="mt-4 space-y-2" x-cloak>
@@ -470,6 +475,7 @@
 
                     <input type="file" name="cover_images[]" id="cover_images_input" multiple accept="image/jpeg,image/jpg,image/png,image/gif,image/webp" class="hidden">
 
+                    @include('partials.inline-error', ['id' => 'cover-files-error'])
                     @error('cover_images')
                         <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                     @enderror
@@ -489,84 +495,6 @@
 
 @push('scripts')
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    const dropZone = document.getElementById('drop-zone');
-    const fileInput = document.getElementById('cover_image');
-    const fileNameDisplay = document.getElementById('file-name');
-
-    // Click to upload
-    dropZone.addEventListener('click', function(e) {
-        if (e.target.tagName !== 'INPUT') {
-            fileInput.click();
-        }
-    });
-
-    // Handle file selection
-    fileInput.addEventListener('change', function(e) {
-        handleFiles(this.files);
-    });
-
-    // Drag & Drop events
-    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
-        dropZone.addEventListener(eventName, preventDefaults, false);
-    });
-
-    function preventDefaults(e) {
-        e.preventDefault();
-        e.stopPropagation();
-    }
-
-    // Highlight drop zone when dragging over
-    ['dragenter', 'dragover'].forEach(eventName => {
-        dropZone.addEventListener(eventName, function() {
-            dropZone.classList.add('border-indigo-500', 'bg-indigo-50');
-        });
-    });
-
-    ['dragleave', 'drop'].forEach(eventName => {
-        dropZone.addEventListener(eventName, function() {
-            dropZone.classList.remove('border-indigo-500', 'bg-indigo-50');
-        });
-    });
-
-    // Handle dropped files
-    dropZone.addEventListener('drop', function(e) {
-        const dt = e.dataTransfer;
-        const files = dt.files;
-
-        if (files.length > 0) {
-            fileInput.files = files;
-            handleFiles(files);
-        }
-    });
-
-    function handleFiles(files) {
-        if (files.length > 0) {
-            const file = files[0];
-
-            // Validate file type
-            const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
-            if (!allowedTypes.includes(file.type)) {
-                alert(@json(__('app.books.invalid_image_type')));
-                fileInput.value = '';
-                return;
-            }
-
-            // Validate file size (25MB)
-            if (file.size > 25 * 1024 * 1024) {
-                alert(@json(__('app.books.file_too_large')));
-                fileInput.value = '';
-                return;
-            }
-
-            // Display file name
-            fileNameDisplay.textContent = '✓ ' + @json(__('app.books.selected_file')) + ': ' + file.name;
-            fileNameDisplay.classList.remove('hidden');
-            dropZone.classList.add('border-green-500');
-        }
-    }
-});
-
 // Cover management functions
 function deleteCover(coverId) {
     if (!confirm(@json(__('app.books.delete_cover_confirm')))) {
@@ -663,6 +591,8 @@ if (dropZoneCovers && fileInputCovers) {
 
     function handleCoverFiles(files) {
         if (files.length > 0) {
+            showInlineError('cover-files-error', '');
+
             // Validate each file
             const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
             let validCount = 0;
@@ -673,13 +603,13 @@ if (dropZoneCovers && fileInputCovers) {
 
                 // Validate file type
                 if (!allowedTypes.includes(file.type)) {
-                    invalidFiles.push(file.name + ' (invalid type)');
+                    invalidFiles.push(file.name + ': ' + @json(__('app.books.invalid_image_type')));
                     continue;
                 }
 
                 // Validate file size (25MB)
                 if (file.size > 25 * 1024 * 1024) {
-                    invalidFiles.push(file.name + ' (too large)');
+                    invalidFiles.push(file.name + ': ' + @json(__('app.books.file_too_large')));
                     continue;
                 }
 
@@ -687,7 +617,7 @@ if (dropZoneCovers && fileInputCovers) {
             }
 
             if (invalidFiles.length > 0) {
-                alert(@json(__('app.books.invalid_files')) + ':\n' + invalidFiles.join('\n'));
+                showInlineError('cover-files-error', @json(__('app.books.invalid_files')) + ':\n' + invalidFiles.join('\n'));
             }
 
             if (validCount > 0) {
