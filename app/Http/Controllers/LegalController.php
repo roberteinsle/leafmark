@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
- * Legal notice and privacy policy. The texts exist in German (authoritative) and English;
+ * Legal notice, privacy policy and terms of use. The texts exist in German (authoritative) and English;
  * the operator's details come from Admin → System Settings.
  */
 class LegalController extends Controller
@@ -22,6 +22,11 @@ class LegalController extends Controller
     public function privacy(Request $request): View
     {
         return $this->page($request, 'privacy');
+    }
+
+    public function terms(Request $request): View
+    {
+        return $this->page($request, 'terms');
     }
 
     private function page(Request $request, string $page): View

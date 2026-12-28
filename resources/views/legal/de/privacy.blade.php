@@ -30,6 +30,7 @@
     <li>bei der Anmeldung per E-Mail-Link den Hash-Wert eines Einmal-Codes, der 15 Minuten gültig ist</li>
 </ul>
 <p>Name, E-Mail-Adresse und Passwort sind für die Registrierung nötig. Ohne sie kannst du kein Konto anlegen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Nutzungsverhältnis).</p>
+<p>Leafmark ist für Personen ab 13 Jahren gedacht. Dein Alter fragen wir nicht ab und speichern es nicht. Erfahren wir, dass ein Konto einem Kind unter 13 gehört, löschen wir es.</p>
 
 <h2>4. Deine Bibliothek</h2>
 <p>Die Anwendung speichert, was du einträgst oder importierst: Bücher mit Status, Lesefortschritt und Zeitpunkten, Bewertungen und Rezensionen, Kaufdaten, Tags, Reihen, Cover, Leseziele, Anzeige-Einstellungen und ein Protokoll deiner Importe mit Dateiname. Hochgeladene Importdateien werden nach dem Abschluss oder Abbruch des Imports gelöscht. Schlägt ein Import fehl oder schließt du vorher die Seite, kann die Datei länger gespeichert bleiben.</p>
@@ -79,7 +80,7 @@
 <p>Eine Einwilligung ist dafür nicht nötig (§ 25 Abs. 2 Nr. 2 TDDDG). Rechtsgrundlage für die weitere Verarbeitung ist Art. 6 Abs. 1 lit. b DSGVO.</p>
 
 <h2>{{ $usesMail ? 9 : 8 }}. Speicherdauer und Löschung</h2>
-<p>Deine Daten bleiben gespeichert, bis du sie löschst oder dein Konto gelöscht wird. Einzelne Bücher, Tags und Leseziele löschst du selbst. Für die Löschung deines Kontos genügt eine formlose E-Mail an die oben genannte Adresse. Dabei werden auch deine Bibliothek und deine gespeicherten Cover gelöscht. Gehört dir eine Familiengruppe, wird sie ebenfalls aufgelöst.</p>
+<p>Deine Daten bleiben gespeichert, bis du sie löschst oder dein Konto gelöscht wird. Einzelne Bücher, Tags und Leseziele löschst du selbst. Auch dein Konto löschst du selbst: Einstellungen → Datenverwaltung → Konto löschen. Kennst du dein Passwort nicht mehr, genügt eine formlose E-Mail an die oben genannte Adresse. Mit dem Konto werden auch deine Bibliothek und deine gespeicherten Cover gelöscht. Gehört dir eine Familiengruppe, wird sie ebenfalls aufgelöst.</p>
 <p>In Sicherungskopien können gelöschte Daten noch enthalten sein, bis die jeweilige Kopie überschrieben wird.</p>
 
 <h2>{{ $usesMail ? 10 : 9 }}. Deine Rechte</h2>

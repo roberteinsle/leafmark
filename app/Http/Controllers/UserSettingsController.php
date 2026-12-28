@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\AccountDeletionService;
 use App\Services\EmailVerificationService;
 use App\Services\LanguageService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\View\View;
 
 class UserSettingsController extends Controller
@@ -15,11 +18,12 @@ class UserSettingsController extends Controller
         private EmailVerificationService $verification
     ) {}
 
-    public function edit(): View
+    public function edit(AccountDeletionService $accounts): View
     {
         return view('settings.edit', [
             'user' => auth()->user(),
             'availableLanguages' => $this->languageService->getLanguageNames(),
+            'isLastAdmin' => $accounts->isLastAdmin(auth()->user()),
         ]);
     }
 
@@ -73,5 +77,36 @@ class UserSettingsController extends Controller
 
         return redirect()->route('settings.edit')
             ->with('success', 'Settings updated successfully!');
+    }
+
+    /**
+     * Users delete their own account, confirmed with the password
+     */
+    public function destroy(Request $request, AccountDeletionService $accounts): RedirectResponse
+    {
+        $user = $request->user();
+        $back = redirect()->route('settings.edit', ['tab' => 'data']);
+
+        if ($accounts->isLastAdmin($user)) {
+            return $back->withErrors(['delete_password' => __('app.delete_account.last_admin')]);
+        }
+
+        $validator = Validator::make($request->only('delete_password'), [
+            'delete_password' => ['required', 'string', 'max:255', 'current_password'],
+        ], [
+            'delete_password' => __('app.delete_account.wrong_password'),
+        ]);
+
+        if ($validator->fails()) {
+            return $back->withErrors($validator);
+        }
+
+        // Before the deletion: logging out still writes to the user's row
+        Auth::logout();
+        $accounts->delete($user);
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('login')->with('success', __('app.delete_account.done'));
     }
 }

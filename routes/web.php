@@ -35,9 +35,10 @@ Route::get('/sitemap.xml', function () {
     return response()->view('sitemap')->header('Content-Type', 'application/xml');
 })->name('sitemap');
 
-// Legal notice and privacy policy (public once published under Admin → System Settings)
+// Legal notice, privacy policy and terms of use (public once published under Admin → System Settings)
 Route::get('/impressum', [LegalController::class, 'imprint'])->name('legal.imprint');
 Route::get('/datenschutz', [LegalController::class, 'privacy'])->name('legal.privacy');
+Route::get('/nutzungsbedingungen', [LegalController::class, 'terms'])->name('legal.terms');
 
 // Authentication routes
 Route::middleware('guest')->group(function () {
@@ -119,6 +120,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // User settings routes
     Route::get('/settings', [UserSettingsController::class, 'edit'])->name('settings.edit');
     Route::patch('/settings', [UserSettingsController::class, 'update'])->name('settings.update');
+    Route::delete('/settings/account', [UserSettingsController::class, 'destroy'])->name('settings.account.destroy')->middleware('throttle:login');
 
     // Passwort bestätigen (Ziel der Middleware password.confirm, z. B. für Passkey-Verwaltung)
     Route::get('/confirm-password', [ConfirmPasswordController::class, 'show'])->name('password.confirm');

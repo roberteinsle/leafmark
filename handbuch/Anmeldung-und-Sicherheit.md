@@ -51,6 +51,13 @@ Wer sich mit Passwort anmeldet, braucht immer einen zweiten Faktor: einen 6-stel
 
 **2FA deaktivieren:** möglich unter **Anmeldung & Sicherheit**. Bei der nächsten Anmeldung mit Passwort muss sie wieder eingerichtet werden. Wer nur Passkeys oder E-Mail-Links nutzt, braucht sie nicht.
 
+## Konto löschen
+
+**Einstellungen → Datenverwaltung → Konto löschen**, dann mit dem Passwort bestätigen. Konto, Bücher, Cover, Tags, Leseziele und Statistiken sind danach endgültig weg. Gehört dir eine Familiengruppe, wird sie für alle Mitglieder aufgelöst. Wer seine Bibliothek behalten möchte, exportiert sie vorher (siehe [Bücher und Import](Buecher-und-Import.md)).
+
+- **Passwort vergessen:** Ein Admin kann das Konto unter **Admin → Nutzer** löschen.
+- **Einziger Admin:** Er kann sein Konto erst löschen, wenn ein anderer Nutzer Admin ist.
+
 ## Schutzmaßnahmen
 
 - Anmeldeversuche (Passwort, E-Mail-Link, 2FA-Code, Passwortbestätigung) sind auf 5 pro Minute je Adresse und IP und 20 pro Stunde je IP begrenzt.

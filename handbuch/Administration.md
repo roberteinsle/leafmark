@@ -30,13 +30,13 @@ Unter **Nutzer** stehen alle Konten mit Zahl der Bücher und Registrierungsdatum
 | Nur bestimmte Domains | nur Adressen aus der Liste, z. B. `example.com, example.org` |
 | Registrierungscode | nur mit dem eingestellten Code |
 
-### Impressum und Datenschutzerklärung
+### Impressum, Datenschutzerklärung und Nutzungsbedingungen
 
 Nötig, sobald andere Personen die Instanz nutzen können. Leafmark bringt Textvorlagen auf Deutsch (maßgeblich) und Englisch mit; Nutzer mit anderer Sprache sehen Englisch. Die Vorlagen richten sich an private Betreiber in Deutschland und ersetzen keine Rechtsberatung.
 
 1. Angaben eintragen und speichern. Sie stehen nur in der Datenbank.
-2. Mit **Vorschau Impressum** und **Vorschau Datenschutz** beide Texte prüfen. Fehlende Angaben sind gelb markiert.
-3. **Beide Seiten veröffentlichen** anhaken und speichern.
+2. Mit den drei **Vorschau**-Knöpfen alle Texte prüfen. Fehlende Angaben sind gelb markiert.
+3. **Alle drei Seiten veröffentlichen** anhaken und speichern.
 
 | Feld | Pflicht | Hinweis |
 |---|---|---|
@@ -47,7 +47,9 @@ Nötig, sobald andere Personen die Instanz nutzen können. Leafmark bringt Textv
 | E-Mail-Anbieter | nein | erscheint nur bei aktivem SMTP; auch hier ist ein AVV nötig |
 | Cloudflare Web Analytics ist aktiv | nein | ergänzt den Abschnitt „Besucherstatistik“, siehe unten |
 
-Veröffentlicht erscheinen die Seiten unter `/impressum` und `/datenschutz`, verlinkt in der Fußzeile, auf der Startseite und im Registrierungsformular. Vorher sehen sie nur Admins. Suchmaschinen werden gebeten, sie nicht aufzunehmen.
+Veröffentlicht erscheinen die Seiten unter `/impressum`, `/datenschutz` und `/nutzungsbedingungen`, verlinkt in der Fußzeile, auf der Startseite und im Registrierungsformular. Vorher sehen sie nur Admins. Suchmaschinen werden gebeten, sie nicht aufzunehmen.
+
+Die Nutzungsbedingungen nennen ein **Mindestalter von 13 Jahren** und unter 18 die Erlaubnis der Eltern. Das steht auch im Registrierungsformular. Leafmark fragt das Alter nicht ab; Konten jüngerer Kinder löscht ein Admin von Hand unter **Nutzer**. Waren die Seiten schon vor dem Update auf diese Version veröffentlicht, erscheinen die Nutzungsbedingungen danach sofort: bitte prüfen.
 
 Google Books, Big Book und E-Mail-Versand stehen nur in der Datenschutzerklärung, wenn sie eingerichtet sind. Eigene Zusätze, etwa zusätzliche Protokolle, kennt die Vorlage nicht. Ein vorgeschalteter Proxy-Dienst wie Cloudflare gehört mit Name und Anschrift in das Feld **Hosting-Anbieter**.
 

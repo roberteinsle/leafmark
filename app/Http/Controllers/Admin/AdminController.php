@@ -10,7 +10,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
-use App\Services\CoverImageService;
+use App\Services\AccountDeletionService;
 use App\Services\GoogleBooksService;
 
 class AdminController extends Controller
@@ -134,15 +134,13 @@ class AdminController extends Controller
     /**
      * Delete a user
      */
-    public function deleteUser(User $user, CoverImageService $coverService): RedirectResponse
+    public function deleteUser(User $user, AccountDeletionService $accounts): RedirectResponse
     {
         if ($user->id === auth()->id()) {
             return back()->withErrors(['error' => 'You cannot delete your own account.']);
         }
 
-        $coverPaths = $coverService->pathsForBooks($user->books()->pluck('id'));
-        $user->delete();
-        $coverService->deleteUnused($coverPaths);
+        $accounts->delete($user);
 
         return back()->with('success', 'User deleted successfully.');
     }
