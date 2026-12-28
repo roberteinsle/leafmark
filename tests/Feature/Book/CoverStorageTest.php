@@ -147,4 +147,26 @@ class CoverStorageTest extends TestCase
         $this->assertSame(1, $book->covers()->count());
         $this->assertSame($offered, $book->fresh()->cover_url);
     }
+
+    public function test_edit_page_shows_the_cover_above_the_title(): void
+    {
+        $user = $this->createUser();
+        $book = Book::factory()->create(['user_id' => $user->id]);
+        $book->covers()->create(['path' => 'covers/own.jpg', 'is_primary' => true, 'sort_order' => 0]);
+
+        $this->actingAs($user)->get(route('books.edit', $book))
+            ->assertOk()
+            ->assertSeeInOrder(['id="current-cover" src="'.asset('storage/covers/own.jpg').'"', 'id="title"'], false);
+    }
+
+    public function test_edit_page_shows_nothing_in_place_of_a_missing_cover(): void
+    {
+        $user = $this->createUser();
+        $book = Book::factory()->create(['user_id' => $user->id, 'cover_url' => null, 'local_cover_path' => null]);
+
+        $this->actingAs($user)->get(route('books.edit', $book))
+            ->assertOk()
+            ->assertDontSee('id="current-cover"', false)
+            ->assertDontSee('placeholder.png', false);
+    }
 }
