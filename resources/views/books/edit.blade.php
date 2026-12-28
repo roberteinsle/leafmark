@@ -131,11 +131,11 @@
                             <div class="flex-1">
                                 <strong class="text-sm capitalize">{{ __('app.books.cover_image_label') }}:</strong>
                                 <div class="flex gap-4 mt-2">
-                                    <div class="text-center">
+                                    <div class="text-center" x-show="data.current[key]">
                                         <div class="text-xs text-gray-600 mb-1">{{ __('app.books.current_label') }}</div>
-                                        <img :src="data.current[key] || '/placeholder.png'" alt="Current cover" class="w-20 h-28 object-cover rounded border">
+                                        <img :src="data.current[key] || ''" alt="Current cover" class="w-20 h-28 object-cover rounded border">
                                     </div>
-                                    <div class="flex items-center">
+                                    <div class="flex items-center" x-show="data.current[key]">
                                         <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
                                         </svg>
@@ -174,6 +174,13 @@
         <form method="POST" action="{{ route('books.update', $book) }}" enctype="multipart/form-data" class="space-y-6">
             @csrf
             @method('PUT')
+
+            {{-- Ohne Cover (oder wenn das externe Bild nicht lädt) bleibt die Stelle leer, damit nichts wie ein Cover aussieht --}}
+            @if($book->cover_image)
+            <img id="current-cover" src="{{ $book->cover_image }}" alt="{{ __('app.books.cover_image_label') }}: {{ $book->title }}"
+                 onerror="this.remove()"
+                 class="h-48 w-auto max-w-full object-contain rounded shadow">
+            @endif
 
             <div>
                 <label for="title" class="block text-sm font-medium text-gray-700">{{ __('app.books.title_label') }} *</label>

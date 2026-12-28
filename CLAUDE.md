@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Leafmark is a multi-user book tracking app: book collections with reading status/progress, tags, series, covers, yearly reading challenges, statistics, family groups, and imports from external book APIs, Amazon, Goodreads CSV and ZIP backups.
+Leafmark is a multi-user book tracking app: book collections with reading status/progress, tags, series, covers, yearly reading challenges, statistics, book clubs (`family` in code, routes and database), and imports from external book APIs, Amazon, Goodreads CSV and ZIP backups.
 
 **Stack:** PHP 8.5 · Laravel 13 · Postgres 16 (production and tests) · Blade + Alpine.js + Tailwind 3, built with Vite · serversideup/php (FPM + Nginx) image · GitHub Actions → GHCR → Coolify.
 
@@ -90,7 +90,7 @@ Daily limits that span several routes live in `DailyLimitService`: mails to user
 
 ### Data model
 
-User → Books, Tags, ReadingChallenges, ImportHistory, BookViewPreferences, Passkeys, LoginTokens; User ↔ Family (`family_id`, family `owner_id`, so the relationship is circular). Book → BookCovers, ReadingProgressHistory; Book ↔ Tag via `book_tag`. Books have status `want_to_read` / `currently_reading` / `read` with `added_at` / `started_at` / `finished_at`. Everything is user-scoped. Family membership does **not** share the library; members only see each other's name, email, book count and the book currently being read (`books/partials/family-reading-widget`). Admins cannot see other users' books. Deleting books or users cascades in the database only, so cover files are removed explicitly (for accounts by `AccountDeletionService`; `CoverImageService::pathsForBooks()` before, `deleteUnused()` after).
+User → Books, Tags, ReadingChallenges, ImportHistory, BookViewPreferences, Passkeys, LoginTokens; User ↔ Family (`family_id`, family `owner_id`, so the relationship is circular). Book → BookCovers, ReadingProgressHistory; Book ↔ Tag via `book_tag`. Books have status `want_to_read` / `currently_reading` / `read` with `added_at` / `started_at` / `finished_at`. Everything is user-scoped. Family membership (shown as "book club" / "Buchclub" in the UI) does **not** share the library; members only see each other's name, email, book count and the book currently being read (`books/partials/family-reading-widget`). Admins cannot see other users' books. Deleting books or users cascades in the database only, so cover files are removed explicitly (for accounts by `AccountDeletionService`; `CoverImageService::pathsForBooks()` before, `deleteUnused()` after).
 
 ### External book data
 

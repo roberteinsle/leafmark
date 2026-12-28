@@ -30,7 +30,7 @@ Mit Reihenname und Band werden Bücher zu einer Reihe. Ein Klick auf den Reihenn
 
 ## Lese-Challenge
 
-Unter **Challenge** setzt du ein Ziel für ein Jahr, z. B. 24 Bücher. Gezählt werden Bücher mit Status **Gelesen**, deren Beendet-Datum in diesem Jahr liegt. Pro Jahr gibt es eine Challenge.
+Unter **Challenge** setzt du ein Ziel für ein Jahr, z. B. 24 Bücher. Gezählt werden Bücher mit Status **Gelesen**, deren Beendet-Datum in diesem Jahr liegt. Pro Jahr gibt es eine Challenge. Über die Jahresauswahl oben rechts kannst du auch schon das Ziel für das nächste Jahr setzen.
 
 ## Statistik
 
@@ -45,12 +45,12 @@ Unter **Challenge** setzt du ein Ziel für ein Jahr, z. B. 24 Bücher. Gezählt 
 
 Für die Zeitwerte braucht ein Buch Beginn- und Enddatum sowie eine Seitenzahl.
 
-## Familie
+## Buchclub
 
-Unter **Familie** kannst du eine Familie gründen oder einer beitreten:
+Unter **Buchclub** kannst du mit Freunden oder Familie einen Buchclub gründen oder einem beitreten:
 
-- Wer eine Familie gründet, ist ihr Besitzer und bekommt einen 8-stelligen Beitrittscode.
-- Andere treten mit diesem Code bei. Jeder Nutzer kann in genau einer Familie sein.
-- Der Besitzer kann einen neuen Code erzeugen (der alte wird ungültig) oder die Familie auflösen. Mitglieder können austreten, der Besitzer nicht.
+- Wer einen Buchclub gründet, ist sein Besitzer und bekommt einen 8-stelligen Beitrittscode.
+- Andere treten mit diesem Code bei. Jeder Nutzer kann in genau einem Buchclub sein.
+- Der Besitzer kann einen neuen Code erzeugen (der alte wird ungültig) oder den Buchclub auflösen. Mitglieder können austreten, der Besitzer nicht.
 
-Die Bibliotheken bleiben getrennt: Familienmitglieder sehen gegenseitig nur, was gerade gelesen wird, aber keine ganzen Sammlungen.
+Die Bibliotheken bleiben getrennt: Mitglieder sehen voneinander nur Name, E-Mail-Adresse, Anzahl der Bücher und was gerade gelesen wird, aber keine ganzen Sammlungen.

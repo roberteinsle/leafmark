@@ -30,15 +30,11 @@ class ReadingChallengeController extends Controller
                     ->map(fn($book) => $book->finished_at->year)
                     ->unique()
             )
+            // The current year is always available, the next one for planning ahead
+            ->push($currentYear, $currentYear + 1)
             ->unique()
             ->sort()
             ->values();
-
-        // Ensure current year is always available
-        if (!$availableYears->contains($currentYear)) {
-            $availableYears->push($currentYear);
-            $availableYears = $availableYears->sort()->values();
-        }
 
         $challenge = $user->readingChallenges()->where('year', $selectedYear)->first();
 
