@@ -53,7 +53,7 @@ Pro Buch sind mehrere Cover möglich (JPEG, PNG, GIF, WebP, bis 25 MB je Bild, b
 
 ### Fehlende Cover ergänzen
 
-Haben Bücher noch kein Cover, erscheint in der Bücherliste der Knopf **Fehlende Cover** mit der Anzahl. Er führt Buch für Buch durch die Bibliothek: Leafmark sucht Cover bei Google Books (nur mit API-Schlüssel) und Open Library, zuerst über die ISBN, sonst über Titel und Autor. Ein Klick auf das passende Bild speichert es und zeigt das nächste Buch. **Keins davon, überspringen** stellt das Buch ans Ende; beim nächsten Aufruf kommen zuerst die noch nicht gesehenen Bücher. Du kannst jederzeit aufhören und später weitermachen. Vorhandene Cover werden nie ersetzt.
+Haben Bücher noch kein Cover, erscheint in der Bücherliste der Knopf **Fehlende Cover** mit der Anzahl. Er führt Buch für Buch durch die Bibliothek: Leafmark sucht Cover bei Google Books (nur mit API-Schlüssel) und Open Library, zuerst über die ISBN, sonst über Titel und Autor. Ein Klick auf das passende Bild speichert es und zeigt das nächste Buch. **Keins davon, überspringen** stellt das Buch ans Ende; beim nächsten Aufruf kommen zuerst die noch nicht gesehenen Bücher. Du kannst jederzeit aufhören und später weitermachen. Vorhandene Cover werden nie ersetzt. Cover von Open Library lädt dein Browser und reicht sie an Leafmark weiter, weil nicht jeder Server das Internet Archive erreicht. Diese Bilder zählen zum Tageslimit für Uploads.
 
 Jedes Buch verbraucht ein bis zwei Abfragen des Google-Kontingents der Instanz (kostenlos sind 1.000 pro Tag für alle Nutzer zusammen).
 

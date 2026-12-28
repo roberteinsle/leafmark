@@ -1004,7 +1004,7 @@ class BookController extends Controller implements HasMiddleware
     /**
      * Apply selected fields from API data
      */
-    public function refreshFromApi(Request $request, Book $book, CoverImageService $coverService)
+    public function refreshFromApi(Request $request, Book $book, CoverImageService $coverService, DailyLimitService $limits)
     {
         if ($book->user_id !== auth()->id()) {
             abort(403);
@@ -1015,10 +1015,18 @@ class BookController extends Controller implements HasMiddleware
             'fields.*' => 'in:title,author,description,page_count,publisher,published_date,cover_url,isbn,isbn13',
             'data' => 'required|array',
             'source' => 'required|string',
+            // Sent along when the browser could load the offered cover (see fetchCoverFile() in app.js)
+            'cover_file' => 'nullable|image|mimes:jpeg,jpg,png,gif,webp|max:25600',
         ]);
+
+        $coverFile = $request->file('cover_file');
+        if ($coverFile && ! $limits->allowUpload($request->user(), [$coverFile])) {
+            return back()->with('error', __('app.books.upload_limit_reached'));
+        }
 
         $updateData = [];
         $fieldsUpdated = [];
+        $coverFailed = false;
 
         foreach ($validated['fields'] as $field) {
             if ($field === 'cover_url' && isset($validated['data']['cover_url'])) {
@@ -1032,9 +1040,11 @@ class BookController extends Controller implements HasMiddleware
                 }
 
                 try {
-                    // Download cover from URL
-                    $identifier = $book->isbn13 ?? $book->isbn ?? $book->id;
-                    $localCoverPath = $coverService->downloadAndStore($coverUrl, $identifier);
+                    $identifier = (string) ($book->isbn13 ?? $book->isbn ?? $book->id);
+                    $localCoverPath = $coverFile
+                        ? $coverService->storeUpload($coverFile, $identifier)
+                        : $coverService->downloadAndStore($coverUrl, $identifier);
+                    $coverFailed = ! $localCoverPath;
 
                     if ($localCoverPath) {
                         // Update book's cover_url reference
@@ -1058,6 +1068,7 @@ class BookController extends Controller implements HasMiddleware
                         'url' => $coverUrl,
                         'error' => $e->getMessage()
                     ]);
+                    $coverFailed = true;
                     // Continue with other fields even if cover download fails
                 }
             } elseif (isset($validated['data'][$field])) {
@@ -1073,8 +1084,15 @@ class BookController extends Controller implements HasMiddleware
         }
 
         $count = count($fieldsUpdated);
-        return redirect()->route('books.edit', $book)
-            ->with('success', __('app.books.refreshed_fields', ['count' => $count]));
+        $redirect = redirect()->route('books.edit', $book);
+
+        if ($coverFailed) {
+            $redirect->with('error', __('app.books.refresh_cover_failed'));
+        }
+
+        return $count || ! $coverFailed
+            ? $redirect->with('success', __('app.books.refreshed_fields', ['count' => $count]))
+            : $redirect;
     }
 
 }

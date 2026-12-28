@@ -72,6 +72,19 @@ Alpine.data('passkeyRegister', (messages = {}) => ({
 }));
 
 // Fehlende Cover: Buch für Buch vorschlagen, das nächste Buch wird schon im Hintergrund geladen
+// Lädt ein Cover von Open Library im Browser, denn nicht jeder Server erreicht das Internet Archive.
+// Andere Quellen erlauben das nicht; dann (null) lädt der Server das Bild selbst.
+window.fetchCoverFile = async (url) => {
+    if (!url?.startsWith('https://covers.openlibrary.org/')) return null;
+    try {
+        // no-store: Die vom <img> zwischengespeicherte Antwort passt nicht immer zur CORS-Prüfung
+        const response = await fetch(url, { credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout(15000) });
+        return response.ok ? new File([await response.blob()], 'cover') : null;
+    } catch {
+        return null;
+    }
+};
+
 Alpine.data('missingCovers', ({ nextUrl, storeUrl, since, total, messages }) => ({
     total,
     done: 0,
@@ -92,14 +105,13 @@ Alpine.data('missingCovers', ({ nextUrl, storeUrl, since, total, messages }) => 
             ...options,
             headers: {
                 Accept: 'application/json',
-                'Content-Type': 'application/json',
                 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
             },
         });
         if (response.ok) return response.json();
         if (response.status === 429) throw new Error(messages.throttled);
         const body = await response.json().catch(() => ({}));
-        throw new Error(response.status === 502 && body.message ? body.message : messages.failed);
+        throw new Error(body.error ?? messages.failed);
     },
 
     load(exclude = '') {
@@ -134,10 +146,12 @@ Alpine.data('missingCovers', ({ nextUrl, storeUrl, since, total, messages }) => 
         this.saving = url ?? '';
         this.error = null;
         try {
-            await this.request(storeUrl, {
-                method: 'POST',
-                body: JSON.stringify({ book_id: this.current.book.id, url }),
-            });
+            const body = new FormData();
+            body.append('book_id', this.current.book.id);
+            if (url) body.append('url', url);
+            const image = await window.fetchCoverFile(url);
+            if (image) body.append('image', image);
+            await this.request(storeUrl, { method: 'POST', body });
             this.done++;
             if (url) this.found++;
             await this.advance();

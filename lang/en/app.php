@@ -316,6 +316,7 @@ return [
         'refresh_hint' => 'Click a source to fetch updated book data from external APIs',
         'apply_changes' => 'Apply Selected Changes',
         'refreshed_fields' => ':count field(s) updated successfully',
+        'refresh_cover_failed' => 'The cover could not be loaded. You can upload it as an image below.',
     ],
 
     // Reading Challenge

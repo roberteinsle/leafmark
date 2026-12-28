@@ -24,6 +24,7 @@
             error: null,
             data: null,
             selected: [],
+            applying: false,
             async fetchData(source) {
                 this.loading = true;
                 this.error = null;
@@ -52,6 +53,7 @@
                 }
             },
             async applyChanges() {
+                this.applying = true;
                 const form = document.createElement('form');
                 form.method = 'POST';
                 form.action = '{{ route('books.refresh-from-api', $book) }}';
@@ -89,6 +91,19 @@
                         form.appendChild(dataInput);
                     }
                 });
+
+                const cover = this.selected.includes('cover_url') && await window.fetchCoverFile(this.data.fetched.cover_url);
+                if (cover) {
+                    const files = new DataTransfer();
+                    files.items.add(cover);
+                    const fileInput = document.createElement('input');
+                    fileInput.type = 'file';
+                    fileInput.name = 'cover_file';
+                    fileInput.files = files.files;
+                    fileInput.hidden = true;
+                    form.enctype = 'multipart/form-data';
+                    form.appendChild(fileInput);
+                }
 
                 document.body.appendChild(form);
                 form.submit();
@@ -143,7 +158,7 @@
                         </label>
                     </div>
                 </template>
-                <button type="button" @click="applyChanges()" :disabled="selected.length === 0" class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded disabled:opacity-50">{{ __('app.books.apply_changes') }}</button>
+                <button type="button" @click="applyChanges()" :disabled="selected.length === 0 || applying" class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded disabled:opacity-50">{{ __('app.books.apply_changes') }}</button>
             </div>
         </div>
         @endif

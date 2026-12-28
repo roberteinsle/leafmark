@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Book;
 use App\Services\CoverImageService;
 use App\Services\CoverSearchService;
+use App\Services\DailyLimitService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -73,13 +74,15 @@ class MissingCoverController extends Controller
     }
 
     /**
-     * Store the picked cover, or remember that the book was skipped (no URL).
+     * Store the picked cover, or remember that the book was skipped (no URL). The page sends the image
+     * along when the browser could load it, because not every source is reachable from the server.
      */
-    public function store(Request $request, CoverImageService $covers): JsonResponse
+    public function store(Request $request, CoverImageService $covers, DailyLimitService $limits): JsonResponse
     {
         $validated = $request->validate([
             'book_id' => ['required', 'integer'],
             'url' => ['nullable', 'string', 'max:2048'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,jpg,png,gif,webp', 'max:25600'],
         ]);
 
         /** @var Book $book */
@@ -99,10 +102,19 @@ class MissingCoverController extends Controller
             return response()->json(['ok' => true]);
         }
 
-        $path = $covers->downloadAndStore($url, 'book'.$book->id);
+        $image = $request->file('image');
+
+        if ($image && ! $limits->allowUpload($request->user(), [$image])) {
+            return response()->json(['error' => __('app.books.upload_limit_reached')], 422);
+        }
+
+        $path = $image
+            ? $covers->storeUpload($image, 'book'.$book->id)
+            : $covers->downloadAndStore($url, 'book'.$book->id);
 
         if (! $path) {
-            return response()->json(['message' => __('app.covers.save_failed')], 502);
+            // Not a 5xx status: a proxy such as Cloudflare would replace the message with its own error page
+            return response()->json(['error' => __('app.covers.save_failed')], 422);
         }
 
         $book->covers()->create(['path' => $path, 'is_primary' => true, 'sort_order' => 0]);

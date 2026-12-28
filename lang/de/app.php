@@ -285,6 +285,7 @@ return [
         'refresh_hint' => 'Klicke auf eine Quelle, um aktualisierte Buchdaten von externen APIs abzurufen',
         'apply_changes' => 'Ausgewählte Änderungen übernehmen',
         'refreshed_fields' => ':count Feld(er) erfolgreich aktualisiert',
+        'refresh_cover_failed' => 'Das Cover konnte nicht geladen werden. Du kannst es unten als Bild hochladen.',
     ],
 
     // Reading Challenge
