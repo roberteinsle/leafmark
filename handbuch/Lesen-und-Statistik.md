@@ -30,7 +30,7 @@ Mit Reihenname und Band werden Bücher zu einer Reihe. Ein Klick auf den Reihenn
 
 ## Lese-Challenge
 
-Unter **Challenge** setzt du ein Ziel für ein Jahr, z. B. 24 Bücher. Gezählt werden Bücher mit Status **Gelesen**, deren Beendet-Datum in diesem Jahr liegt. Pro Jahr gibt es eine Challenge.
+Unter **Challenge** setzt du ein Ziel für ein Jahr, z. B. 24 Bücher. Gezählt werden Bücher mit Status **Gelesen**, deren Beendet-Datum in diesem Jahr liegt. Pro Jahr gibt es eine Challenge. Über die Jahresauswahl oben rechts kannst du auch schon das Ziel für das nächste Jahr setzen.
 
 ## Statistik
 

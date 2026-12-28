@@ -32,6 +32,27 @@ class ReadingChallengeTest extends TestCase
         ]);
     }
 
+    public function test_next_year_can_be_selected_and_planned(): void
+    {
+        $user = $this->actingAsUser();
+        $nextYear = now()->year + 1;
+
+        $years = $this->get('/challenge')->assertOk()->viewData('availableYears');
+        $this->assertSame([now()->year, $nextYear], $years->all());
+
+        $this->post('/challenge', ['goal' => 24, 'year' => $nextYear])->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('reading_challenges', [
+            'user_id' => $user->id,
+            'goal' => 24,
+            'year' => $nextYear,
+        ]);
+
+        // The planned year is listed only once
+        $response = $this->get("/challenge?year={$nextYear}")->assertOk();
+        $this->assertSame([now()->year, $nextYear], $response->viewData('availableYears')->all());
+        $this->assertSame(24, $response->viewData('challenge')->goal);
+    }
+
     public function test_cannot_create_duplicate_year_challenge(): void
     {
         $user = $this->actingAsUser();
