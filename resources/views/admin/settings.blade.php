@@ -239,6 +239,7 @@
             <div class="flex flex-wrap items-center justify-end gap-3">
                 <a href="{{ route('legal.imprint') }}" target="_blank" rel="noopener" class="border border-gray-300 text-gray-700 hover:bg-gray-50 px-4 py-2 rounded-lg">{{ __('app.admin.legal_preview_imprint') }}</a>
                 <a href="{{ route('legal.privacy') }}" target="_blank" rel="noopener" class="border border-gray-300 text-gray-700 hover:bg-gray-50 px-4 py-2 rounded-lg">{{ __('app.admin.legal_preview_privacy') }}</a>
+                <a href="{{ route('legal.terms') }}" target="_blank" rel="noopener" class="border border-gray-300 text-gray-700 hover:bg-gray-50 px-4 py-2 rounded-lg">{{ __('app.admin.legal_preview_terms') }}</a>
                 <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-lg">{{ __('app.admin.save_settings') }}</button>
             </div>
         </form>

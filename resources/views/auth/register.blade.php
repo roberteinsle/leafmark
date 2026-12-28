@@ -80,19 +80,22 @@
                 @endif
             </div>
 
+            @if(\App\Models\SystemSetting::areLegalPagesPublished())
+            <p class="text-center text-sm text-gray-600">
+                {{ __('app.legal.register_age') }}
+                {{ __('app.legal.register_terms') }}
+                <a href="{{ route('legal.terms') }}" class="font-medium text-indigo-600 underline hover:text-indigo-500">{{ __('app.legal.terms') }}</a>.
+                {{ __('app.legal.register_notice') }}
+                <a href="{{ route('legal.privacy') }}" class="font-medium text-indigo-600 underline hover:text-indigo-500">{{ __('app.legal.privacy') }}</a>
+            </p>
+            @endif
+
             <div>
                 <button type="submit"
                         class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
                     Register
                 </button>
             </div>
-
-            @if(\App\Models\SystemSetting::areLegalPagesPublished())
-            <p class="text-center text-sm text-gray-600">
-                {{ __('app.legal.register_notice') }}
-                <a href="{{ route('legal.privacy') }}" class="font-medium text-indigo-600 underline hover:text-indigo-500">{{ __('app.legal.privacy') }}</a>
-            </p>
-            @endif
 
             <div class="text-center">
                 <a href="{{ route('login') }}" class="font-medium text-indigo-600 hover:text-indigo-500">

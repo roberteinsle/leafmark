@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $page === 'imprint' ? __('app.legal.imprint', locale: $language) : __('app.legal.privacy', locale: $language))
+@section('title', __('app.legal.'.$page, locale: $language))
 
 @section('head')
     {{-- Contains the operator's postal address: keep it out of search engines --}}

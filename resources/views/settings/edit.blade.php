@@ -199,6 +199,45 @@
                     {{ __('app.library_transfer.goodreads_button') }}
                 </a>
             </div>
+
+            <hr class="border-gray-200">
+
+            <!-- Delete account -->
+            <div x-data="{ open: {{ $errors->has('delete_password') ? 'true' : 'false' }} }">
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">{{ __('app.delete_account.title') }}</h3>
+                @if($isLastAdmin)
+                    <p class="text-sm text-gray-600">{{ __('app.delete_account.last_admin') }}</p>
+                @else
+                    <p class="text-sm text-gray-600 mb-4">{{ __('app.delete_account.description') }}</p>
+                    @if($user->ownsFamily())
+                        <p class="text-sm text-yellow-800 bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-4">{{ __('app.delete_account.family_warning') }}</p>
+                    @endif
+
+                    <button type="button" x-show="!open" @click="open = true; $nextTick(() => $refs.password.focus())"
+                            class="inline-flex items-center min-h-[44px] px-4 py-2 border border-red-300 text-red-700 font-medium rounded-md hover:bg-red-50">
+                        {{ __('app.delete_account.button') }}
+                    </button>
+
+                    <form method="POST" action="{{ route('settings.account.destroy') }}" x-show="open" x-cloak class="max-w-md space-y-4">
+                        @csrf
+                        @method('DELETE')
+                        <div>
+                            <label for="delete_password" class="block text-sm font-medium text-gray-700">{{ __('app.delete_account.password') }}</label>
+                            <input type="password" name="delete_password" id="delete_password" x-ref="password" required maxlength="255" autocomplete="current-password"
+                                   aria-describedby="delete_password_help"
+                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-red-500 focus:border-red-500 @error('delete_password') border-red-500 @enderror">
+                            @error('delete_password')
+                                <p class="mt-1 text-sm text-red-600" role="alert">{{ $message }}</p>
+                            @enderror
+                            <p id="delete_password_help" class="mt-1 text-sm text-gray-500">{{ __('app.delete_account.password_help') }}</p>
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                            <button type="submit" class="min-h-[44px] px-4 py-2 bg-red-600 text-white font-medium rounded-md hover:bg-red-700">{{ __('app.delete_account.confirm') }}</button>
+                            <button type="button" @click="open = false" class="min-h-[44px] px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50">{{ __('app.settings.cancel') }}</button>
+                        </div>
+                    </form>
+                @endif
+            </div>
         </div>
     </div>
 </div>

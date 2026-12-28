@@ -32,6 +32,7 @@ class LegalPagesTest extends TestCase
     {
         $this->get('/impressum')->assertNotFound();
         $this->get('/datenschutz')->assertNotFound();
+        $this->get('/nutzungsbedingungen')->assertNotFound();
         $this->get('/login')->assertDontSee(route('legal.imprint'));
         $this->get('/register')->assertDontSee(route('legal.privacy'));
 
@@ -43,7 +44,7 @@ class LegalPagesTest extends TestCase
     {
         $this->actingAsAdmin();
 
-        foreach (['/impressum', '/datenschutz'] as $path) {
+        foreach (['/impressum', '/datenschutz', '/nutzungsbedingungen'] as $path) {
             $this->get($path)->assertOk()
                 ->assertSee(__('app.legal.preview'))
                 ->assertSee('<mark>', false);
@@ -102,7 +103,20 @@ class LegalPagesTest extends TestCase
         config(['app.project_repository' => 'owner/leafmark']);
         $this->get('/')->assertViewIs('landing')->assertSee(route('legal.imprint'))->assertSee(route('legal.privacy'));
         $this->get('/login')->assertSee(route('legal.imprint'))->assertSee(route('legal.privacy'));
-        $this->get('/register')->assertSee(__('app.legal.register_notice'));
+        $this->get('/register')->assertSee(__('app.legal.register_notice'))
+            ->assertSee(__('app.legal.register_age'))->assertSee(route('legal.terms'));
+        $this->get('/login')->assertSee(route('legal.terms'));
+        $this->get('/')->assertSee(route('legal.terms'));
+    }
+
+    public function test_terms_state_the_provider_the_minimum_age_and_how_to_leave(): void
+    {
+        $this->publish();
+
+        $this->get('/nutzungsbedingungen?lang=de')->assertOk()
+            ->assertSee('Erika Mustermann')->assertSee('mindestens 13 Jahre')->assertSee('Konto löschen')->assertDontSee('<mark>', false);
+        $this->get('/nutzungsbedingungen?lang=en')->assertOk()
+            ->assertSee('Erika Mustermann')->assertSee('at least 13 years old')->assertSee('Delete account');
     }
 
     public function test_language_follows_query_then_locale_and_falls_back_to_english(): void

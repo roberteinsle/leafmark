@@ -347,6 +347,7 @@
       @if(\App\Models\SystemSetting::areLegalPagesPublished())
       <a href="{{ route('legal.imprint', ['lang' => 'en']) }}">Legal notice (Impressum)</a>
       <a href="{{ route('legal.privacy', ['lang' => 'en']) }}">Privacy policy</a>
+      <a href="{{ route('legal.terms', ['lang' => 'en']) }}">Terms of use</a>
       @endif
     </nav>
   </div>

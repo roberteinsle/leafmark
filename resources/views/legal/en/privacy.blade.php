@@ -30,6 +30,7 @@
     <li>for sign-in by email link, the hash of a one-time code that is valid for 15 minutes</li>
 </ul>
 <p>Name, email address and password are required to register. Without them you cannot create an account. The legal basis is Art. 6(1)(b) GDPR (user agreement).</p>
+<p>Leafmark is intended for people aged 13 and over. We do not ask for your age and do not store it. If we learn that an account belongs to a child under 13, we delete it.</p>
 
 <h2>4. Your library</h2>
 <p>The application stores what you enter or import: books with status, reading progress and dates, ratings and reviews, purchase details, tags, series, covers, reading goals, display settings and a log of your imports with file names. Uploaded import files are deleted when the import is completed or cancelled. If an import fails or you close the page before it finishes, the file may be kept longer.</p>
@@ -79,7 +80,7 @@
 <p>No consent is required for this (section 25(2) no. 2 of the German TDDDG). The legal basis for the further processing is Art. 6(1)(b) GDPR.</p>
 
 <h2>{{ $usesMail ? 9 : 8 }}. Storage period and deletion</h2>
-<p>Your data is stored until you delete it or your account is deleted. You can delete individual books, tags and reading goals yourself. To have your account deleted, just send an informal email to the address above. Your library and your stored covers are deleted with it. If you own a family group, it is dissolved as well.</p>
+<p>Your data is stored until you delete it or your account is deleted. You can delete individual books, tags and reading goals yourself. You can also delete your account yourself: Settings → Data Management → Delete account. If you no longer know your password, an informal email to the address above is enough. Your library and your stored covers are deleted with the account. If you own a family group, it is dissolved as well.</p>
 <p>Backups may still contain deleted data until the respective copy is overwritten.</p>
 
 <h2>{{ $usesMail ? 10 : 9 }}. Your rights</h2>

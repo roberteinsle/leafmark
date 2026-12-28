@@ -123,7 +123,7 @@ class SystemSetting extends Model
     }
 
     /**
-     * Legal notice and privacy policy are public only after an admin published them
+     * Legal notice, privacy policy and terms of use are public only after an admin published them
      */
     public static function areLegalPagesPublished(): bool
     {
