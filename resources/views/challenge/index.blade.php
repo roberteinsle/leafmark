@@ -32,26 +32,28 @@
     <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
         @if($challenge)
             <div class="mb-6">
-                <div class="flex justify-between items-center mb-4">
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-4">
                     <h2 class="text-xl font-semibold text-gray-900">{{ __('app.challenge.your_goal') }} {{ $selectedYear }}</h2>
-                    <div class="flex items-center gap-3" x-data="{ editing: false }">
-                        <form method="POST" action="{{ route('challenge.update', $challenge) }}" class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-x-6 gap-y-2 sm:gap-x-3" x-data="{ editing: false }">
+                        <form method="POST" action="{{ route('challenge.update', $challenge) }}" :class="editing && 'w-full sm:w-auto'">
                             @csrf
                             @method('PATCH')
-                            <div x-show="editing" class="flex items-center gap-2">
-                                <input type="number" name="goal" value="{{ $challenge->goal }}" min="1" max="1000" class="w-20 px-3 py-2 border border-gray-300 rounded-md">
-                                <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm">
+                            <div x-show="editing" x-cloak class="flex items-center gap-2">
+                                <input type="number" inputmode="numeric" name="goal" value="{{ $challenge->goal }}" min="1" max="1000" required
+                                       aria-label="{{ __('app.challenge.your_goal') }} {{ $selectedYear }}"
+                                       class="w-24 h-12 sm:h-10 px-3 text-base border border-gray-300 rounded-lg">
+                                <button type="submit" class="flex-1 sm:flex-none min-h-[3rem] sm:min-h-[2.5rem] bg-indigo-600 hover:bg-indigo-700 text-white px-4 rounded-lg text-sm font-medium">
                                     {{ __('app.challenge.update_goal') }}
                                 </button>
                             </div>
-                            <button type="button" @click="editing = !editing" x-show="!editing" class="text-indigo-600 hover:text-indigo-700 text-sm">
+                            <button type="button" @click="editing = !editing" x-show="!editing" class="min-h-[2.75rem] text-indigo-600 hover:text-indigo-700 text-sm">
                                 {{ __('app.challenge.edit_goal') }}
                             </button>
                         </form>
                         <form method="POST" action="{{ route('challenge.destroy', $challenge) }}" onsubmit="return confirm('{{ __('app.challenge.delete_confirm') }}')">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="text-red-600 hover:text-red-700 text-sm">
+                            <button type="submit" class="min-h-[2.75rem] text-red-600 hover:text-red-700 text-sm">
                                 {{ __('app.challenge.delete_challenge') }}
                             </button>
                         </form>
@@ -80,15 +82,19 @@
                 @endif
             </div>
         @else
-            <div class="text-center py-6">
-                <h2 class="text-xl font-semibold text-gray-900 mb-4">{{ __('app.challenge.your_goal') }} {{ $selectedYear }}</h2>
-                <form method="POST" action="{{ route('challenge.store') }}" class="inline-flex items-center gap-3">
+            <div class="sm:text-center sm:py-6">
+                <h2 class="text-xl font-semibold text-gray-900 mb-4">
+                    <label for="goal">{{ __('app.challenge.your_goal') }} {{ $selectedYear }}</label>
+                </h2>
+                <form method="POST" action="{{ route('challenge.store') }}" class="flex flex-col sm:flex-row sm:justify-center sm:items-center gap-3">
                     @csrf
                     <input type="hidden" name="year" value="{{ $selectedYear }}">
-                    <input type="number" name="goal" placeholder="z.B. 24" min="1" max="1000" required
-                           class="w-32 px-4 py-2 border border-gray-300 rounded-md text-center">
-                    <span class="text-gray-600">{{ __('app.challenge.books_goal') }}</span>
-                    <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-lg">
+                    <div class="flex items-center gap-3">
+                        <input type="number" inputmode="numeric" name="goal" id="goal" placeholder="24" min="1" max="1000" required
+                               class="flex-1 min-w-0 sm:flex-none sm:w-32 h-12 px-4 text-base border border-gray-300 rounded-lg text-center">
+                        <span class="text-gray-600">{{ __('app.challenge.books_goal') }}</span>
+                    </div>
+                    <button type="submit" class="w-full sm:w-auto min-h-[3rem] bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-6 rounded-lg">
                         {{ __('app.challenge.set_goal') }}
                     </button>
                 </form>
