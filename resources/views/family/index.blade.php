@@ -19,7 +19,7 @@
                     <div>
                         <h2 class="text-xl font-semibold text-gray-900">{{ $family->name }}</h2>
                         <p class="mt-1 text-sm text-gray-600">
-                            {{ __('app.family.member_count', ['count' => $family->member_count]) }}
+                            {{ trans_choice('app.family.member_count', $family->member_count) }}
                         </p>
                     </div>
                     @if($family->isOwner($user))
@@ -81,7 +81,7 @@
                                 </div>
                                 <div class="flex items-center space-x-4">
                                     <span class="text-sm text-gray-600">
-                                        {{ __('app.family.books_count', ['count' => $member->books()->count()]) }}
+                                        {{ trans_choice('app.family.books_count', $member->books()->count()) }}
                                     </span>
                                     @if($family->isOwner($member))
                                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">

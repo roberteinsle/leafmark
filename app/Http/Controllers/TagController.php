@@ -33,7 +33,7 @@ class TagController extends Controller
         auth()->user()->tags()->create($validated);
 
         return redirect()->route('tags.index')
-            ->with('success', 'Tag created successfully!');
+            ->with('success', __('app.tags.created'));
     }
 
     public function show(Tag $tag): View
@@ -71,7 +71,7 @@ class TagController extends Controller
         $tag->update($validated);
 
         return redirect()->route('tags.index')
-            ->with('success', 'Tag updated successfully!');
+            ->with('success', __('app.tags.updated'));
     }
 
     public function destroy(Tag $tag): RedirectResponse
@@ -81,13 +81,13 @@ class TagController extends Controller
         }
 
         if ($tag->is_default) {
-            return back()->with('error', 'Cannot delete default tags.');
+            return back()->with('error', __('app.tags.default_undeletable'));
         }
 
         $tag->delete();
 
         return redirect()->route('tags.index')
-            ->with('success', 'Tag deleted successfully!');
+            ->with('success', __('app.tags.deleted'));
     }
 
     public function addBook(Tag $tag, Book $book): RedirectResponse
@@ -98,7 +98,7 @@ class TagController extends Controller
 
         $tag->addBook($book);
 
-        return back()->with('success', 'Book added to tag!');
+        return back()->with('success', __('app.tags.book_added'));
     }
 
     public function removeBook(Tag $tag, Book $book): RedirectResponse
@@ -109,6 +109,6 @@ class TagController extends Controller
 
         $tag->removeBook($book);
 
-        return back()->with('success', 'Book removed from tag!');
+        return back()->with('success', __('app.tags.book_removed'));
     }
 }

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Edit Tag')
+@section('title', __('app.tags.edit'))
 
 @section('content')
 <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -9,15 +9,15 @@
             <svg class="h-5 w-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
             </svg>
-            Back to Tags
+            {{ __('app.tags.back') }}
         </a>
     </div>
 
     <div class="bg-white rounded-lg shadow-lg p-8">
         <div class="flex justify-between items-start mb-8">
-            <h1 class="text-3xl font-bold text-gray-900">Edit Tag</h1>
+            <h1 class="text-3xl font-bold text-gray-900">{{ __('app.tags.edit') }}</h1>
             @if($tag->is_default)
-            <span class="px-3 py-1 text-sm font-medium bg-gray-100 text-gray-600 rounded">Default Tag</span>
+            <span class="px-3 py-1 text-sm font-medium bg-gray-100 text-gray-600 rounded">{{ __('app.tags.default') }}</span>
             @endif
         </div>
 
@@ -26,7 +26,7 @@
             @method('PUT')
 
             <div>
-                <label for="name" class="block text-sm font-medium text-gray-700">Tag Name *</label>
+                <label for="name" class="block text-sm font-medium text-gray-700">{{ __('app.tags.name') }} *</label>
                 <input type="text" name="name" id="name" required value="{{ old('name', $tag->name) }}"
                        class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('name') border-red-500 @enderror">
                 @error('name')
@@ -35,7 +35,7 @@
             </div>
 
             <div>
-                <label for="description" class="block text-sm font-medium text-gray-700">Description</label>
+                <label for="description" class="block text-sm font-medium text-gray-700">{{ __('app.tags.description') }}</label>
                 <textarea name="description" id="description" rows="3"
                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('description') border-red-500 @enderror">{{ old('description', $tag->description) }}</textarea>
                 @error('description')
@@ -44,20 +44,20 @@
             </div>
 
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Tag Color</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">{{ __('app.tags.color') }}</label>
                 <div class="grid grid-cols-5 gap-3">
                     @php
                     $colors = [
-                        '#ef4444' => 'Red',
-                        '#f97316' => 'Orange',
-                        '#eab308' => 'Yellow',
-                        '#22c55e' => 'Green',
-                        '#06b6d4' => 'Cyan',
-                        '#3b82f6' => 'Blue',
-                        '#6366f1' => 'Indigo',
-                        '#a855f7' => 'Purple',
-                        '#ec4899' => 'Pink',
-                        '#64748b' => 'Gray',
+                        '#ef4444' => __('app.tags.colors.red'),
+                        '#f97316' => __('app.tags.colors.orange'),
+                        '#eab308' => __('app.tags.colors.yellow'),
+                        '#22c55e' => __('app.tags.colors.green'),
+                        '#06b6d4' => __('app.tags.colors.cyan'),
+                        '#3b82f6' => __('app.tags.colors.blue'),
+                        '#6366f1' => __('app.tags.colors.indigo'),
+                        '#a855f7' => __('app.tags.colors.purple'),
+                        '#ec4899' => __('app.tags.colors.pink'),
+                        '#64748b' => __('app.tags.colors.gray'),
                     ];
                     $selectedColor = old('color', $tag->color ?? '#6366f1');
                     @endphp
@@ -80,10 +80,10 @@
 
             <div class="flex justify-end space-x-4 pt-6">
                 <a href="{{ route('tags.index') }}" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-medium py-2 px-6 rounded-lg">
-                    Cancel
+                    {{ __('app.tags.cancel') }}
                 </a>
                 <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-6 rounded-lg">
-                    Save Changes
+                    {{ __('app.tags.save') }}
                 </button>
             </div>
         </form>

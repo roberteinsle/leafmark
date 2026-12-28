@@ -21,7 +21,7 @@ class RegisterController extends Controller
     {
         // Check if registration is enabled
         if (!SystemSetting::isRegistrationEnabled()) {
-            abort(403, 'Registration is currently disabled.');
+            abort(403, __('app.register.disabled'));
         }
 
         return view('auth.register');
@@ -31,7 +31,7 @@ class RegisterController extends Controller
     {
         // Check if registration is enabled
         if (!SystemSetting::isRegistrationEnabled()) {
-            abort(403, 'Registration is currently disabled.');
+            abort(403, __('app.register.disabled'));
         }
 
         $request->validate([
@@ -47,7 +47,7 @@ class RegisterController extends Controller
             // Check if email domain is allowed
             if (!SystemSetting::isEmailDomainAllowed($request->email)) {
                 return back()->withErrors([
-                    'email' => 'Email domain is not allowed for registration.',
+                    'email' => __('app.register.domain_not_allowed'),
                 ])->withInput();
             }
         }
@@ -60,7 +60,7 @@ class RegisterController extends Controller
 
             if ($request->registration_code !== SystemSetting::getRegistrationCode()) {
                 return back()->withErrors([
-                    'registration_code' => 'Invalid registration code.',
+                    'registration_code' => __('app.register.invalid_code'),
                 ])->withInput();
             }
         }
@@ -105,6 +105,6 @@ class RegisterController extends Controller
                 ->with($sent ? [] : ['error' => __('app.verify_email.send_failed')]);
         }
 
-        return redirect()->route('books.index')->with('success', 'Welcome to Leafmark!');
+        return redirect()->route('books.index')->with('success', __('app.register.welcome'));
     }
 }
