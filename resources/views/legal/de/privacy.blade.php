@@ -38,8 +38,8 @@
 
 <h2>5. Wer deine Daten sehen kann</h2>
 <ul>
-    <li><strong>Andere Nutzer</strong> sehen deine Daten nicht, solange du keiner Familiengruppe angehörst.</li>
-    <li><strong>Mitglieder deiner Familiengruppe</strong> sehen deinen Namen, deine E-Mail-Adresse, die Zahl deiner Bücher und das Buch, das du gerade liest, mit Cover und Fortschritt. Du trittst einer Gruppe nur selbst bei und kannst sie wieder verlassen.</li>
+    <li><strong>Andere Nutzer</strong> sehen deine Daten nicht, solange du keinem Buchclub angehörst.</li>
+    <li><strong>Mitglieder deines Buchclubs</strong> sehen deinen Namen, deine E-Mail-Adresse, die Zahl deiner Bücher und das Buch, das du gerade liest, mit Cover und Fortschritt. Du trittst einem Buchclub nur selbst bei und kannst ihn wieder verlassen.</li>
     <li><strong>Administratoren</strong> sehen in der Anwendung Name, E-Mail-Adresse, Registrierungsdatum, letzte Anmeldung und die Zahl deiner Bücher je Status, nicht aber deine einzelnen Bücher. Wer den Server betreibt, hat technisch Zugriff auf die Datenbank und nutzt ihn nur für Betrieb, Sicherung und Fehlersuche.</li>
     <li><strong>Cover-Bilder</strong> sind über ihre Adresse ohne Anmeldung abrufbar. Lade deshalb keine privaten Fotos als Cover hoch.</li>
 </ul>
@@ -80,7 +80,7 @@
 <p>Eine Einwilligung ist dafür nicht nötig (§ 25 Abs. 2 Nr. 2 TDDDG). Rechtsgrundlage für die weitere Verarbeitung ist Art. 6 Abs. 1 lit. b DSGVO.</p>
 
 <h2>{{ $usesMail ? 9 : 8 }}. Speicherdauer und Löschung</h2>
-<p>Deine Daten bleiben gespeichert, bis du sie löschst oder dein Konto gelöscht wird. Einzelne Bücher, Tags und Leseziele löschst du selbst. Auch dein Konto löschst du selbst: Einstellungen → Datenverwaltung → Konto löschen. Kennst du dein Passwort nicht mehr, genügt eine formlose E-Mail an die oben genannte Adresse. Mit dem Konto werden auch deine Bibliothek und deine gespeicherten Cover gelöscht. Gehört dir eine Familiengruppe, wird sie ebenfalls aufgelöst.</p>
+<p>Deine Daten bleiben gespeichert, bis du sie löschst oder dein Konto gelöscht wird. Einzelne Bücher, Tags und Leseziele löschst du selbst. Auch dein Konto löschst du selbst: Einstellungen → Datenverwaltung → Konto löschen. Kennst du dein Passwort nicht mehr, genügt eine formlose E-Mail an die oben genannte Adresse. Mit dem Konto werden auch deine Bibliothek und deine gespeicherten Cover gelöscht. Gehört dir ein Buchclub, wird er ebenfalls aufgelöst.</p>
 <p>In Sicherungskopien können gelöschte Daten noch enthalten sein, bis die jeweilige Kopie überschrieben wird.</p>
 
 <h2>{{ $usesMail ? 10 : 9 }}. Deine Rechte</h2>

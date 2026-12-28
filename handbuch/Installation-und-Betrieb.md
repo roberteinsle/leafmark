@@ -55,7 +55,7 @@ Beim Start führt der Container Migrationen aus, legt den Storage-Link an und ba
 
 Beim reinen Domainwechsel entfallen die Schritte 2 bis 5.
 
-**Einfacher bei wenigen Nutzern:** die neue Instanz leer mit eigenem `APP_KEY` einrichten und jede Bibliothek per [ZIP-Export und -Import](Buecher-und-Import.md#bibliothek-sichern-und-umziehen-zip) übertragen. Konten, Familiengruppen und Systemeinstellungen (SMTP, API-Schlüssel, Registrierung) werden dann neu angelegt; die Schritte 3 und 4 entfallen.
+**Einfacher bei wenigen Nutzern:** die neue Instanz leer mit eigenem `APP_KEY` einrichten und jede Bibliothek per [ZIP-Export und -Import](Buecher-und-Import.md#bibliothek-sichern-und-umziehen-zip) übertragen. Konten, Buchclubs und Systemeinstellungen (SMTP, API-Schlüssel, Registrierung) werden dann neu angelegt; die Schritte 3 und 4 entfallen.
 
 **Vorher prüfen:** Kann sich jeder Nutzer ohne Passkey anmelden (E-Mail-Link oder Passwort mit 2FA)? **Passkeys sind an die alte Domain gebunden** und müssen danach neu eingerichtet werden.
 

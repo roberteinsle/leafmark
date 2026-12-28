@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', __('app.nav.family'))
+@section('title', __('app.family.title'))
 
 @section('content')
 <div class="px-4 sm:px-6 lg:px-8">
@@ -35,7 +35,7 @@
                         <h3 class="text-sm font-medium text-gray-900 mb-4">{{ __('app.family.join_code') }}</h3>
                         <div class="flex items-center space-x-4">
                             <div class="flex-1">
-                                <div class="flex items-center space-x-2">
+                                <div class="flex flex-wrap items-center gap-2">
                                     <code class="flex-1 px-4 py-3 bg-white border border-gray-300 rounded-lg text-2xl font-mono tracking-widest text-gray-900">
                                         {{ $family->join_code }}
                                     </code>
@@ -67,7 +67,7 @@
                     <h3 class="text-sm font-medium text-gray-900 mb-4">{{ __('app.family.members') }}</h3>
                     <div class="space-y-3">
                         @foreach($family->members as $member)
-                            <div class="flex items-center justify-between py-3 px-4 bg-gray-50 rounded-lg">
+                            <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 px-4 bg-gray-50 rounded-lg">
                                 <div class="flex items-center space-x-3">
                                     <div class="flex-shrink-0 h-10 w-10 bg-blue-100 rounded-full flex items-center justify-center">
                                         <span class="text-blue-600 font-semibold text-lg">

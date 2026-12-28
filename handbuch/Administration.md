@@ -17,7 +17,7 @@ Unter **Nutzer** stehen alle Konten mit Zahl der Bücher und Registrierungsdatum
 - Name, E-Mail und Admin-Status bearbeiten
 - Admin-Rechte geben oder entziehen (nicht für dich selbst)
 - **2FA zurücksetzen**, wenn jemand Gerät und Wiederherstellungscodes verloren hat
-- Nutzer löschen (nicht dich selbst); dabei werden alle Bücher, Cover, Tags und Challenges des Nutzers gelöscht, ebenso eine Familiengruppe, die ihm gehört
+- Nutzer löschen (nicht dich selbst); dabei werden alle Bücher, Cover, Tags und Challenges des Nutzers gelöscht, ebenso ein Buchclub, der ihm gehört
 
 ## Systemeinstellungen
 

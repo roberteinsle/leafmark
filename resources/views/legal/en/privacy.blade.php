@@ -38,8 +38,8 @@
 
 <h2>5. Who can see your data</h2>
 <ul>
-    <li><strong>Other users</strong> cannot see your data as long as you are not in a family group.</li>
-    <li><strong>Members of your family group</strong> see your name, your email address, the number of your books and the book you are currently reading, with cover and progress. You only join a group yourself, and you can leave it again.</li>
+    <li><strong>Other users</strong> cannot see your data as long as you are not in a book club.</li>
+    <li><strong>Members of your book club</strong> see your name, your email address, the number of your books and the book you are currently reading, with cover and progress. You only join a book club yourself, and you can leave it again.</li>
     <li><strong>Administrators</strong> see your name, email address, registration date, last sign-in and the number of your books per status in the application, but not your individual books. Whoever runs the server has technical access to the database and uses it only for operation, backups and troubleshooting.</li>
     <li><strong>Cover images</strong> can be opened through their address without signing in. Please do not upload private photos as covers.</li>
 </ul>
@@ -80,7 +80,7 @@
 <p>No consent is required for this (section 25(2) no. 2 of the German TDDDG). The legal basis for the further processing is Art. 6(1)(b) GDPR.</p>
 
 <h2>{{ $usesMail ? 9 : 8 }}. Storage period and deletion</h2>
-<p>Your data is stored until you delete it or your account is deleted. You can delete individual books, tags and reading goals yourself. You can also delete your account yourself: Settings → Data Management → Delete account. If you no longer know your password, an informal email to the address above is enough. Your library and your stored covers are deleted with the account. If you own a family group, it is dissolved as well.</p>
+<p>Your data is stored until you delete it or your account is deleted. You can delete individual books, tags and reading goals yourself. You can also delete your account yourself: Settings → Data Management → Delete account. If you no longer know your password, an informal email to the address above is enough. Your library and your stored covers are deleted with the account. If you own a book club, it is dissolved as well.</p>
 <p>Backups may still contain deleted data until the respective copy is overwritten.</p>
 
 <h2>{{ $usesMail ? 10 : 9 }}. Your rights</h2>
