@@ -73,7 +73,7 @@
 <h2>{{ $usesMail ? 8 : 7 }}. Cookies</h2>
 <p>Die Anwendung setzt nur Cookies, die für ihren Betrieb nötig sind:</p>
 <ul>
-    <li><code>{{ $sessionCookie }}</code>: hält deine Sitzung, läuft nach {{ $sessionMinutes }} Minuten ohne Aktivität ab</li>
+    <li><code>{{ $sessionCookie }}</code>: hält deine Sitzung und merkt sich die Sprache, die du auf der Startseite wählst, läuft nach {{ $sessionMinutes }} Minuten ohne Aktivität ab</li>
     <li><code>XSRF-TOKEN</code>: schützt Formulare vor Missbrauch, läuft nach {{ $sessionMinutes }} Minuten ohne Aktivität ab</li>
     <li><code>remember_web_…</code>: hält dich angemeldet, bis zu 400 Tage. Es wird bei der Anmeldung mit Passkey oder E-Mail-Link gesetzt und bei der Anmeldung mit Passwort nur, wenn du „Angemeldet bleiben“ wählst. Beim Abmelden wird es gelöscht.</li>
 </ul>

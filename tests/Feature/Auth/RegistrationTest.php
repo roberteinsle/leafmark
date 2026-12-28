@@ -167,6 +167,7 @@ class RegistrationTest extends TestCase
     public function test_new_account_uses_the_browser_language(): void
     {
         foreach (['de-AT,de;q=0.9,en;q=0.8' => 'de', 'ja' => 'en'] as $header => $expected) {
+            config(['app.locale' => 'en']); // setLocale() of the previous request overwrites it
             $this->withHeader('Accept-Language', $header)->post('/register', [
                 'name' => 'Test User',
                 'email' => $expected.'@example.com',
