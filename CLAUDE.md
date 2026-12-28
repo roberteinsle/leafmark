@@ -43,7 +43,7 @@ Update whatever a change affects, in the same commit:
 - `handbuch/<Seite>.md` (German): all details for operators and users. It is the **source of the GitHub wiki**.
 - `README.md`: only for a new module or a changed quick start; keep it short.
 - `CLAUDE.md`: changes to architecture, rules or workflows.
-- `resources/views/landing.blade.php`: public project landing page; update it when a feature it describes changes. English only (exception to the i18n rule).
+- `resources/views/landing.blade.php`: public project landing page; update its texts (`landing` in `lang/*/app.php`, all six languages) when a feature they describe changes.
 - Wiki: `.github/workflows/wiki.yml` regenerates it on every push to `main` that changes `handbuch/` (it runs `scripts/build-wiki.py --push`), so no manual step is needed. Preview with `python3 scripts/build-wiki.py --out /tmp/wiki`. Never edit the wiki by hand; pages missing from `handbuch/` are removed.
 
 Finish changes by committing and pushing to `main`.
@@ -109,8 +109,8 @@ Blade views per feature in `resources/views/`; layout `layouts/app.blade.php`. T
 
 ### Landing page
 
-`/` shows `landing.blade.php` when `PROJECT_REPOSITORY` (`<owner>/<repo>`) is set, otherwise the translated `welcome.blade.php`; signed-in users go to their books. The landing page is self-contained (own stylesheet and images in `public/landing/`, no Vite), and `/sitemap.xml` exists only in that mode.
+`/` shows `landing.blade.php` when `PROJECT_REPOSITORY` (`<owner>/<repo>`) is set, otherwise the translated `welcome.blade.php`; signed-in users go to their books. The landing page is self-contained (own stylesheet and images in `public/landing/`, no Vite or JavaScript) and translated; the language menu links to `/?lang=xx`, which also serve as `hreflang` addresses. `/sitemap.xml` exists only in that mode.
 
 ### Internationalization
 
-English is the development language. **Every UI string goes into `lang/en/app.php` and the same keys into `de`, `fr`, `it`, `pl`, `es`.** The locale is per user (`users.preferred_language`, taken from the browser at registration, applied by `SetUserLocale` middleware), falling back to `APP_LOCALE`. Mails to users need `->locale($user->preferred_language)`, because guest requests run in `APP_LOCALE`. URLs carry no locale prefix, and old `/de/...` URLs 301-redirect.
+English is the development language. **Every UI string goes into `lang/en/app.php` and the same keys into `de`, `fr`, `it`, `pl`, `es`.** The locale is per user (`users.preferred_language`, taken from the browser at registration, applied by `SetUserLocale` middleware). Visitors get the language chosen on the start page (`/?lang=xx`, kept in the session), then the browser language, then `APP_LOCALE`. Mails to users need `->locale($user->preferred_language)`, because guest requests run in the visitor's language. URLs carry no locale prefix, and old `/de/...` URLs 301-redirect.

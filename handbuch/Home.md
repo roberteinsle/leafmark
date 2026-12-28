@@ -15,4 +15,4 @@ Dieses Handbuch ist die Quelle des Wikis. Das Wiki wird aus `handbuch/` erzeugt,
 
 ## Sprachen
 
-Die Oberfläche gibt es auf Englisch, Deutsch, Französisch, Italienisch, Polnisch und Spanisch. Neue Konten übernehmen die Sprache des Browsers; passt keine, gilt die Standardsprache der Instanz (`APP_LOCALE`). Jeder Nutzer kann seine Sprache unter **Einstellungen → Konto** ändern. E-Mails kommen in der Sprache des Kontos.
+Die Oberfläche gibt es auf Englisch, Deutsch, Französisch, Italienisch, Polnisch und Spanisch. Neue Konten übernehmen die Sprache des Browsers; passt keine, gilt die Standardsprache der Instanz (`APP_LOCALE`). Auch Startseite, Anmeldung und Registrierung erscheinen in der Sprache des Browsers. Auf der Projekt-Landingpage lässt sie sich oben rechts umschalten; die Wahl gilt bis zum Ende der Sitzung und wird bei der Registrierung ins Konto übernommen. Jeder Nutzer kann seine Sprache unter **Einstellungen → Konto** ändern. E-Mails kommen in der Sprache des Kontos.

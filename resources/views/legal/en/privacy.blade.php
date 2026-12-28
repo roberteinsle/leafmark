@@ -73,7 +73,7 @@
 <h2>{{ $usesMail ? 8 : 7 }}. Cookies</h2>
 <p>The application only sets cookies that are necessary for its operation:</p>
 <ul>
-    <li><code>{{ $sessionCookie }}</code>: keeps your session, expires after {{ $sessionMinutes }} minutes without activity</li>
+    <li><code>{{ $sessionCookie }}</code>: keeps your session and remembers the language you choose on the start page, expires after {{ $sessionMinutes }} minutes without activity</li>
     <li><code>XSRF-TOKEN</code>: protects forms against abuse, expires after {{ $sessionMinutes }} minutes without activity</li>
     <li><code>remember_web_…</code>: keeps you signed in for up to 400 days. It is set when you sign in with a passkey or email link, and with a password only if you choose “Remember me”. It is deleted when you sign out.</li>
 </ul>
