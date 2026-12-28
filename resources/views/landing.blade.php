@@ -37,6 +37,15 @@
         'admin' => 'Administration',
     ];
 
+    // Questions that depend on how this instance is configured
+    $faq = __('app.landing.faq.items');
+    if (! $registrationOpen || \App\Models\SystemSetting::getRegistrationMode() !== 'open') {
+        unset($faq['server']);
+    }
+    if (\App\Models\SystemSetting::usesCloudflareAnalytics() && \App\Models\SystemSetting::areLegalPagesPublished()) {
+        $faq['price']['answer'] .= ' '.__('app.landing.faq.analytics');
+    }
+
     $structuredData = [
         '@context' => 'https://schema.org',
         '@graph' => [
@@ -51,9 +60,7 @@
                 'image' => "$site/landing/og.png",
                 'license' => 'https://www.gnu.org/licenses/agpl-3.0.html',
                 'isAccessibleForFree' => true,
-                'codeRepository' => $repoUrl,
-                'softwareHelp' => "$repoUrl/wiki",
-                'programmingLanguage' => 'PHP',
+                'softwareHelp' => ['@type' => 'CreativeWork', 'url' => "$repoUrl/wiki"],
                 'inLanguage' => array_keys($languageNames),
                 'featureList' => array_values(array_map(fn ($item) => $item['title'].': '.$item['text'], __('app.landing.modules.items'))),
                 'offers' => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'EUR'],
@@ -73,7 +80,16 @@
                     '@type' => 'Question',
                     'name' => $item['question'],
                     'acceptedAnswer' => ['@type' => 'Answer', 'text' => $item['answer']],
-                ], __('app.landing.faq.items'))),
+                ], $faq)),
+            ],
+            [
+                '@type' => 'SoftwareSourceCode',
+                '@id' => "$site/#source",
+                'name' => 'Leafmark',
+                'codeRepository' => $repoUrl,
+                'programmingLanguage' => 'PHP',
+                'license' => 'https://www.gnu.org/licenses/agpl-3.0.html',
+                'targetProduct' => ['@id' => "$site/#app"],
             ],
         ],
     ];
@@ -317,7 +333,7 @@
   <div class="wrap">
     <p class="kicker">{{ __('app.landing.faq.kicker') }}</p>
     <h2>{{ __('app.landing.faq.title') }}</h2>
-    @foreach(__('app.landing.faq.items') as $item)
+    @foreach($faq as $item)
     <details @if($loop->first) open @endif><summary>{{ $item['question'] }}</summary><p>{{ $item['answer'] }}</p></details>
     @endforeach
   </div>

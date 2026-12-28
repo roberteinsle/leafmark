@@ -109,7 +109,7 @@ Blade views per feature in `resources/views/`; layout `layouts/app.blade.php`. T
 
 ### Landing page
 
-`/` shows `landing.blade.php` when `PROJECT_REPOSITORY` (`<owner>/<repo>`) is set, otherwise the translated `welcome.blade.php`; signed-in users go to their books. The landing page is self-contained (own stylesheet and images in `public/landing/`, no Vite or JavaScript) and translated; the language menu links to `/?lang=xx`, which also serve as `hreflang` addresses. `/sitemap.xml` exists only in that mode.
+`/` shows `landing.blade.php` when `PROJECT_REPOSITORY` (`<owner>/<repo>`) is set, otherwise the translated `welcome.blade.php`; signed-in users go to their books. The landing page is self-contained (own stylesheet and images in `public/landing/`, no Vite or JavaScript) and translated; the language menu links to `/?lang=xx`, which also serve as `hreflang` addresses. `/sitemap.xml`, `/robots.txt` and `/llms.txt` exist only in that mode (Cloudflare may prepend its own comments to `robots.txt`). `llms.blade.php` reuses the English `landing` texts. The texts must stay true for visitors who use this instance as well as for self-hosters; the FAQ entry about needing a server only appears while registration is open to everyone.
 
 ### Internationalization
 

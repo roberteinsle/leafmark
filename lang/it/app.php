@@ -1031,10 +1031,10 @@ return [
 
     // Public project landing page (landing.blade.php)
     'landing' => [
-        'meta_title' => 'Leafmark – libreria open source per tutta la famiglia',
-        'meta_description' => 'Leafmark è un’app web gratuita, open source e self-hosted per gestire i tuoi libri e i progressi di lettura. Cerca per ISBN, importa da Goodreads, fissa obiettivi annuali e tieni la tua libreria sul tuo server.',
+        'meta_title' => 'Gestire i libri e seguire le letture – Leafmark',
+        'meta_description' => 'Gestisci gratis i tuoi libri e i progressi di lettura: cerca per ISBN, importa da Goodreads, fissa obiettivi annuali. Nel browser o sul tuo server.',
         'og_title' => 'Leafmark – la tua collezione di libri. Sai sempre cosa hai letto.',
-        'og_description' => 'Gratuita, open source e self-hosted: segui i progressi di lettura, fissa obiettivi annuali, importa da Goodreads e cerca in sei fonti. Per tutta la famiglia, sul tuo server.',
+        'og_description' => 'Gratuita e open source: segui i progressi di lettura, fissa obiettivi annuali, importa da Goodreads e cerca in più banche dati di libri insieme. Nel browser o sul tuo server.',
         'og_image_alt' => 'Leafmark: la tua collezione di libri, con progressi di lettura, sfide annuali e statistiche',
         'skip' => 'Vai al contenuto',
         'home' => 'Pagina iniziale di Leafmark',
@@ -1050,10 +1050,10 @@ return [
             'license' => 'Licenza',
         ],
         'hero' => [
-            'eyebrow' => 'Open source · gratuita · self-hosted',
+            'eyebrow' => 'Open source · gratuita · online o self-hosted',
             'title' => 'La tua collezione di libri.',
             'title_accent' => 'Sai sempre cosa hai letto.',
-            'lead' => 'Leafmark tiene traccia della tua libreria, dei progressi di lettura e degli obiettivi annuali. Per tutta la famiglia, sul tuo server.',
+            'lead' => 'Leafmark è un’app web gratuita per lettori, famiglie e club di lettura. Tiene traccia della tua libreria, dei progressi di lettura e degli obiettivi annuali, nel browser o sul tuo server.',
             'register' => 'Crea un account',
             'login' => 'Accedi',
             'install' => 'Installa sul tuo server',
@@ -1077,14 +1077,14 @@ return [
         'features' => [
             'kicker' => 'Pensata per chi legge',
             'title' => 'Tutto ciò che serve alla tua libreria',
-            'intro' => 'Molte app di lettura dipendono da un servizio cloud o si fermano a un semplice elenco. Leafmark ti offre una libreria completa, con progressi, cronologia e statistiche, che gira sul tuo server e appartiene a te.',
+            'intro' => 'Molte app di lettura si fermano a un semplice elenco. Leafmark ti offre una libreria completa, con progressi, cronologia e statistiche. Puoi esportarla in qualsiasi momento e, se vuoi, far girare l’app sul tuo server.',
             'items' => [
                 'search' => ['title' => 'Ricerca in sei fonti', 'text' => 'Cerca per titolo, autore o ISBN: Leafmark interroga insieme Google Books, Open Library, BookBrainz, la Biblioteca nazionale tedesca e Big Book API. I risultati vengono uniti e i doppioni eliminati tramite ISBN. I libri di Amazon si aggiungono con il link.'],
                 'progress' => ['title' => 'Progressi di lettura', 'text' => 'Annota la pagina a cui sei, guarda la percentuale raggiunta e consulta il grafico della cronologia. Leafmark ricorda anche quando hai iniziato e finito ogni libro.'],
                 'challenge' => ['title' => 'Sfide di lettura annuali', 'text' => 'Fissa un obiettivo per l’anno e guarda la barra crescere a ogni libro finito. Le statistiche confrontano l’anno con i precedenti, mese per mese.'],
                 'organise' => ['title' => 'Tag, serie e copertine', 'text' => 'Organizza i libri con tag colorati e raggruppali in serie numerate. Ogni libro può avere più copertine: carica le tue, riordinale e scegli quella principale.'],
                 'family' => ['title' => 'Club di lettura', 'text' => 'Ognuno ha la propria collezione. Con un codice si crea un club di lettura: i membri vedono il numero di libri e la lettura in corso degli altri. Libreria, statistiche e sfide restano personali.'],
-                'privacy' => ['title' => 'I tuoi dati, il tuo server', 'text' => 'Leafmark gira sul tuo server. Nessuna telemetria, nessun account cloud, nessun abbonamento. Accedi con passkey, link e-mail monouso o password con autenticazione a due fattori obbligatoria.'],
+                'privacy' => ['title' => 'I tuoi dati restano tuoi', 'text' => 'Esporta tutta la tua libreria come file ZIP in qualsiasi momento, oppure fai girare Leafmark sul tuo server. Il software non contiene telemetria e non c’è alcun abbonamento. Accedi con passkey, link e-mail monouso o password con autenticazione a due fattori obbligatoria.'],
             ],
         ],
         'how' => [
@@ -1140,19 +1140,21 @@ return [
         'faq' => [
             'kicker' => 'FAQ',
             'title' => 'Domande frequenti',
+            'analytics' => 'Questo sito conta le visite senza cookie; i dettagli sono nell’informativa sulla privacy.',
             'items' => [
-                'what' => ['question' => 'Che cos’è Leafmark?', 'answer' => 'Leafmark è un’app web gratuita e open source per gestire la tua collezione di libri. Aggiungi libri cercando titolo, autore o ISBN, registri i progressi di lettura, fissi sfide annuali e consulti le tue statistiche. Gira sul tuo server.'],
-                'requirements' => ['question' => 'Cosa serve per usare Leafmark?', 'answer' => 'Un piccolo server con Docker, un database PostgreSQL, un dominio con HTTPS e, facoltativamente, un account SMTP per i link di accesso senza password. La configurazione di riferimento usa Coolify, ma va bene qualsiasi host con Docker Compose.'],
+                'what' => ['question' => 'Che cos’è Leafmark?', 'answer' => 'Leafmark è un’app web gratuita e open source per gestire la tua collezione di libri. Aggiungi libri cercando titolo, autore o ISBN, registri i progressi di lettura, fissi sfide annuali e consulti le tue statistiche. Funziona nel browser, su telefono e computer, e si può installare anche sul proprio server.'],
+                'server' => ['question' => 'Mi serve un server mio?', 'answer' => 'No. Puoi creare un account gratuito su questo sito e iniziare subito. Se preferisci gestire Leafmark da te, installalo sul tuo server. La tua libreria ti segue come backup ZIP.'],
+                'requirements' => ['question' => 'Cosa serve per ospitare Leafmark sul proprio server?', 'answer' => 'Un piccolo server con Docker, un database PostgreSQL, un dominio con HTTPS e, facoltativamente, un account SMTP per i link di accesso senza password. La configurazione di riferimento usa Coolify, ma va bene qualsiasi host con Docker Compose.'],
                 'family' => ['question' => 'Possono usarla più persone insieme?', 'answer' => 'Sì. Ognuno ha la propria collezione. Amici o familiari possono formare un club di lettura con un codice e vedono allora nome, indirizzo e-mail, numero di libri e lettura in corso degli altri. Tutto il resto resta personale. Gli amministratori vedono dati di utilizzo, mai i libri degli altri.'],
                 'goodreads' => ['question' => 'Posso importare la mia libreria Goodreads?', 'answer' => 'Sì. Esporta la libreria Goodreads in CSV e importala in Leafmark. Gli scaffali diventano stati di lettura o tag, serie e autore principale vengono ricavati automaticamente e un’anteprima ti permette di controllare i doppioni prima dell’importazione.'],
                 'sources' => ['question' => 'Da dove arrivano i dati dei libri?', 'answer' => 'Da un massimo di sei fonti: Google Books, Open Library, BookBrainz, Biblioteca nazionale tedesca (DNB), Big Book API e Amazon (tramite link). Open Library, BookBrainz e DNB sono gratuite e non richiedono chiavi API.'],
                 'languages' => ['question' => 'Quali lingue supporta Leafmark?', 'answer' => 'Inglese, tedesco, francese, italiano, spagnolo e polacco. I visitatori vedono la lingua del browser e ogni utente può sceglierne un’altra nelle impostazioni.'],
-                'price' => ['question' => 'Leafmark è gratuita?', 'answer' => 'Sì. Leafmark è software libero con licenza GNU Affero General Public License v3.0. Nessun costo di licenza, nessun abbonamento, nessuna telemetria. Paghi solo il server su cui gira.'],
+                'price' => ['question' => 'Leafmark è gratuita?', 'answer' => 'Sì. Leafmark è software libero con licenza GNU Affero General Public License v3.0. Non ci sono costi di licenza, abbonamenti o funzioni a pagamento, e il software non contiene telemetria. Se lo ospiti da te, paghi solo il tuo server.'],
             ],
         ],
         'footer' => 'Leafmark · open source con licenza AGPL-3.0',
         'schema' => [
-            'description' => 'App web gratuita, open source e self-hosted per gestire una collezione di libri: stato e progressi di lettura, sfide annuali, statistiche, tag, serie, copertine, importazione CSV da Goodreads, ricerca in fonti esterne, multiutente con club di lettura.',
+            'description' => 'App web gratuita e open source per gestire una collezione di libri, utilizzabile nel browser o self-hosted: stato e progressi di lettura, sfide annuali, statistiche, tag, serie, copertine, importazione CSV da Goodreads, ricerca in fonti esterne, multiutente con club di lettura.',
             'system' => 'Browser web; server: Docker con PostgreSQL',
         ],
     ],

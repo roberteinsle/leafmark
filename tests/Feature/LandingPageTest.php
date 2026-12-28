@@ -14,6 +14,8 @@ class LandingPageTest extends TestCase
 
         $this->get('/')->assertOk()->assertViewIs('welcome');
         $this->get('/sitemap.xml')->assertNotFound();
+        $this->get('/robots.txt')->assertNotFound();
+        $this->get('/llms.txt')->assertNotFound();
     }
 
     public function test_landing_page_uses_app_url_and_repository(): void
@@ -62,6 +64,56 @@ class LandingPageTest extends TestCase
 
         $response = $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml');
         $this->assertSame('https://books.example.com/', (string) simplexml_load_string($response->getContent())->url->loc);
+    }
+
+    public function test_robots_txt_points_to_the_sitemap(): void
+    {
+        config(['app.project_repository' => 'owner/leafmark', 'app.url' => 'https://books.example.com']);
+
+        $response = $this->get('/robots.txt')->assertOk();
+        $this->assertStringStartsWith('text/plain', $response->headers->get('Content-Type'));
+        $this->assertSame("User-agent: *\nAllow: /\n\nSitemap: https://books.example.com/sitemap.xml\n", $response->getContent());
+    }
+
+    public function test_llms_txt_describes_the_project_in_english(): void
+    {
+        config(['app.project_repository' => 'owner/leafmark', 'app.url' => 'https://books.example.com']);
+
+        $response = $this->withHeader('Accept-Language', 'de')->get('/llms.txt')->assertOk()
+            ->assertSee('https://github.com/owner/leafmark/wiki', false)
+            ->assertSee('https://books.example.com/register', false)
+            ->assertSee('https://books.example.com/?lang=de', false)
+            ->assertSee(trans('app.landing.faq.items.what.answer', [], 'en'), false)
+            ->assertDontSee('app.landing')
+            ->assertDontSee('&#0', false)
+            ->assertDontSee('/impressum', false);
+        $this->assertStringStartsWith('text/plain', $response->headers->get('Content-Type'));
+        $this->assertStringStartsWith("# Leafmark\n\n> ", $response->getContent());
+
+        SystemSetting::set('registration_enabled', 'false');
+        $this->get('/llms.txt')->assertDontSee('/register', false)
+            ->assertDontSee(trans('app.landing.faq.items.server.question', [], 'en'), false);
+    }
+
+    public function test_faq_only_offers_an_account_when_registration_is_open_to_everyone(): void
+    {
+        config(['app.project_repository' => 'owner/leafmark']);
+        $question = trans('app.landing.faq.items.server.question', [], 'en');
+
+        $this->get('/')->assertSee($question);
+        SystemSetting::set('registration_mode', 'code');
+        $this->get('/')->assertDontSee($question);
+    }
+
+    public function test_faq_mentions_visitor_statistics_when_the_operator_uses_them(): void
+    {
+        config(['app.project_repository' => 'owner/leafmark']);
+        $note = trans('app.landing.faq.analytics', [], 'en');
+
+        $this->get('/')->assertDontSee($note);
+        SystemSetting::set('legal_published', 'true');
+        SystemSetting::set('legal_cloudflare_analytics', 'true');
+        $this->get('/')->assertSee($note);
     }
 
     public function test_landing_page_follows_the_browser_language(): void
@@ -122,7 +174,7 @@ class LandingPageTest extends TestCase
                 ->assertSee("<link rel=\"alternate\" hreflang=\"$locale\" href=\"https://books.example.com/?lang=$locale\">", false)
                 ->assertSee("href=\"/?lang=$locale\"", false);
             preg_match('#<script type="application/ld\+json">(.*?)</script>#s', $response->getContent(), $match);
-            $this->assertCount(7, json_decode($match[1], true, flags: JSON_THROW_ON_ERROR)['@graph'][2]['mainEntity']);
+            $this->assertCount(8, json_decode($match[1], true, flags: JSON_THROW_ON_ERROR)['@graph'][2]['mainEntity']);
         }
     }
 
