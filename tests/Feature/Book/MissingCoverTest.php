@@ -5,6 +5,8 @@ namespace Tests\Feature\Book;
 use App\Models\Book;
 use App\Models\SystemSetting;
 use App\Services\CoverImageService;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
@@ -120,6 +122,35 @@ class MissingCoverTest extends TestCase
         $this->postJson(route('covers.missing.store'), ['book_id' => $book->id, 'url' => 'https://evil.example/a.gif'])->assertStatus(422);
         $this->postJson(route('covers.missing.store'), ['book_id' => $foreign->id, 'url' => null])->assertNotFound();
         $this->assertSame(0, $book->covers()->count());
+    }
+
+    public function test_an_image_loaded_by_the_browser_is_stored_without_a_download(): void
+    {
+        $user = $this->actingAsUser();
+        $book = Book::factory()->create(['user_id' => $user->id, 'isbn13' => '9783150062456']);
+        Http::fake(fn ($request) => str_contains($request->url(), 'covers.openlibrary.org')
+            ? throw new ConnectionException('unreachable')
+            : Http::response(['docs' => []]));
+        $url = $this->next()->json('candidates.0.url');
+
+        // The server cannot reach the source: readable message, and no 5xx that a proxy would replace
+        $this->postJson(route('covers.missing.store'), ['book_id' => $book->id, 'url' => $url])
+            ->assertStatus(422)->assertJsonPath('error', __('app.covers.save_failed'));
+
+        $send = function (string $content, string $url) use ($book) {
+            // A real file: UploadedFile::fake() derives the type from the name instead of the content
+            file_put_contents($path = tempnam(sys_get_temp_dir(), 'cover'), $content);
+
+            return $this->post(route('covers.missing.store'), [
+                'book_id' => $book->id, 'url' => $url, 'image' => new UploadedFile($path, 'cover', test: true),
+            ], ['Accept' => 'application/json']);
+        };
+        $send('<html></html>', $url)->assertStatus(422);
+        $send(base64_decode(self::GIF), 'https://evil.example/a.gif')->assertStatus(422);
+        $this->assertSame(0, $book->covers()->count());
+
+        $send(base64_decode(self::GIF), $url)->assertOk();
+        Storage::disk('public')->assertExists($book->covers()->sole()->path);
     }
 
     public function test_skipped_books_wait_until_the_next_visit_and_come_last(): void

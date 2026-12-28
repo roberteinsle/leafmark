@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -13,6 +14,12 @@ class OpenLibraryService
     private function userAgent(): string
     {
         return 'Leafmark/'.config('app.version').' (+'.config('app.url').')';
+    }
+
+    /** Open Library is not reachable from every server: give up quickly instead of blocking the page */
+    private function http(): PendingRequest
+    {
+        return Http::connectTimeout(3)->timeout(10)->withHeaders(['User-Agent' => $this->userAgent()]);
     }
 
     /**
@@ -36,9 +43,7 @@ class OpenLibraryService
                 $params['lang'] = $language;
             }
 
-            $response = Http::withHeaders([
-                'User-Agent' => $this->userAgent(),
-            ])->get("{$this->baseUrl}/search.json", $params);
+            $response = $this->http()->get("{$this->baseUrl}/search.json", $params);
 
             if ($response->successful()) {
                 $data = $response->json();
@@ -65,9 +70,7 @@ class OpenLibraryService
     public function getBook(string $id): ?array
     {
         try {
-            $response = Http::withHeaders([
-                'User-Agent' => $this->userAgent(),
-            ])->get("{$this->baseUrl}/works/{$id}.json");
+            $response = $this->http()->get("{$this->baseUrl}/works/{$id}.json");
 
             if ($response->successful()) {
                 $data = $response->json();
@@ -103,9 +106,7 @@ class OpenLibraryService
                 }
             }
 
-            $response = Http::withHeaders([
-                'User-Agent' => $this->userAgent(),
-            ])->get("{$this->baseUrl}/books/{$editionId}.json");
+            $response = $this->http()->get("{$this->baseUrl}/books/{$editionId}.json");
 
             if (!$response->successful()) {
                 return null;
@@ -177,7 +178,7 @@ class OpenLibraryService
             if (isset($author['key'])) {
                 // Fetch author name from key
                 try {
-                    $response = Http::get($this->baseUrl . $author['key'] . '.json');
+                    $response = $this->http()->get($this->baseUrl . $author['key'] . '.json');
                     if ($response->successful()) {
                         $authorData = $response->json();
                         $authorNames[] = $authorData['name'] ?? 'Unknown';

@@ -147,4 +147,21 @@ class CoverStorageTest extends TestCase
         $this->assertSame(1, $book->covers()->count());
         $this->assertSame($offered, $book->fresh()->cover_url);
     }
+
+    public function test_refresh_takes_the_browser_image_and_reports_a_failed_download(): void
+    {
+        $this->fakeDns([]); // the server reaches no cover host
+        Http::fake(['services.dnb.de/*' => Http::response(file_get_contents(base_path('tests/Fixtures/dnb_isbn.xml')))]);
+        $book = Book::factory()->create(['user_id' => $this->actingAsUser()->id, 'isbn13' => '9783864894251']);
+        $offered = $this->get(route('books.fetch-api-data', ['book' => $book, 'source' => 'dnb']))->json('fetched.cover_url');
+        $data = ['fields' => ['cover_url'], 'data' => ['cover_url' => $offered], 'source' => 'dnb'];
+
+        $this->post(route('books.refresh-from-api', $book), $data)
+            ->assertSessionHas('error', __('app.books.refresh_cover_failed'))->assertSessionMissing('success');
+        $this->assertSame(0, $book->covers()->count());
+
+        $this->post(route('books.refresh-from-api', $book), [...$data, 'cover_file' => $this->gif('cover')])
+            ->assertSessionHas('success')->assertSessionMissing('error');
+        Storage::disk('public')->assertExists($book->covers()->sole()->path);
+    }
 }

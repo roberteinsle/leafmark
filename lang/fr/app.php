@@ -30,6 +30,7 @@ return [
         'api_no_data' => ':source n\'a pas de données correspondant à ce livre. Ajoute un ISBN ou vérifie le titre et l\'auteur, puis réessaie.',
         'api_unknown_source' => 'Source inconnue.',
         'refreshed_fields' => ':count champ(s) mis à jour',
+        'refresh_cover_failed' => 'La couverture n\'a pas pu être chargée. Vous pouvez la téléverser comme image ci-dessous.',
         'apply_changes' => 'Appliquer les modifications sélectionnées',
         'refresh_hint' => 'Clique sur une source pour récupérer des données à jour depuis les API externes',
         'refresh_from_api' => 'Réimporter depuis l\'API',

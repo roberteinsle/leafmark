@@ -133,6 +133,7 @@ class CoverImageService
             $port = $uri->getScheme() === 'https' ? 443 : 80;
 
             $response = Http::timeout(30)
+                ->connectTimeout(3) // an unreachable server must not block the page
                 ->withoutRedirecting()
                 ->withOptions([
                     // Connect to exactly the address that was checked, without a second DNS lookup
