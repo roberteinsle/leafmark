@@ -9,7 +9,7 @@
             <svg class="h-5 w-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
             </svg>
-            Back to Tags
+            {{ __('app.tags.back') }}
         </a>
     </div>
 
@@ -22,20 +22,20 @@
                     </svg>
                     <h1 class="text-3xl font-bold text-gray-900">{{ $tag->name }}</h1>
                     @if($tag->is_default)
-                    <span class="px-3 py-1 text-sm font-medium bg-gray-100 text-gray-600 rounded">Default</span>
+                    <span class="px-3 py-1 text-sm font-medium bg-gray-100 text-gray-600 rounded">{{ __('app.tags.default') }}</span>
                     @endif
                 </div>
                 @if($tag->description)
                 <p class="text-gray-600 mt-2">{{ $tag->description }}</p>
                 @endif
                 <p class="text-sm text-gray-500 mt-2">
-                    {{ $books->total() }} {{ $books->total() === 1 ? 'book' : 'books' }} in this tag
+                    {{ trans_choice('app.tags.count_in_tag', $books->total()) }}
                 </p>
             </div>
             <div class="flex gap-2">
                 @if(!$tag->is_default)
                 <a href="{{ route('tags.edit', $tag) }}" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg font-medium">
-                    Edit Tag
+                    {{ __('app.tags.edit') }}
                 </a>
                 @endif
             </div>
@@ -47,11 +47,11 @@
         <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
         </svg>
-        <h3 class="mt-2 text-lg font-medium text-gray-900">No books in this tag</h3>
-        <p class="mt-1 text-gray-500">Add books to this tag from the books page.</p>
+        <h3 class="mt-2 text-lg font-medium text-gray-900">{{ __('app.tags.no_books_title') }}</h3>
+        <p class="mt-1 text-gray-500">{{ __('app.tags.no_books_text') }}</p>
         <div class="mt-6">
             <a href="{{ route('books.index') }}" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700">
-                Browse Books
+                {{ __('app.tags.browse_books') }}
             </a>
         </div>
     </div>
@@ -63,7 +63,7 @@
             <form action="{{ route('tags.remove-book', [$tag, $book]) }}" method="POST" class="absolute top-2 right-2 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
                 @csrf
                 @method('DELETE')
-                <button type="submit" class="bg-red-600 hover:bg-red-700 text-white p-2 rounded-full shadow-lg" title="Remove from tag">
+                <button type="submit" class="bg-red-600 hover:bg-red-700 text-white p-2 rounded-full shadow-lg" title="{{ __('app.tags.remove_book') }}">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                     </svg>
