@@ -16,17 +16,17 @@
                 <label for="search" class="block text-sm font-medium text-gray-700 mb-2">
                     {{ __('app.books.search_for_books') }}
                 </label>
-                <div class="flex flex-col lg:flex-row gap-3 lg:gap-2">
+                <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3">
                     <input type="text"
                            name="q"
                            id="search"
                            value="{{ $searchQuery ?? '' }}"
                            placeholder="{{ __('app.books.search_placeholder') }}"
-                           class="w-full lg:w-auto lg:flex-1 min-w-0 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                            autofocus>
                     <select name="provider"
                             aria-label="{{ __('app.books.source') }}"
-                            class="w-full lg:w-auto px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            class="w-full sm:w-auto sm:flex-1 min-w-0 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                         @php($defaultProvider = 'both')
                         <option value="openlibrary" {{ request('provider', $defaultProvider) === 'openlibrary' ? 'selected' : '' }}>{{ __('app.books.openlibrary') }}</option>
                         <option value="bookbrainz" {{ request('provider', $defaultProvider) === 'bookbrainz' ? 'selected' : '' }}>BookBrainz</option>
@@ -41,7 +41,7 @@
                     </select>
                     <select name="lang"
                             aria-label="{{ __('app.books.language') }}"
-                            class="w-full lg:w-auto px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            class="w-full sm:w-auto sm:flex-1 min-w-0 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                         <option value="{{ auth()->user()->preferred_language ?? 'en' }}" {{ !request('lang') ? 'selected' : '' }}>
                             {{ auth()->user()->preferred_language === 'de' ? 'Deutsch' : 'English' }} (Default)
                         </option>
