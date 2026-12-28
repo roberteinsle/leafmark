@@ -32,7 +32,7 @@
         'challenge' => 'Lesen-und-Statistik',
         'tags' => 'B%C3%BCcher-und-Import',
         'import' => 'B%C3%BCcher-und-Import',
-        'family' => 'Anmeldung-und-Sicherheit',
+        'family' => 'Lesen-und-Statistik',
         'security' => 'Anmeldung-und-Sicherheit',
         'admin' => 'Administration',
     ];

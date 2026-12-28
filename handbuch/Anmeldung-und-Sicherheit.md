@@ -53,7 +53,7 @@ Wer sich mit Passwort anmeldet, braucht immer einen zweiten Faktor: einen 6-stel
 
 ## Konto löschen
 
-**Einstellungen → Datenverwaltung → Konto löschen**, dann mit dem Passwort bestätigen. Konto, Bücher, Cover, Tags, Leseziele und Statistiken sind danach endgültig weg. Gehört dir eine Familiengruppe, wird sie für alle Mitglieder aufgelöst. Wer seine Bibliothek behalten möchte, exportiert sie vorher (siehe [Bücher und Import](Buecher-und-Import.md)).
+**Einstellungen → Datenverwaltung → Konto löschen**, dann mit dem Passwort bestätigen. Konto, Bücher, Cover, Tags, Leseziele und Statistiken sind danach endgültig weg. Gehört dir ein Buchclub, wird er für alle Mitglieder aufgelöst. Wer seine Bibliothek behalten möchte, exportiert sie vorher (siehe [Bücher und Import](Buecher-und-Import.md)).
 
 - **Passwort vergessen:** Ein Admin kann das Konto unter **Admin → Nutzer** löschen.
 - **Einziger Admin:** Er kann sein Konto erst löschen, wenn ein anderer Nutzer Admin ist.

@@ -14,7 +14,7 @@
 
 ---
 
-Leafmark is a self-hosted, multi-user book tracking application. Add books by scanning ISBNs or searching across six external sources, track reading status and progress, organise your library with tags and series, and follow your reading with yearly challenges and statistics. Every family member keeps their own collection. Sign-in works without a password.
+Leafmark is a self-hosted, multi-user book tracking application. Add books by scanning ISBNs or searching across six external sources, track reading status and progress, organise your library with tags and series, and follow your reading with yearly challenges and statistics. Every user keeps their own collection. Sign-in works without a password.
 
 ## Installation & quick start
 
@@ -34,8 +34,8 @@ Leafmark searches multiple sources in one query and merges the results by ISBN. 
 | Part | What for |
 |---|---|
 | [Bücher & Import](handbuch/Buecher-und-Import.md) | Add, edit and organise books; import from Goodreads CSV, ZIP backup, Amazon URLs or six book APIs |
-| [Lesen & Statistik](handbuch/Lesen-und-Statistik.md) | Reading status, page progress, ratings, series, yearly challenges, charts |
-| [Anmeldung & Sicherheit](handbuch/Anmeldung-und-Sicherheit.md) | Passkeys, magic links, TOTP 2FA with recovery codes, family accounts |
+| [Lesen & Statistik](handbuch/Lesen-und-Statistik.md) | Reading status, page progress, ratings, series, yearly challenges, charts, book clubs |
+| [Anmeldung & Sicherheit](handbuch/Anmeldung-und-Sicherheit.md) | Passkeys, magic links, TOTP 2FA with recovery codes |
 | [Administration](handbuch/Administration.md) | User management, registration control, SMTP and API key settings |
 | [Installation & Betrieb](handbuch/Installation-und-Betrieb.md) | Coolify setup, environment variables, updates, backups |
 
