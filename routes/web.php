@@ -35,6 +35,20 @@ Route::get('/sitemap.xml', function () {
     return response()->view('sitemap')->header('Content-Type', 'application/xml');
 })->name('sitemap');
 
+Route::get('/robots.txt', function () {
+    abort_unless(config('app.project_repository'), 404);
+
+    return response("User-agent: *\nAllow: /\n\nSitemap: ".rtrim(config('app.url'), '/')."/sitemap.xml\n")
+        ->header('Content-Type', 'text/plain; charset=utf-8');
+})->name('robots');
+
+// Short project description for AI assistants (llmstxt.org), always in English
+Route::get('/llms.txt', function () {
+    abort_unless(config('app.project_repository'), 404);
+
+    return response()->view('llms')->header('Content-Type', 'text/plain; charset=utf-8');
+})->name('llms');
+
 // Legal notice, privacy policy and terms of use (public once published under Admin → System Settings)
 Route::get('/impressum', [LegalController::class, 'imprint'])->name('legal.imprint');
 Route::get('/datenschutz', [LegalController::class, 'privacy'])->name('legal.privacy');

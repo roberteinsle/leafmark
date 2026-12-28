@@ -39,7 +39,7 @@ Ein Worker oder Scheduler ist nicht nötig: Leafmark stellt keine Jobs in eine W
 | `ADMIN_EMAIL` | nein | wer sich mit dieser Adresse registriert, wird Admin (mit SMTP erst nach Bestätigung der Adresse) |
 | `GOOGLE_BOOKS_API_KEY` | nein | Ersatz, falls kein Schlüssel in den Systemeinstellungen steht |
 | `GOOGLE_SITE_VERIFICATION` | nein | Token der Google Search Console, erzeugt das passende Meta-Tag |
-| `PROJECT_REPOSITORY` | nein | `<owner>/leafmark`: zeigt unter `/` die Projekt-Landingpage mit Links zu diesem Repository und liefert `/sitemap.xml`. Leer = kurze Willkommensseite |
+| `PROJECT_REPOSITORY` | nein | `<owner>/leafmark`: zeigt unter `/` die Projekt-Landingpage mit Links zu diesem Repository und liefert `/sitemap.xml`, `/robots.txt` und `/llms.txt` (Kurzbeschreibung für KI-Assistenten). Leer = kurze Willkommensseite |
 
 SMTP und die übrigen API-Schlüssel werden in der Oberfläche gesetzt, siehe [Administration](Administration.md).
 
