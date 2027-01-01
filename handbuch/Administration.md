@@ -42,7 +42,7 @@ Mit **Nur per Einladung** entsteht ohne Einladung kein Konto, auch nicht über A
 1. Unter `/invitation` fragt jemand eine Einladung an: Vorname, Nachname, E-Mail-Adresse, freiwillig eine Telefonnummer und ein kurzer Text. Start- und Anmeldeseite verlinken das Formular.
 2. Die Person bekommt eine E-Mail und bestätigt darüber ihre Adresse (Link 7 Tage gültig, höchstens 3 Mails pro Tag und Adresse). Bis dahin erfährt kein Admin von der Anfrage.
 3. Nach der Bestätigung bekommen alle Admins mit bestätigter Adresse eine E-Mail, sie enthält nur den Namen. Die Person bekommt eine Eingangsbestätigung: Der Einladungslink kommt, sobald du zugestimmt hast.
-4. Unter **Admin → Einladungsanfragen** wählst du **Einladung senden** oder **Ablehnen**. Bei einer Ablehnung geht keine E-Mail an die Person.
+4. Unter **Admin → Einladungsanfragen** wählst du **Einladung senden** oder **Ablehnen**. Bei einer Ablehnung geht keine E-Mail an die Person. **Löschen** entfernt die Anfrage nach einer Rückfrage ganz: Ein verschickter Link wird ungültig, und die Adresse kann sofort wieder anfragen. Ein bestehendes Konto bleibt.
 5. Der Link geht an die angegebene Adresse, gilt **7 Tage** und **einmal**. Erst das Absenden des Formulars löst ihn ein. Die Adresse gilt danach als bestätigt. **Erneut senden** macht den alten Link ungültig, **Zurückziehen** auch.
 
 Unbestätigte Anfragen werden gelöscht, sobald der Bestätigungslink abgelaufen ist. Abgelehnte Anfragen werden 30 Tage nach der Ablehnung gelöscht, ungenutzte Einladungen 30 Tage nach dem Ablauf. Das erledigt Leafmark einmal am Tag nach einem Seitenaufruf. Legt die Person ein Konto an, verschwindet die Anfrage sofort. Offene Anfragen bleiben, bis du entscheidest.

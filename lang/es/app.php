@@ -1096,6 +1096,9 @@ return [
         'received_subject' => 'Gracias por tu solicitud',
         'received_text' => 'Gracias por tu solicitud. Recibirás el enlace de invitación en cuanto :name haya aprobado la invitación.',
         'received_text_operator' => 'Gracias por tu solicitud. Recibirás el enlace de invitación en cuanto el responsable de este sitio web haya aprobado la invitación.',
+        'delete' => 'Eliminar',
+        'delete_confirm' => '¿Eliminar la solicitud de :email? Un enlace de invitación ya enviado dejará de funcionar. La dirección podrá volver a solicitar una invitación de inmediato.',
+        'deleted' => 'Solicitud de :email eliminada. La dirección puede volver a solicitar una invitación.',
     ],
 
     'landing' => [

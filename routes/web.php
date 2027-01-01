@@ -212,6 +212,7 @@ Route::middleware(['auth', 'verified', 'admin'])->prefix('admin')->name('admin.'
     Route::get('/invitations', [AdminInvitationController::class, 'index'])->name('invitations');
     Route::post('/invitations/{invitation}/invite', [AdminInvitationController::class, 'invite'])->name('invitations.invite');
     Route::post('/invitations/{invitation}/reject', [AdminInvitationController::class, 'reject'])->name('invitations.reject');
+    Route::delete('/invitations/{invitation}', [AdminInvitationController::class, 'destroy'])->name('invitations.destroy');
 
     Route::get('/settings', [AdminController::class, 'settings'])->name('settings');
     Route::patch('/settings', [AdminController::class, 'updateSettings'])->name('settings.update');

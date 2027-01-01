@@ -1096,6 +1096,9 @@ return [
         'received_subject' => 'Grazie per la tua richiesta',
         'received_text' => 'Grazie per la tua richiesta. Riceverai il link di invito non appena :name avrà approvato l’invito.',
         'received_text_operator' => 'Grazie per la tua richiesta. Riceverai il link di invito non appena il gestore di questo sito avrà approvato l’invito.',
+        'delete' => 'Elimina',
+        'delete_confirm' => 'Eliminare la richiesta di :email? Un link di invito già inviato non funzionerà più. L’indirizzo potrà subito richiedere di nuovo un invito.',
+        'deleted' => 'Richiesta di :email eliminata. L’indirizzo può richiedere di nuovo un invito.',
     ],
 
     'landing' => [

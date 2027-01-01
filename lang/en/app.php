@@ -1116,6 +1116,9 @@ return [
         'received_subject' => 'Thank you for your request',
         'received_text' => 'Thank you for your request. You will get the invitation link as soon as :name has approved the invitation.',
         'received_text_operator' => 'Thank you for your request. You will get the invitation link as soon as the operator of this website has approved the invitation.',
+        'delete' => 'Delete',
+        'delete_confirm' => 'Delete the request from :email? An invitation link already sent stops working. The address can request an invitation again right away.',
+        'deleted' => 'Request from :email deleted. The address can request an invitation again.',
     ],
 
     'landing' => [

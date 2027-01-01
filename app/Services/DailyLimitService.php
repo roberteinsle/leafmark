@@ -48,7 +48,18 @@ class DailyLimitService
      */
     public function allowConfirmation(string $email): bool
     {
-        return $this->count('confirmation-day:'.hash('sha256', Str::lower($email)), self::CONFIRMATIONS_PER_RECIPIENT);
+        return $this->count($this->confirmationKey($email), self::CONFIRMATIONS_PER_RECIPIENT);
+    }
+
+    /** Nach dem Löschen einer Anfrage durch einen Admin soll die Adresse sofort wieder frei sein */
+    public function clearConfirmations(string $email): void
+    {
+        RateLimiter::clear($this->confirmationKey($email));
+    }
+
+    private function confirmationKey(string $email): string
+    {
+        return 'confirmation-day:'.hash('sha256', Str::lower($email));
     }
 
     private function count(string $recipientKey, int $limit): bool
