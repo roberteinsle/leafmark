@@ -18,6 +18,13 @@ return [
 
     // Books
     'books' => [
+        'section_book' => 'Libro',
+        'section_edition' => 'Edizione',
+        'section_reading' => 'Lettura',
+        'section_purchase' => 'Acquisto',
+        'amazon_link' => 'Link al libro su Amazon',
+        'cover_image_url' => 'URL dell’immagine di copertina',
+        'thumbnail_url' => 'URL della miniatura',
         'dnb' => 'Biblioteca nazionale tedesca (DNB)',
         'source_names' => [
             'dnb' => 'Biblioteca nazionale tedesca',
@@ -796,6 +803,43 @@ return [
     ],
 
     // Common
+    'messages' => [
+        'status_updated' => 'Stato di lettura aggiornato!',
+        'progress_updated' => 'Progresso aggiornato!',
+        'progress_deleted' => 'Voce di progresso eliminata!',
+        'rating_saved' => 'Valutazione salvata!',
+        'books_deleted' => 'Libri eliminati: :count',
+        'tags_added' => 'Etichette aggiunte: :tags (libri: :count)',
+        'tag_removed' => 'Etichetta rimossa: :tag (libri: :count)',
+        'foreign_books' => 'Alcuni di questi libri non sono nella tua biblioteca.',
+        'foreign_tags' => 'Alcune di queste etichette non sono tue.',
+        'book_data_failed' => 'Impossibile caricare i dati del libro. Riprova.',
+        'current_password_required' => 'Inserisci la password attuale per impostarne una nuova.',
+        'current_password_wrong' => 'La password attuale non è corretta.',
+        'goal_set' => 'Obiettivo di lettura impostato!',
+        'goal_updated' => 'Obiettivo di lettura aggiornato!',
+        'goal_deleted' => 'Obiettivo di lettura eliminato!',
+        'goal_exists' => 'Esiste già un obiettivo di lettura per questo anno.',
+        'file_unreadable' => 'Impossibile leggere il file: :error',
+        'import_failed' => 'Importazione non riuscita: :error',
+        'user_updated' => 'Utente aggiornato.',
+        'user_deleted' => 'Utente eliminato.',
+        'admin_changed' => 'Stato di amministratore modificato.',
+        'last_admin' => 'L’ultimo amministratore non può essere rimosso.',
+        'own_admin_status' => 'Non puoi modificare il tuo stato di amministratore.',
+        'own_account' => 'Non puoi eliminare qui il tuo account.',
+    ],
+
+    'progress' => [
+        'uploading' => 'Caricamento …',
+        'importing' => 'Importazione …',
+        'searching' => 'Ricerca …',
+        'adding' => 'Aggiunta …',
+        'step' => 'Passaggio :current di :total',
+        'choose_file' => 'Scegli il file',
+        'check_and_import' => 'Controlla e importa',
+    ],
+
     'common' => [
         'yes' => 'Sì',
         'no' => 'No',
@@ -955,7 +999,6 @@ return [
         'step_3' => 'Clicca su "Import and export" nella barra laterale sinistra',
         'step_4' => 'Clicca su "Export Library" e scarica il file CSV',
         'recent_imports' => 'Importazioni recenti',
-        'view_all' => 'Vedi tutto',
         'status_completed' => 'Completata',
         'status_processing' => 'In corso',
         'status_failed' => 'Non riuscita',

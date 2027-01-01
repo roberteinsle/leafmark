@@ -49,6 +49,13 @@ return [
 
     // Books
     'books' => [
+        'section_book' => 'Book',
+        'section_edition' => 'Edition',
+        'section_reading' => 'Reading',
+        'section_purchase' => 'Purchase',
+        'amazon_link' => 'Link to the book on Amazon',
+        'cover_image_url' => 'Cover image URL',
+        'thumbnail_url' => 'Thumbnail URL',
         'dnb' => 'German National Library (DNB)',
         'source_names' => [
             'dnb' => 'German National Library',
@@ -537,6 +544,43 @@ return [
     ],
 
     // Common
+    'messages' => [
+        'status_updated' => 'Reading status updated!',
+        'progress_updated' => 'Progress updated!',
+        'progress_deleted' => 'Progress entry deleted!',
+        'rating_saved' => 'Rating saved!',
+        'books_deleted' => 'Books deleted: :count',
+        'tags_added' => 'Tags added: :tags (books: :count)',
+        'tag_removed' => 'Tag removed: :tag (books: :count)',
+        'foreign_books' => 'Some of these books are not in your library.',
+        'foreign_tags' => 'Some of these tags are not yours.',
+        'book_data_failed' => 'The book data could not be loaded. Please try again.',
+        'current_password_required' => 'Enter your current password to set a new one.',
+        'current_password_wrong' => 'The current password is incorrect.',
+        'goal_set' => 'Reading goal set!',
+        'goal_updated' => 'Reading goal updated!',
+        'goal_deleted' => 'Reading goal deleted!',
+        'goal_exists' => 'There is already a reading goal for this year.',
+        'file_unreadable' => 'The file could not be read: :error',
+        'import_failed' => 'The import failed: :error',
+        'user_updated' => 'User updated.',
+        'user_deleted' => 'User deleted.',
+        'admin_changed' => 'Admin status changed.',
+        'last_admin' => 'The last administrator cannot be removed.',
+        'own_admin_status' => 'You cannot change your own admin status.',
+        'own_account' => 'You cannot delete your own account here.',
+    ],
+
+    'progress' => [
+        'uploading' => 'Uploading …',
+        'importing' => 'Importing …',
+        'searching' => 'Searching …',
+        'adding' => 'Adding …',
+        'step' => 'Step :current of :total',
+        'choose_file' => 'Choose file',
+        'check_and_import' => 'Check and import',
+    ],
+
     'common' => [
         'yes' => 'Yes',
         'no' => 'No',
@@ -792,7 +836,6 @@ return [
         'step_3' => 'Click "Import and export" on the left sidebar',
         'step_4' => 'Click "Export Library" and download the CSV file',
         'recent_imports' => 'Recent Imports',
-        'view_all' => 'View All',
         'status_completed' => 'Completed',
         'status_processing' => 'Processing',
         'status_failed' => 'Failed',

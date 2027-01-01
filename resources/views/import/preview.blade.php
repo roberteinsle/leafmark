@@ -7,6 +7,7 @@
     <div class="mb-6">
         <h1 class="text-3xl font-bold text-gray-900">{{ __('app.import.preview_title') }}</h1>
         <p class="mt-2 text-gray-600">{{ __('app.import.preview_description') }}</p>
+        @include('partials.import-steps', ['current' => 2])
     </div>
 
     <div class="bg-white rounded-lg shadow-lg p-8 mb-6">
@@ -53,8 +54,8 @@
             </ul>
         </div>
 
-        <div class="flex gap-4">
-            <form action="{{ route('import.execute') }}" method="POST" class="flex-1">
+        <div class="flex flex-col sm:flex-row sm:items-end gap-4" data-busy-scope>
+            <form action="{{ route('import.execute') }}" method="POST" data-busy="{{ __('app.progress.importing') }}" class="flex-1">
                 @csrf
                 <label class="flex items-center gap-2 mb-3 text-sm text-gray-700">
                     <input type="checkbox" name="create_import_tag" value="1" class="rounded border-gray-300 text-indigo-600">

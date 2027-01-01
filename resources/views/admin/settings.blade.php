@@ -26,12 +26,6 @@
         <h1 class="text-3xl font-bold text-gray-900">{{ __('app.admin.system_settings') }}</h1>
     </div>
 
-    @if(session('success'))
-    <div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
-        <p class="text-green-800">{{ session('success') }}</p>
-    </div>
-    @endif
-
     @if($errors->any())
     <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-6" role="alert">
         <ul class="text-red-800 text-sm list-disc list-inside">

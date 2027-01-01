@@ -18,6 +18,13 @@ return [
 
     // Books
     'books' => [
+        'section_book' => 'Buch',
+        'section_edition' => 'Ausgabe',
+        'section_reading' => 'Lesen',
+        'section_purchase' => 'Kauf',
+        'amazon_link' => 'Link zum Buch bei Amazon',
+        'cover_image_url' => 'Adresse des Coverbilds',
+        'thumbnail_url' => 'Adresse des Vorschaubilds',
         'dnb' => 'Deutsche Nationalbibliothek',
         'source_names' => [
             'dnb' => 'Deutsche Nationalbibliothek',
@@ -440,6 +447,43 @@ return [
     ],
 
     // Common
+    'messages' => [
+        'status_updated' => 'Lesestatus aktualisiert!',
+        'progress_updated' => 'Fortschritt aktualisiert!',
+        'progress_deleted' => 'Eintrag im Fortschritt gelöscht!',
+        'rating_saved' => 'Bewertung gespeichert!',
+        'books_deleted' => 'Gelöschte Bücher: :count',
+        'tags_added' => 'Tags hinzugefügt: :tags (Bücher: :count)',
+        'tag_removed' => 'Tag entfernt: :tag (Bücher: :count)',
+        'foreign_books' => 'Einige dieser Bücher gehören nicht zu deiner Bibliothek.',
+        'foreign_tags' => 'Einige dieser Tags gehören nicht dir.',
+        'book_data_failed' => 'Die Buchdaten konnten nicht geladen werden. Bitte versuche es erneut.',
+        'current_password_required' => 'Gib dein aktuelles Passwort ein, um ein neues festzulegen.',
+        'current_password_wrong' => 'Das aktuelle Passwort ist falsch.',
+        'goal_set' => 'Leseziel festgelegt!',
+        'goal_updated' => 'Leseziel aktualisiert!',
+        'goal_deleted' => 'Leseziel gelöscht!',
+        'goal_exists' => 'Für dieses Jahr gibt es schon ein Leseziel.',
+        'file_unreadable' => 'Die Datei konnte nicht gelesen werden: :error',
+        'import_failed' => 'Der Import ist fehlgeschlagen: :error',
+        'user_updated' => 'Benutzer aktualisiert.',
+        'user_deleted' => 'Benutzer gelöscht.',
+        'admin_changed' => 'Admin-Status geändert.',
+        'last_admin' => 'Der letzte Administrator kann nicht entfernt werden.',
+        'own_admin_status' => 'Du kannst deinen eigenen Admin-Status nicht ändern.',
+        'own_account' => 'Dein eigenes Konto kannst du hier nicht löschen.',
+    ],
+
+    'progress' => [
+        'uploading' => 'Wird hochgeladen …',
+        'importing' => 'Wird importiert …',
+        'searching' => 'Wird gesucht …',
+        'adding' => 'Wird hinzugefügt …',
+        'step' => 'Schritt :current von :total',
+        'choose_file' => 'Datei auswählen',
+        'check_and_import' => 'Prüfen und importieren',
+    ],
+
     'common' => [
         'yes' => 'Ja',
         'no' => 'Nein',
@@ -763,7 +807,6 @@ return [
         'step_3' => 'Klicke auf "Import and export" in der linken Seitenleiste',
         'step_4' => 'Klicke auf "Export Library" und lade die CSV-Datei herunter',
         'recent_imports' => 'Letzte Importe',
-        'view_all' => 'Alle anzeigen',
         'status_completed' => 'Abgeschlossen',
         'status_processing' => 'Wird verarbeitet',
         'status_failed' => 'Fehlgeschlagen',

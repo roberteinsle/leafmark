@@ -13,6 +13,8 @@
         </a>
     </div>
 
+    @include('partials.form-errors')
+
     <div class="bg-white rounded-lg shadow-lg overflow-hidden">
         <div class="md:flex">
             <div class="md:flex-shrink-0 md:w-64">
@@ -112,8 +114,8 @@
                     <form method="POST" action="{{ route('books.status', $book) }}">
                         @csrf
                         @method('PATCH')
-                        <label class="block text-sm font-medium text-gray-700 mb-2">{{ __('app.books.reading_status') }}</label>
-                        <select name="status" onchange="this.form.submit()" class="block w-full px-3 py-2 border border-gray-300 rounded-md">
+                        <label for="status" class="block text-sm font-medium text-gray-700 mb-2">{{ __('app.books.reading_status') }}</label>
+                        <select name="status" id="status" onchange="this.form.submit()" class="block w-full px-3 py-2 border border-gray-300 rounded-md">
                             <option value="want_to_read" {{ $book->status === 'want_to_read' ? 'selected' : '' }}>{{ __('app.books.want_to_read') }}</option>
                             <option value="currently_reading" {{ $book->status === 'currently_reading' ? 'selected' : '' }}>{{ __('app.books.currently_reading') }}</option>
                             <option value="read" {{ $book->status === 'read' ? 'selected' : '' }}>{{ __('app.books.read') }}</option>
@@ -208,7 +210,7 @@
                         <!-- Rating and Review Section -->
                         <div class="mt-6">
                             <h2 class="text-lg font-semibold text-gray-900 mb-3">{{ __('app.books.your_rating') }}</h2>
-                            <form method="POST" action="{{ route('books.update-rating', $book) }}" x-data="{ rating: {{ $book->rating ?? 0 }} }">
+                            <form method="POST" action="{{ route('books.update-rating', $book) }}" data-warn-unsaved x-data="{ rating: {{ $book->rating ?? 0 }} }">
                                 @csrf
                                 @method('PATCH')
 

@@ -7,6 +7,7 @@
     <div class="mb-6">
         <h1 class="text-3xl font-bold text-gray-900">{{ __('app.import.title') }}</h1>
         <p class="mt-2 text-gray-600">{{ __('app.import.description') }}</p>
+        @include('partials.import-steps', ['current' => 1])
     </div>
 
     @if ($errors->any())
@@ -23,7 +24,7 @@
     <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
         <h2 class="text-xl font-semibold text-gray-900 mb-4">{{ __('app.import.upload_csv') }}</h2>
         
-        <form action="{{ route('import.upload') }}" method="POST" enctype="multipart/form-data" 
+        <form action="{{ route('import.upload') }}" method="POST" enctype="multipart/form-data" data-busy="{{ __('app.progress.uploading') }}"
               x-data="{ fileName: '', dragging: false }"
               @drop.prevent="dragging = false; handleDrop($event)"
               @dragover.prevent="dragging = true"
@@ -79,9 +80,6 @@
     <div class="bg-white rounded-lg shadow-lg p-8">
         <div class="flex justify-between items-center mb-4">
             <h2 class="text-xl font-semibold text-gray-900">{{ __('app.import.recent_imports') }}</h2>
-            <a href="{{ route('import.history') }}" class="text-indigo-600 hover:text-indigo-700 text-sm">
-                {{ __('app.import.view_all') }} →
-            </a>
         </div>
 
         <div class="space-y-4">

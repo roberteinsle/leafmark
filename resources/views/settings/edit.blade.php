@@ -9,19 +9,7 @@
         <p class="mt-2 text-gray-600">{{ __('app.settings.manage_preferences') }}</p>
     </div>
 
-    @if(session('success'))
-        <div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
-            <p class="text-green-800">{{ session('success') }}</p>
-        </div>
-    @endif
-
-    @if(session('info'))
-        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
-            <p class="text-blue-800">{{ session('info') }}</p>
-        </div>
-    @endif
-
-    <div class="bg-white rounded-lg shadow-sm" x-data="{ activeTab: '{{ request('tab', 'account') }}' }">
+    <div class="bg-white rounded-lg shadow-sm" x-data="{ activeTab: '{{ $errors->hasAny(['current_password', 'password']) ? 'security' : request('tab', 'account') }}' }">
         <!-- Tabs Navigation -->
         <div class="border-b border-gray-200">
             <nav class="flex -mb-px">
@@ -44,7 +32,7 @@
         </div>
 
         <!-- Account & Security form -->
-        <form action="{{ route('settings.update') }}" method="POST" class="p-6" x-show="activeTab !== 'data'">
+        <form action="{{ route('settings.update') }}" method="POST" data-warn-unsaved class="p-6" x-show="activeTab !== 'data'">
             @csrf
             @method('PATCH')
 

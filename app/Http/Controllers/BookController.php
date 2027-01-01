@@ -354,7 +354,7 @@ class BookController extends Controller implements HasMiddleware
         }
 
         if (!$bookData) {
-            return back()->with('error', 'Could not fetch book data from API.');
+            return back()->with('error', __('app.messages.book_data_failed'));
         }
 
         // Get the cover URL from the API (with thumbnail fallback)
@@ -411,7 +411,7 @@ class BookController extends Controller implements HasMiddleware
         }
 
         return redirect()->route('books.show', $book)
-            ->with('success', 'Book added successfully!');
+            ->with('success', __('app.books.book_added'));
     }
 
     public function store(Request $request): RedirectResponse
@@ -435,7 +435,7 @@ class BookController extends Controller implements HasMiddleware
         $book = auth()->user()->books()->create($validated);
 
         return redirect()->route('books.show', $book)
-            ->with('success', 'Book added successfully!');
+            ->with('success', __('app.books.book_added'));
     }
 
     public function show(Book $book): View
@@ -520,7 +520,7 @@ class BookController extends Controller implements HasMiddleware
         $book->update($validated);
 
         return redirect()->route('books.show', $book)
-            ->with('success', 'Book updated successfully!');
+            ->with('success', __('app.books.book_updated'));
     }
 
     public function deleteCover(Book $book, CoverImageService $coverService): RedirectResponse
@@ -549,7 +549,7 @@ class BookController extends Controller implements HasMiddleware
             'local_cover_path' => null,
         ]);
 
-        return back()->with('success', 'Cover deleted successfully!');
+        return back()->with('success', __('app.books.cover_deleted'));
     }
 
     public function destroy(Book $book, CoverImageService $coverService): RedirectResponse
@@ -571,7 +571,7 @@ class BookController extends Controller implements HasMiddleware
         $coverService->deleteUnused($coverPaths);
 
         return redirect()->route('books.index')
-            ->with('success', 'Book deleted successfully!');
+            ->with('success', __('app.books.book_deleted'));
     }
 
     public function updateProgress(Request $request, Book $book): RedirectResponse
@@ -592,7 +592,7 @@ class BookController extends Controller implements HasMiddleware
 
         $book->update($validated);
 
-        return back()->with('success', 'Progress updated!');
+        return back()->with('success', __('app.messages.progress_updated'));
     }
 
     public function updateStatus(Request $request, Book $book): RedirectResponse
@@ -616,7 +616,7 @@ class BookController extends Controller implements HasMiddleware
             $book->update(['started_at' => null]);
         }
 
-        return back()->with('success', 'Status updated!');
+        return back()->with('success', __('app.messages.status_updated'));
     }
 
     public function updateRating(Request $request, Book $book): RedirectResponse
@@ -632,7 +632,7 @@ class BookController extends Controller implements HasMiddleware
 
         $book->update($validated);
 
-        return back()->with('success', 'Rating saved!');
+        return back()->with('success', __('app.messages.rating_saved'));
     }
 
     public function bulkDelete(Request $request, CoverImageService $coverService): RedirectResponse
@@ -649,7 +649,7 @@ class BookController extends Controller implements HasMiddleware
         $coverService->deleteUnused($coverPaths);
 
         return redirect()->route('books.index')
-            ->with('success', "{$deletedCount} book(s) deleted successfully!");
+            ->with('success', __('app.messages.books_deleted', ['count' => $deletedCount]));
     }
 
     public function bulkAddTags(Request $request): RedirectResponse
@@ -671,12 +671,12 @@ class BookController extends Controller implements HasMiddleware
 
         if ($books->count() !== count($validated['book_ids'])) {
             return redirect()->route('books.index')
-                ->with('error', 'Some books do not belong to you.');
+                ->with('error', __('app.messages.foreign_books'));
         }
 
         if ($tags->count() !== count($validated['tag_ids'])) {
             return redirect()->route('books.index')
-                ->with('error', 'Some tags do not belong to you.');
+                ->with('error', __('app.messages.foreign_tags'));
         }
 
         // Add tags to each book (sync will handle duplicates)
@@ -693,7 +693,7 @@ class BookController extends Controller implements HasMiddleware
 
         $tagNames = $tags->pluck('name')->implode(', ');
         return redirect()->route('books.index')
-            ->with('success', "Added tag(s) '{$tagNames}' to {$books->count()} book(s) ({$totalAdded} new tag associations).");
+            ->with('success', __('app.messages.tags_added', ['tags' => $tagNames, 'count' => $books->count()]));
     }
 
     public function bulkRemoveTag(Request $request): RedirectResponse
@@ -714,12 +714,12 @@ class BookController extends Controller implements HasMiddleware
 
         if ($books->count() !== count($validated['book_ids'])) {
             return redirect()->route('books.index')
-                ->with('error', 'Some books do not belong to you.');
+                ->with('error', __('app.messages.foreign_books'));
         }
 
         if (!$tag) {
             return redirect()->route('books.index')
-                ->with('error', 'Tag does not belong to you.');
+                ->with('error', __('app.messages.foreign_tags'));
         }
 
         // Remove tag from each book
@@ -732,7 +732,7 @@ class BookController extends Controller implements HasMiddleware
         }
 
         return redirect()->route('books.index')
-            ->with('success', "Removed tag '{$tag->name}' from {$totalRemoved} book(s).");
+            ->with('success', __('app.messages.tag_removed', ['tag' => $tag->name, 'count' => $totalRemoved]));
     }
 
     public function showSeries(string $series): View
@@ -770,7 +770,7 @@ class BookController extends Controller implements HasMiddleware
             $book->update(['current_page' => 0]);
         }
 
-        return back()->with('success', 'Progress entry deleted!');
+        return back()->with('success', __('app.messages.progress_deleted'));
     }
 
     public function uploadCover(Request $request, Book $book, CoverImageService $coverService, DailyLimitService $limits): RedirectResponse
@@ -808,7 +808,7 @@ class BookController extends Controller implements HasMiddleware
             $uploadedCount++;
         }
 
-        return back()->with('success', $uploadedCount . ' cover(s) uploaded successfully!');
+        return back()->with('success', __('app.books.cover_uploaded', ['count' => $uploadedCount]));
     }
 
     public function deleteSingleCover(Book $book, $coverId, CoverImageService $coverService): RedirectResponse
@@ -830,7 +830,7 @@ class BookController extends Controller implements HasMiddleware
             $book->covers()->first()->update(['is_primary' => true]);
         }
 
-        return back()->with('success', 'Cover deleted successfully!');
+        return back()->with('success', __('app.books.cover_deleted'));
     }
 
     public function setPrimaryCover(Book $book, $coverId): RedirectResponse
@@ -846,7 +846,7 @@ class BookController extends Controller implements HasMiddleware
         $cover = $book->covers()->findOrFail($coverId);
         $cover->update(['is_primary' => true]);
 
-        return back()->with('success', 'Primary cover updated!');
+        return back()->with('success', __('app.books.primary_updated'));
     }
 
     public function toggleViewMode(Request $request): RedirectResponse

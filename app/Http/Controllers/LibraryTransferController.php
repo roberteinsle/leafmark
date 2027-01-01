@@ -91,7 +91,8 @@ class LibraryTransferController extends Controller
                 ->with('success', __('app.library_transfer.import_completed'));
 
         } catch (\Exception $e) {
-            return back()->withErrors(['error' => $e->getMessage()]);
+            return redirect()->route('library.import')
+                ->withErrors(['error' => __('app.messages.import_failed', ['error' => $e->getMessage()])]);
         }
     }
 

@@ -22,11 +22,7 @@
         </form>
     </div>
 
-    @if(session('success'))
-        <div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
-            <p class="text-green-800">{{ session('success') }}</p>
-        </div>
-    @endif
+    @include('partials.form-errors')
 
     <!-- Challenge Goal Section -->
     <div class="bg-white rounded-lg shadow-sm p-6 mb-6">

@@ -171,7 +171,7 @@
         </form>
         @endif
 
-        <form method="POST" action="{{ route('books.update', $book) }}" enctype="multipart/form-data" class="space-y-6">
+        <form method="POST" action="{{ route('books.update', $book) }}" enctype="multipart/form-data" class="space-y-8" data-warn-unsaved>
             @csrf
             @method('PUT')
 
@@ -182,182 +182,60 @@
                  class="h-48 w-auto max-w-full object-contain rounded shadow">
             @endif
 
+            <section aria-labelledby="section-book" class="space-y-6">
+            <h2 id="section-book" class="text-xl font-semibold text-gray-900">{{ __('app.books.section_book') }}</h2>
+
             <div>
                 <label for="title" class="block text-sm font-medium text-gray-700">{{ __('app.books.title_label') }} *</label>
                 <input type="text" name="title" id="title" required value="{{ old('title', $book->title) }}"
-                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('title') border-red-500 @enderror">
-                @error('title')
-                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                @enderror
+                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('title') border-red-500 @enderror"
+                       @error('title') aria-invalid="true" aria-describedby="title-error" @enderror>
+                @include('partials.field-error', ['name' => 'title'])
             </div>
 
             <div>
                 <label for="author" class="block text-sm font-medium text-gray-700">{{ __('app.books.author') }}</label>
                 <input type="text" name="author" id="author" value="{{ old('author', $book->author) }}"
-                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('author') border-red-500 @enderror">
-                @error('author')
-                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                @enderror
+                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('author') border-red-500 @enderror"
+                       @error('author') aria-invalid="true" aria-describedby="author-error" @enderror>
+                @include('partials.field-error', ['name' => 'author'])
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label for="series" class="block text-sm font-medium text-gray-700">{{ __('app.books.series') }}</label>
                     <input type="text" name="series" id="series" value="{{ old('series', $book->series) }}"
-                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('series') border-red-500 @enderror">
-                    @error('series')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('series') border-red-500 @enderror"
+                           @error('series') aria-invalid="true" aria-describedby="series-error" @enderror>
+                    @include('partials.field-error', ['name' => 'series'])
                 </div>
 
                 <div>
                     <label for="series_position" class="block text-sm font-medium text-gray-700">{{ __('app.books.series_position') }}</label>
                     <input type="number" name="series_position" id="series_position" min="1" value="{{ old('series_position', $book->series_position) }}"
-                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('series_position') border-red-500 @enderror">
-                    @error('series_position')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                    <label for="isbn" class="block text-sm font-medium text-gray-700">{{ __('app.books.isbn') }}</label>
-                    <input type="text" name="isbn" id="isbn" value="{{ old('isbn', $book->isbn) }}"
-                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('isbn') border-red-500 @enderror">
-                    @error('isbn')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <div>
-                    <label for="isbn13" class="block text-sm font-medium text-gray-700">{{ __('app.books.isbn13') }}</label>
-                    <input type="text" name="isbn13" id="isbn13" value="{{ old('isbn13', $book->isbn13) }}"
-                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('isbn13') border-red-500 @enderror">
-                    @error('isbn13')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
-            </div>
-
-            <div>
-                <label for="publisher" class="block text-sm font-medium text-gray-700">{{ __('app.books.publisher') }}</label>
-                <input type="text" name="publisher" id="publisher" value="{{ old('publisher', $book->publisher) }}"
-                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('publisher') border-red-500 @enderror">
-                @error('publisher')
-                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                    <label for="published_date" class="block text-sm font-medium text-gray-700">{{ __('app.books.published_date') }}</label>
-                    <input type="date" name="published_date" id="published_date" value="{{ old('published_date', $book->published_date ? $book->published_date->format('Y-m-d') : '') }}"
-                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('published_date') border-red-500 @enderror">
-                    @error('published_date')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <div>
-                    <label for="page_count" class="block text-sm font-medium text-gray-700">{{ __('app.books.page_count') }}</label>
-                    <input type="number" name="page_count" id="page_count" min="0" value="{{ old('page_count', $book->page_count) }}"
-                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('page_count') border-red-500 @enderror">
-                    @error('page_count')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
-            </div>
-
-            <div>
-                <label for="language" class="block text-sm font-medium text-gray-700">{{ __('app.books.language') }}</label>
-                <input type="text" name="language" id="language" maxlength="10" placeholder="{{ __('app.books.language_placeholder') }}" value="{{ old('language', $book->language) }}"
-                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('language') border-red-500 @enderror">
-                @error('language')
-                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div>
-                <label for="added_at" class="block text-sm font-medium text-gray-700">{{ __('app.books.added') }}</label>
-                <input type="date" name="added_at" id="added_at" value="{{ old('added_at', $book->added_at ? $book->added_at->format('Y-m-d') : '') }}"
-                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('added_at') border-red-500 @enderror">
-                @error('added_at')
-                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                    <label for="started_at" class="block text-sm font-medium text-gray-700">{{ __('app.books.started_reading') }}</label>
-                    <input type="date" name="started_at" id="started_at" value="{{ old('started_at', $book->started_at ? $book->started_at->format('Y-m-d') : '') }}"
-                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('started_at') border-red-500 @enderror">
-                    @error('started_at')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <div>
-                    <label for="finished_at" class="block text-sm font-medium text-gray-700">{{ __('app.books.finished_reading') }}</label>
-                    <input type="date" name="finished_at" id="finished_at" value="{{ old('finished_at', $book->finished_at ? $book->finished_at->format('Y-m-d') : '') }}"
-                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('finished_at') border-red-500 @enderror">
-                    @error('finished_at')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('series_position') border-red-500 @enderror"
+                           @error('series_position') aria-invalid="true" aria-describedby="series_position-error" @enderror>
+                    @include('partials.field-error', ['name' => 'series_position'])
                 </div>
             </div>
 
             <div>
                 <label for="description" class="block text-sm font-medium text-gray-700">{{ __('app.books.description') }}</label>
                 <textarea name="description" id="description" rows="4"
-                          class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('description') border-red-500 @enderror">{{ old('description', $book->description) }}</textarea>
-                @error('description')
-                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                @enderror
+                          class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('description') border-red-500 @enderror"
+                          @error('description') aria-invalid="true" aria-describedby="description-error" @enderror>{{ old('description', $book->description) }}</textarea>
+                @include('partials.field-error', ['name' => 'description'])
             </div>
+            </section>
 
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">{{ __('app.books.cover_images') }}</label>
-                <p class="text-sm text-gray-500 mb-4">{{ __('app.books.covers_managed_below') }}</p>
-            </div>
-
-            <div>
-                <label for="cover_url" class="block text-sm font-medium text-gray-700">{{ __('app.books.cover_url_label') }}</label>
-                <input type="url" name="cover_url" id="cover_url" value="{{ old('cover_url', $book->cover_url) }}" readonly
-                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm bg-gray-50 text-gray-600 @error('cover_url') border-red-500 @enderror">
-                <p class="text-xs text-gray-500 mt-1">{{ __('app.books.cover_url_help') }}</p>
-                @error('cover_url')
-                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div>
-                <label for="thumbnail" class="block text-sm font-medium text-gray-700">{{ __('app.books.thumbnail_url_label') }}</label>
-                <input type="url" name="thumbnail" id="thumbnail" value="{{ old('thumbnail', $book->thumbnail) }}" readonly
-                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm bg-gray-50 text-gray-600 @error('thumbnail') border-red-500 @enderror">
-                <p class="text-xs text-gray-500 mt-1">{{ __('app.books.thumbnail_url_help') }}</p>
-                @error('thumbnail')
-                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div>
-                <label for="status" class="block text-sm font-medium text-gray-700">{{ __('app.books.status') }} *</label>
-                <select name="status" id="status" required
-                        class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('status') border-red-500 @enderror">
-                    <option value="want_to_read" {{ old('status', $book->status) === 'want_to_read' ? 'selected' : '' }}>{{ __('app.books.want_to_read') }}</option>
-                    <option value="currently_reading" {{ old('status', $book->status) === 'currently_reading' ? 'selected' : '' }}>{{ __('app.books.currently_reading') }}</option>
-                    <option value="read" {{ old('status', $book->status) === 'read' ? 'selected' : '' }}>{{ __('app.books.read') }}</option>
-                </select>
-                @error('status')
-                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+            <section aria-labelledby="section-edition" class="space-y-6 border-t border-gray-200 pt-6">
+            <h2 id="section-edition" class="text-xl font-semibold text-gray-900">{{ __('app.books.section_edition') }}</h2>
 
             <div>
                 <label for="format" class="block text-sm font-medium text-gray-700">{{ __('app.books.format') }}</label>
                 <select name="format" id="format"
-                        class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('format') border-red-500 @enderror">
+                        class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('format') border-red-500 @enderror"
+                        @error('format') aria-invalid="true" aria-describedby="format-error" @enderror>
                     <option value="">{{ __('app.books.select_format') }}</option>
                     <option value="digital" {{ old('format', $book->format) === 'digital' ? 'selected' : '' }}>{{ __('app.books.format_digital') }}</option>
                     <option value="paperback" {{ old('format', $book->format) === 'paperback' ? 'selected' : '' }}>{{ __('app.books.format_paperback') }}</option>
@@ -375,53 +253,170 @@
                     <option value="reference" {{ old('format', $book->format) === 'reference' ? 'selected' : '' }}>{{ __('app.books.format_reference') }}</option>
                     <option value="other" {{ old('format', $book->format) === 'other' ? 'selected' : '' }}>{{ __('app.books.format_other') }}</option>
                 </select>
-                @error('format')
-                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                @enderror
+                @include('partials.field-error', ['name' => 'format'])
             </div>
 
-            <div class="grid grid-cols-3 gap-4">
-                <div class="col-span-1">
-                    <label for="purchase_date" class="block text-sm font-medium text-gray-700">{{ __('app.books.purchase_date') }}</label>
-                    <input type="date" name="purchase_date" id="purchase_date" value="{{ old('purchase_date', $book->purchase_date ? $book->purchase_date->format('Y-m-d') : '') }}"
-                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('purchase_date') border-red-500 @enderror">
-                    @error('purchase_date')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="isbn" class="block text-sm font-medium text-gray-700">{{ __('app.books.isbn') }}</label>
+                    <input type="text" name="isbn" id="isbn" value="{{ old('isbn', $book->isbn) }}"
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('isbn') border-red-500 @enderror"
+                           @error('isbn') aria-invalid="true" aria-describedby="isbn-error" @enderror>
+                    @include('partials.field-error', ['name' => 'isbn'])
                 </div>
 
-                <div class="col-span-1">
-                    <label for="purchase_price" class="block text-sm font-medium text-gray-700">{{ __('app.books.purchase_price') }}</label>
-                    <input type="number" step="0.01" name="purchase_price" id="purchase_price" value="{{ old('purchase_price', $book->purchase_price) }}"
-                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('purchase_price') border-red-500 @enderror">
-                    @error('purchase_price')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
+                <div>
+                    <label for="isbn13" class="block text-sm font-medium text-gray-700">{{ __('app.books.isbn13') }}</label>
+                    <input type="text" name="isbn13" id="isbn13" value="{{ old('isbn13', $book->isbn13) }}"
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('isbn13') border-red-500 @enderror"
+                           @error('isbn13') aria-invalid="true" aria-describedby="isbn13-error" @enderror>
+                    @include('partials.field-error', ['name' => 'isbn13'])
+                </div>
+            </div>
+
+            <div>
+                <label for="publisher" class="block text-sm font-medium text-gray-700">{{ __('app.books.publisher') }}</label>
+                <input type="text" name="publisher" id="publisher" value="{{ old('publisher', $book->publisher) }}"
+                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('publisher') border-red-500 @enderror"
+                       @error('publisher') aria-invalid="true" aria-describedby="publisher-error" @enderror>
+                @include('partials.field-error', ['name' => 'publisher'])
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="published_date" class="block text-sm font-medium text-gray-700">{{ __('app.books.published_date') }}</label>
+                    <input type="date" name="published_date" id="published_date" value="{{ old('published_date', $book->published_date ? $book->published_date->format('Y-m-d') : '') }}"
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('published_date') border-red-500 @enderror"
+                           @error('published_date') aria-invalid="true" aria-describedby="published_date-error" @enderror>
+                    @include('partials.field-error', ['name' => 'published_date'])
                 </div>
 
-                <div class="col-span-1">
-                    <label for="purchase_currency" class="block text-sm font-medium text-gray-700">{{ __('app.books.currency') }}</label>
-                    <select name="purchase_currency" id="purchase_currency"
-                            class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('purchase_currency') border-red-500 @enderror">
-                        <option value="EUR" {{ old('purchase_currency', $book->purchase_currency) === 'EUR' ? 'selected' : '' }}>EUR</option>
-                        <option value="USD" {{ old('purchase_currency', $book->purchase_currency) === 'USD' ? 'selected' : '' }}>USD ($)</option>
-                        <option value="GBP" {{ old('purchase_currency', $book->purchase_currency) === 'GBP' ? 'selected' : '' }}>GBP</option>
-                        <option value="CHF" {{ old('purchase_currency', $book->purchase_currency) === 'CHF' ? 'selected' : '' }}>CHF</option>
-                    </select>
-                    @error('purchase_currency')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
+                <div>
+                    <label for="page_count" class="block text-sm font-medium text-gray-700">{{ __('app.books.page_count') }}</label>
+                    <input type="number" name="page_count" id="page_count" min="0" value="{{ old('page_count', $book->page_count) }}"
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('page_count') border-red-500 @enderror"
+                           @error('page_count') aria-invalid="true" aria-describedby="page_count-error" @enderror>
+                    @include('partials.field-error', ['name' => 'page_count'])
                 </div>
+            </div>
+
+            <div>
+                <label for="language" class="block text-sm font-medium text-gray-700">{{ __('app.books.language') }}</label>
+                <input type="text" name="language" id="language" maxlength="10" placeholder="{{ __('app.books.language_placeholder') }}" value="{{ old('language', $book->language) }}"
+                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('language') border-red-500 @enderror"
+                       @error('language') aria-invalid="true" aria-describedby="language-error" @enderror>
+                @include('partials.field-error', ['name' => 'language'])
+            </div>
+            </section>
+
+            <section aria-labelledby="section-reading" class="space-y-6 border-t border-gray-200 pt-6">
+            <h2 id="section-reading" class="text-xl font-semibold text-gray-900">{{ __('app.books.section_reading') }}</h2>
+
+            <div>
+                <label for="status" class="block text-sm font-medium text-gray-700">{{ __('app.books.status') }} *</label>
+                <select name="status" id="status" required
+                        class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('status') border-red-500 @enderror"
+                        @error('status') aria-invalid="true" aria-describedby="status-error" @enderror>
+                    <option value="want_to_read" {{ old('status', $book->status) === 'want_to_read' ? 'selected' : '' }}>{{ __('app.books.want_to_read') }}</option>
+                    <option value="currently_reading" {{ old('status', $book->status) === 'currently_reading' ? 'selected' : '' }}>{{ __('app.books.currently_reading') }}</option>
+                    <option value="read" {{ old('status', $book->status) === 'read' ? 'selected' : '' }}>{{ __('app.books.read') }}</option>
+                </select>
+                @include('partials.field-error', ['name' => 'status'])
             </div>
 
             <div>
                 <label for="current_page" class="block text-sm font-medium text-gray-700">{{ __('app.books.current_page') }}</label>
                 <input type="number" name="current_page" id="current_page" min="0" value="{{ old('current_page', $book->current_page) }}"
-                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('current_page') border-red-500 @enderror">
-                @error('current_page')
-                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                @enderror
+                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('current_page') border-red-500 @enderror"
+                       @error('current_page') aria-invalid="true" aria-describedby="current_page-error" @enderror>
+                @include('partials.field-error', ['name' => 'current_page'])
             </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="started_at" class="block text-sm font-medium text-gray-700">{{ __('app.books.started_reading') }}</label>
+                    <input type="date" name="started_at" id="started_at" value="{{ old('started_at', $book->started_at ? $book->started_at->format('Y-m-d') : '') }}"
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('started_at') border-red-500 @enderror"
+                           @error('started_at') aria-invalid="true" aria-describedby="started_at-error" @enderror>
+                    @include('partials.field-error', ['name' => 'started_at'])
+                </div>
+
+                <div>
+                    <label for="finished_at" class="block text-sm font-medium text-gray-700">{{ __('app.books.finished_reading') }}</label>
+                    <input type="date" name="finished_at" id="finished_at" value="{{ old('finished_at', $book->finished_at ? $book->finished_at->format('Y-m-d') : '') }}"
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('finished_at') border-red-500 @enderror"
+                           @error('finished_at') aria-invalid="true" aria-describedby="finished_at-error" @enderror>
+                    @include('partials.field-error', ['name' => 'finished_at'])
+                </div>
+            </div>
+
+            <div>
+                <label for="added_at" class="block text-sm font-medium text-gray-700">{{ __('app.books.added') }}</label>
+                <input type="date" name="added_at" id="added_at" value="{{ old('added_at', $book->added_at ? $book->added_at->format('Y-m-d') : '') }}"
+                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('added_at') border-red-500 @enderror"
+                       @error('added_at') aria-invalid="true" aria-describedby="added_at-error" @enderror>
+                @include('partials.field-error', ['name' => 'added_at'])
+            </div>
+            </section>
+
+            <section aria-labelledby="section-purchase" class="space-y-6 border-t border-gray-200 pt-6">
+            <h2 id="section-purchase" class="text-xl font-semibold text-gray-900">{{ __('app.books.section_purchase') }}</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                    <label for="purchase_date" class="block text-sm font-medium text-gray-700">{{ __('app.books.purchase_date') }}</label>
+                    <input type="date" name="purchase_date" id="purchase_date" value="{{ old('purchase_date', $book->purchase_date ? $book->purchase_date->format('Y-m-d') : '') }}"
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('purchase_date') border-red-500 @enderror"
+                           @error('purchase_date') aria-invalid="true" aria-describedby="purchase_date-error" @enderror>
+                    @include('partials.field-error', ['name' => 'purchase_date'])
+                </div>
+
+                <div>
+                    <label for="purchase_price" class="block text-sm font-medium text-gray-700">{{ __('app.books.purchase_price') }}</label>
+                    <input type="number" step="0.01" name="purchase_price" id="purchase_price" value="{{ old('purchase_price', $book->purchase_price) }}"
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('purchase_price') border-red-500 @enderror"
+                           @error('purchase_price') aria-invalid="true" aria-describedby="purchase_price-error" @enderror>
+                    @include('partials.field-error', ['name' => 'purchase_price'])
+                </div>
+
+                <div>
+                    <label for="purchase_currency" class="block text-sm font-medium text-gray-700">{{ __('app.books.currency') }}</label>
+                    <select name="purchase_currency" id="purchase_currency"
+                            class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 @error('purchase_currency') border-red-500 @enderror"
+                            @error('purchase_currency') aria-invalid="true" aria-describedby="purchase_currency-error" @enderror>
+                        <option value="EUR" {{ old('purchase_currency', $book->purchase_currency) === 'EUR' ? 'selected' : '' }}>EUR</option>
+                        <option value="USD" {{ old('purchase_currency', $book->purchase_currency) === 'USD' ? 'selected' : '' }}>USD ($)</option>
+                        <option value="GBP" {{ old('purchase_currency', $book->purchase_currency) === 'GBP' ? 'selected' : '' }}>GBP</option>
+                        <option value="CHF" {{ old('purchase_currency', $book->purchase_currency) === 'CHF' ? 'selected' : '' }}>CHF</option>
+                    </select>
+                    @include('partials.field-error', ['name' => 'purchase_currency'])
+                </div>
+            </div>
+            </section>
+
+            <section aria-labelledby="section-cover" class="space-y-6 border-t border-gray-200 pt-6">
+            <h2 id="section-cover" class="text-xl font-semibold text-gray-900">{{ __('app.books.cover_images') }}</h2>
+
+            <p class="text-sm text-gray-500">{{ __('app.books.covers_managed_below') }}</p>
+
+            <div>
+                <label for="cover_url" class="block text-sm font-medium text-gray-700">{{ __('app.books.cover_url_label') }}</label>
+                <input type="url" name="cover_url" id="cover_url" value="{{ old('cover_url', $book->cover_url) }}" readonly
+                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm bg-gray-50 text-gray-600 @error('cover_url') border-red-500 @enderror"
+                       @error('cover_url') aria-invalid="true" aria-describedby="cover_url-error" @enderror>
+                <p class="text-xs text-gray-500 mt-1">{{ __('app.books.cover_url_help') }}</p>
+                @include('partials.field-error', ['name' => 'cover_url'])
+            </div>
+
+            <div>
+                <label for="thumbnail" class="block text-sm font-medium text-gray-700">{{ __('app.books.thumbnail_url_label') }}</label>
+                <input type="url" name="thumbnail" id="thumbnail" value="{{ old('thumbnail', $book->thumbnail) }}" readonly
+                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm bg-gray-50 text-gray-600 @error('thumbnail') border-red-500 @enderror"
+                       @error('thumbnail') aria-invalid="true" aria-describedby="thumbnail-error" @enderror>
+                <p class="text-xs text-gray-500 mt-1">{{ __('app.books.thumbnail_url_help') }}</p>
+                @include('partials.field-error', ['name' => 'thumbnail'])
+            </div>
+            </section>
 
             <div class="flex justify-end space-x-4">
                 <a href="{{ route('books.show', $book) }}" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-medium py-2 px-6 rounded-lg">
@@ -479,7 +474,7 @@
 
             <!-- Upload New Cover Form (completely separate) -->
             <div class="bg-gray-50 rounded-lg p-6">
-                <form action="{{ route('books.covers.upload', $book) }}" method="POST" enctype="multipart/form-data" id="cover-upload-form">
+                <form action="{{ route('books.covers.upload', $book) }}" method="POST" enctype="multipart/form-data" id="cover-upload-form" data-busy="{{ __('app.progress.uploading') }}">
                     @csrf
                     <label class="block text-sm font-medium text-gray-700 mb-2">{{ __('app.books.upload_new_cover') }}</label>
 

@@ -29,12 +29,6 @@
 
     <h1 class="text-3xl font-bold text-gray-900 mb-8">Edit User: {{ $user->name }}</h1>
 
-    @if(session('success'))
-    <div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
-        <p class="text-green-800">{{ session('success') }}</p>
-    </div>
-    @endif
-
     @if($errors->any())
     <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
         <ul class="list-disc list-inside text-red-800">
