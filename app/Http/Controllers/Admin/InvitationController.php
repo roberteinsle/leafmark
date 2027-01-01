@@ -47,4 +47,14 @@ class InvitationController extends Controller
 
         return back()->with('success', __('app.invitation.rejected', ['days' => Invitation::RETENTION_DAYS]));
     }
+
+    /** Frees the address for a new request at once. An account with this address is not touched. */
+    public function destroy(Invitation $invitation, InvitationService $invitations): RedirectResponse
+    {
+        abort_if($invitation->family_id || $invitation->status === Invitation::UNCONFIRMED, 404);
+
+        $invitations->delete($invitation);
+
+        return back()->with('success', __('app.invitation.deleted', ['email' => $invitation->email]));
+    }
 }

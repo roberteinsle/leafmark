@@ -1118,6 +1118,9 @@ return [
         'received_subject' => 'Vielen Dank für deine Anfrage',
         'received_text' => 'Vielen Dank für deine Anfrage. Du bekommst den Einladungslink, sobald :name die Einladung bestätigt hat.',
         'received_text_operator' => 'Vielen Dank für deine Anfrage. Du bekommst den Einladungslink, sobald der Betreiber dieser Website die Einladung bestätigt hat.',
+        'delete' => 'Löschen',
+        'delete_confirm' => 'Anfrage von :email löschen? Ein schon verschickter Einladungslink wird ungültig. Die Adresse kann sofort wieder eine Einladung anfragen.',
+        'deleted' => 'Anfrage von :email gelöscht. Die Adresse kann wieder eine Einladung anfragen.',
     ],
 
     'landing' => [

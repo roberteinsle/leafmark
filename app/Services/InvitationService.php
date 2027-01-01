@@ -151,6 +151,13 @@ class InvitationService
         return $this->send($invitation->fill(['invited_by' => $owner->id, 'locale' => $owner->preferred_language ?: app()->getLocale()]));
     }
 
+    /** Deletes a request and lets its address send a new one at once */
+    public function delete(Invitation $invitation): void
+    {
+        $invitation->delete();
+        $this->limits->clearConfirmations($invitation->email);
+    }
+
     private function mail(string $email, ?string $locale, Mailable $mail): bool
     {
         try {

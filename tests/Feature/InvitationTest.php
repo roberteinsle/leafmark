@@ -222,6 +222,49 @@ class InvitationTest extends TestCase
         $this->assertDatabaseMissing('users', ['email' => 'erika@example.com']);
     }
 
+    public function test_admin_deletes_a_request_and_the_address_is_free_at_once(): void
+    {
+        for ($i = 0; $i < DailyLimitService::CONFIRMATIONS_PER_RECIPIENT; $i++) {
+            $this->request();
+        }
+        $this->confirm();
+        $invitation = Invitation::sole();
+
+        $this->delete(route('admin.invitations.destroy', $invitation))->assertRedirect(route('login'));
+        $this->actingAsUser();
+        $this->delete(route('admin.invitations.destroy', $invitation));
+        $this->assertModelExists($invitation);
+
+        $this->actingAsAdmin();
+        $this->post(route('admin.invitations.invite', $invitation));
+        $token = basename($this->link());
+        $this->get(route('admin.invitations'))->assertSee(route('admin.invitations.destroy', $invitation));
+        $this->delete(route('admin.invitations.destroy', $invitation))->assertSessionHas('success');
+        $this->assertModelMissing($invitation);
+        auth()->logout();
+
+        $this->register($token)->assertRedirect(route('login'));
+        $this->request(['message' => 'Once more'])->assertSessionHas('requested');
+        $this->confirm()->assertSessionHas('confirmed');
+        $this->assertSame(['pending', 'Once more'], [Invitation::sole()->status, Invitation::sole()->message]);
+    }
+
+    public function test_deleting_a_request_keeps_the_account_and_club_invitations_are_off_limits(): void
+    {
+        $user = $this->createUser(['email' => 'erika@example.com']);
+        $invitation = $this->invitation();
+        $owner = $this->createUser(['email' => 'owner@example.com']);
+        $club = Family::create(['name' => 'Club', 'owner_id' => $owner->id]);
+        $clubInvitation = $this->invitation(['email' => 'kim@example.com', 'family_id' => $club->id]);
+
+        $this->actingAsAdmin();
+        $this->delete(route('admin.invitations.destroy', $invitation))->assertSessionHas('success');
+        $this->delete(route('admin.invitations.destroy', $clubInvitation))->assertNotFound();
+
+        $this->assertModelExists($user);
+        $this->assertModelExists($clubInvitation);
+    }
+
     public function test_only_admins_decide(): void
     {
         $invitation = $this->invitation();
@@ -277,6 +320,7 @@ class InvitationTest extends TestCase
         $this->get(route('admin.invitations'))->assertDontSee('erika@example.com');
         $this->post(route('admin.invitations.invite', $invitation))->assertNotFound();
         $this->post(route('admin.invitations.reject', $invitation))->assertNotFound();
+        $this->delete(route('admin.invitations.destroy', $invitation))->assertNotFound();
         auth()->logout();
 
         $invitation->update(['expires_at' => now()->subMinute()]);

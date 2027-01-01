@@ -1096,6 +1096,9 @@ return [
         'received_subject' => 'Dziękujemy za Twoją prośbę',
         'received_text' => 'Dziękujemy za Twoją prośbę. Link z zaproszeniem otrzymasz, gdy tylko :name zatwierdzi zaproszenie.',
         'received_text_operator' => 'Dziękujemy za Twoją prośbę. Link z zaproszeniem otrzymasz, gdy tylko operator tej strony zatwierdzi zaproszenie.',
+        'delete' => 'Usuń',
+        'delete_confirm' => 'Usunąć prośbę z adresu :email? Wysłany już link z zaproszeniem przestanie działać. Z tego adresu można od razu ponownie poprosić o zaproszenie.',
+        'deleted' => 'Usunięto prośbę z adresu :email. Z tego adresu można ponownie poprosić o zaproszenie.',
     ],
 
     'landing' => [

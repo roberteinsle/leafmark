@@ -1096,6 +1096,9 @@ return [
         'received_subject' => 'Merci pour votre demande',
         'received_text' => 'Merci pour votre demande. Vous recevrez le lien d’invitation dès que :name aura validé l’invitation.',
         'received_text_operator' => 'Merci pour votre demande. Vous recevrez le lien d’invitation dès que l’exploitant de ce site aura validé l’invitation.',
+        'delete' => 'Supprimer',
+        'delete_confirm' => 'Supprimer la demande de :email ? Un lien d’invitation déjà envoyé ne fonctionnera plus. L’adresse pourra aussitôt demander une nouvelle invitation.',
+        'deleted' => 'Demande de :email supprimée. L’adresse peut de nouveau demander une invitation.',
     ],
 
     'landing' => [

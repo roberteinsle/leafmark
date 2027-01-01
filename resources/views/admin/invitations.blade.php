@@ -45,6 +45,11 @@
                         <button type="submit" class="rounded-lg border border-gray-300 px-4 py-2 text-gray-700 hover:bg-gray-50">{{ $state === 'pending' ? __('app.invitation.reject') : __('app.invitation.withdraw') }}</button>
                     </form>
                 @endif
+                <form method="POST" action="{{ route('admin.invitations.destroy', $invitation) }}" onsubmit="return confirm(@js(__('app.invitation.delete_confirm', ['email' => $invitation->email])))">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="rounded-lg border border-red-300 px-4 py-2 text-red-700 hover:bg-red-50">{{ __('app.invitation.delete') }}</button>
+                </form>
             </div>
         </article>
     @empty
