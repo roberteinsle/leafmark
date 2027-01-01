@@ -319,7 +319,8 @@ class InvitationTest extends TestCase
             }
         }
 
-        $this->get('/')->assertSee('id="start"', false)->assertSee(__('app.landing.faq.items.invitation.answer'));
+        $this->get('/')->assertSee('id="start"', false)->assertSee(__('app.landing.faq.items.invitation.answer'))
+            ->assertSee(config('app.server_guide_url'));
         $this->get('/llms.txt')->assertSee('/invitation)', false);
 
         SystemSetting::set('registration_mode', 'open');

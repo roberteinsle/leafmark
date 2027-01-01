@@ -1194,6 +1194,7 @@ return [
             'title' => 'En marcha en una tarde',
             'intro' => 'Leafmark se ofrece como imagen de Docker lista para usar en el GitHub Container Registry. Necesitas un servidor pequeño, un dominio con HTTPS y, si quieres, una cuenta SMTP para entrar sin contraseña. No hace falta programar.',
             'guide' => 'Guía de instalación paso a paso',
+            'server_guide' => 'Preparar servidor y Coolify (en alemán)',
             'steps' => [
                 'server' => ['title' => 'Servidor y base de datos', 'text' => 'Una pequeña máquina virtual o un servidor doméstico con Docker, gestionado por ejemplo con Coolify, y una base de datos PostgreSQL. Se configura sola en el primer arranque.'],
                 'deploy' => ['title' => 'Despliega la imagen', 'text' => 'Inicia la imagen de Leafmark con sus variables de entorno usando :file. Indica el dominio, la clave de la aplicación y el acceso a la base de datos.'],

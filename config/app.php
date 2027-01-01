@@ -24,6 +24,9 @@ return [
     // with links to this repository instead of the short welcome page.
     'project_repository' => env('PROJECT_REPOSITORY'),
 
+    // General guide for a server with Coolify, linked on the project landing page
+    'server_guide_url' => 'https://www.einsle.com/selbst-hosten',
+
     'commit_hash' => (is_file(base_path('VERSION_HASH')) ? trim((string) file_get_contents(base_path('VERSION_HASH'))) : '') ?: (
         is_dir(base_path('.git'))
             ? trim(shell_exec('git rev-parse --short HEAD 2>/dev/null') ?? '')

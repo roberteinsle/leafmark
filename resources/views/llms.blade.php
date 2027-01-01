@@ -32,6 +32,7 @@
         "- [Source code]($repoUrl): AGPL-3.0",
         "- [Documentation]($repoUrl/wiki): user and operator manual (in German)",
         "- [Installation guide]($repoUrl/wiki/Installation-und-Betrieb): self-hosting with Docker (in German)",
+        '- [Server setup]('.config('app.server_guide_url').'): virtual machine and Coolify (in German)',
         "- [Issues]($repoUrl/issues): bug reports and requests",
     );
     if ($legal) {
