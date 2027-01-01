@@ -1224,7 +1224,7 @@ return [
             'title' => 'Zwei Wege zu Leafmark',
             'intro' => 'Die Funktionen sind dieselben. Du entscheidest, wo deine Bibliothek liegt.',
             'host' => ['title' => 'Selbst hosten', 'text' => 'Leafmark läuft auf deinem eigenen Server mit deiner eigenen Domain. Der Quellcode ist öffentlich, und eine Anleitung führt dich durch die Installation.', 'guide' => 'Installationsanleitung', 'source' => 'Auf GitHub ansehen'],
-            'invite' => ['title' => 'Einladung anfragen', 'text' => 'Du kennst uns und möchtest keinen Server betreiben? Dann frag nach einem Konto auf dieser Website. Du bekommst einen Link per E-Mail.', 'button' => 'Einladung anfragen'],
+            'invite' => ['title' => 'Einladung anfragen', 'text' => 'Du möchtest keinen Server betreiben? Dann frag nach einem Konto auf dieser Website. Du bekommst einen Link per E-Mail.', 'button' => 'Einladung anfragen'],
         ],
         'install' => [
             'kicker' => 'Installation',
