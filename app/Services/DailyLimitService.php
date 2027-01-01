@@ -16,6 +16,8 @@ class DailyLimitService
 
     public const NOTIFICATIONS_PER_RECIPIENT = 10;
 
+    public const CONFIRMATIONS_PER_RECIPIENT = 3;
+
     public const MAILS_TOTAL = 500;
 
     public const UPLOAD_MEGABYTES_PER_USER = 2048;
@@ -39,6 +41,14 @@ class DailyLimitService
     public function allowNotification(string $email): bool
     {
         return $this->count('notification-day:'.hash('sha256', Str::lower($email)), self::NOTIFICATIONS_PER_RECIPIENT);
+    }
+
+    /**
+     * Zählt eine Bestätigungsmail, die jeder an jede Adresse auslösen kann. Deshalb sehr niedrig.
+     */
+    public function allowConfirmation(string $email): bool
+    {
+        return $this->count('confirmation-day:'.hash('sha256', Str::lower($email)), self::CONFIRMATIONS_PER_RECIPIENT);
     }
 
     private function count(string $recipientKey, int $limit): bool

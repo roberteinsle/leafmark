@@ -40,13 +40,14 @@ Mit **Nur per Einladung** entsteht ohne Einladung kein Konto, auch nicht über A
 **Ablauf:**
 
 1. Unter `/invitation` fragt jemand eine Einladung an: Vorname, Nachname, E-Mail-Adresse, freiwillig eine Telefonnummer und ein kurzer Text. Start- und Anmeldeseite verlinken das Formular.
-2. Alle Admins mit bestätigter Adresse bekommen eine E-Mail. Sie enthält nur den Namen.
-3. Unter **Admin → Einladungsanfragen** wählst du **Einladung senden** oder **Ablehnen**. Bei einer Ablehnung geht keine E-Mail an die Person.
-4. Der Link geht an die angegebene Adresse, gilt **7 Tage** und **einmal**. Erst das Absenden des Formulars löst ihn ein. Die Adresse gilt danach als bestätigt. **Erneut senden** macht den alten Link ungültig, **Zurückziehen** auch.
+2. Die Person bekommt eine E-Mail und bestätigt darüber ihre Adresse (Link 7 Tage gültig, höchstens 3 Mails pro Tag und Adresse). Bis dahin erfährt kein Admin von der Anfrage.
+3. Nach der Bestätigung bekommen alle Admins mit bestätigter Adresse eine E-Mail, sie enthält nur den Namen. Die Person bekommt eine Eingangsbestätigung: Der Einladungslink kommt, sobald du zugestimmt hast.
+4. Unter **Admin → Einladungsanfragen** wählst du **Einladung senden** oder **Ablehnen**. Bei einer Ablehnung geht keine E-Mail an die Person.
+5. Der Link geht an die angegebene Adresse, gilt **7 Tage** und **einmal**. Erst das Absenden des Formulars löst ihn ein. Die Adresse gilt danach als bestätigt. **Erneut senden** macht den alten Link ungültig, **Zurückziehen** auch.
 
-Abgelehnte Anfragen werden 30 Tage nach der Ablehnung gelöscht, ungenutzte Einladungen 30 Tage nach dem Ablauf. Das erledigt Leafmark einmal am Tag nach einem Seitenaufruf. Legt die Person ein Konto an, verschwindet die Anfrage sofort. Offene Anfragen bleiben, bis du entscheidest.
+Unbestätigte Anfragen werden gelöscht, sobald der Bestätigungslink abgelaufen ist. Abgelehnte Anfragen werden 30 Tage nach der Ablehnung gelöscht, ungenutzte Einladungen 30 Tage nach dem Ablauf. Das erledigt Leafmark einmal am Tag nach einem Seitenaufruf. Legt die Person ein Konto an, verschwindet die Anfrage sofort. Offene Anfragen bleiben, bis du entscheidest.
 
-Eine zweite Anfrage mit derselben Adresse ändert nichts, solange die erste offen, eingeladen oder abgelehnt ist. Das Formular antwortet immer gleich. Je IP-Adresse sind 10 Anfragen pro Stunde möglich, für die ganze Instanz 100 pro Tag, und jeder Admin bekommt höchstens 10 Benachrichtigungen pro Tag.
+Eine zweite Anfrage mit derselben Adresse ändert nichts, solange die erste offen, eingeladen oder abgelehnt ist. Ist die erste noch unbestätigt, ersetzt die zweite sie. Hat die Adresse schon ein Konto, erfährt die Person das nach der Bestätigung, und die Anfrage wird gelöscht. Das Formular antwortet immer gleich. Je IP-Adresse sind 10 Anfragen pro Stunde möglich, für die ganze Instanz 100 pro Tag, und jeder Admin bekommt höchstens 10 Benachrichtigungen pro Tag.
 
 Besitzer eines Buchclubs laden eigene Leute selbst ein, siehe [Lesen und Statistik](Lesen-und-Statistik.md#buchclub). Diese Einladungen erscheinen nicht in der Liste.
 

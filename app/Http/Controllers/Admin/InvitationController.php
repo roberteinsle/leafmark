@@ -10,21 +10,21 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 /**
- * Requests for an invitation. Invitations to book clubs are not listed, they belong to the club owner.
+ * Requests for an invitation with a confirmed address. Invitations to book clubs are not listed, they belong to the club owner.
  */
 class InvitationController extends Controller
 {
     public function index(): View
     {
         return view('admin.invitations', [
-            'invitations' => Invitation::requests()
+            'invitations' => Invitation::requests()->where('status', '!=', Invitation::UNCONFIRMED)
                 ->orderByRaw('status = ? desc', [Invitation::PENDING])->latest()->paginate(50),
         ]);
     }
 
     public function invite(Invitation $invitation, InvitationService $invitations): RedirectResponse
     {
-        abort_if($invitation->family_id, 404);
+        abort_if($invitation->family_id || $invitation->status === Invitation::UNCONFIRMED, 404);
 
         if (! SystemSetting::isRegistrationEnabled()) {
             return back()->with('error', __('app.invitation.registration_closed'));
@@ -41,7 +41,7 @@ class InvitationController extends Controller
 
     public function reject(Invitation $invitation, InvitationService $invitations): RedirectResponse
     {
-        abort_if($invitation->family_id, 404);
+        abort_if($invitation->family_id || $invitation->status === Invitation::UNCONFIRMED, 404);
 
         $invitations->reject($invitation);
 

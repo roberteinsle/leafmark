@@ -81,7 +81,9 @@ Route::middleware('guest')->group(function () {
     Route::post('/two-factor-setup', [TwoFactorLoginController::class, 'setup'])->name('two-factor.setup.submit')->middleware('throttle:login');
 });
 
-// Link from an invitation mail, also for members who are signed in
+// Links from mails: confirm the address of a request, accept an invitation (also for members who are signed in)
+Route::get('/invitation/confirm/{token}', [InvitationController::class, 'showConfirm'])->name('invitations.confirm')->middleware('throttle:verify-email');
+Route::post('/invitation/confirm/{token}', [InvitationController::class, 'confirm'])->name('invitations.confirm.submit')->middleware('throttle:verify-email');
 Route::get('/invitation/{token}', [InvitationController::class, 'accept'])->name('invitations.accept')->middleware('throttle:verify-email');
 
 Route::post('/logout', [LoginController::class, 'logout'])
