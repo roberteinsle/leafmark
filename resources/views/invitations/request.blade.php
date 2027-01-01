@@ -11,6 +11,11 @@
                 <h1 class="text-3xl font-extrabold text-gray-900">{{ __('app.invitation.requested_title') }}</h1>
                 <p class="mt-4 text-gray-600">{{ __('app.invitation.requested_text') }}</p>
             </div>
+        @elseif(session('confirmed'))
+            <div class="text-center" role="status">
+                <h1 class="text-3xl font-extrabold text-gray-900">{{ __('app.invitation.confirmed_title') }}</h1>
+                <p class="mt-4 text-gray-600">{{ session('confirmed') }}</p>
+            </div>
         @else
             <h1 class="text-center text-3xl font-extrabold text-gray-900">{{ __('app.invitation.request') }}</h1>
             <p class="mt-4 text-center text-gray-600">{{ __('app.invitation.intro') }}</p>

@@ -2,7 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Mail\InvitationConfirmMail;
 use App\Mail\InvitationMail;
+use App\Mail\InvitationReceivedMail;
 use App\Mail\InvitationRequestMail;
 use App\Models\Family;
 use App\Models\Invitation;
@@ -50,6 +52,20 @@ class InvitationTest extends TestCase
         return parse_url($url, PHP_URL_PATH);
     }
 
+    private function request(array $overrides = [])
+    {
+        return $this->post(route('invitations.request'), $this->details($overrides));
+    }
+
+    /** Opens the newest confirmation link */
+    private function confirm()
+    {
+        $url = Mail::sent(InvitationConfirmMail::class)->last()->url;
+        $this->get($url)->assertOk();
+
+        return $this->post($url);
+    }
+
     private function register(string $token, array $overrides = [])
     {
         return $this->post('/register', $overrides + [
@@ -77,10 +93,20 @@ class InvitationTest extends TestCase
         $this->createUser();
 
         $this->get(route('invitations.request'))->assertOk();
-        $this->post(route('invitations.request'), $this->details(['phone' => '0123']))->assertRedirect(route('invitations.request'));
+        SystemSetting::set('invitation_contact_name', 'Alex');
+        $this->request(['phone' => '0123'])->assertRedirect(route('invitations.request'));
 
-        $this->assertDatabaseHas('invitations', ['email' => 'erika@example.com', 'phone' => '0123', 'status' => 'pending']);
+        // Before the confirmation only the visitor gets a mail, without anything typed into the form
+        $this->assertDatabaseHas('invitations', ['email' => 'erika@example.com', 'phone' => '0123', 'status' => 'unconfirmed']);
         Mail::assertSentCount(1);
+        Mail::assertSent(InvitationConfirmMail::class, fn ($mail) => $mail->hasTo('erika@example.com')
+            && ! str_contains($mail->render(), 'Erika') && ! str_contains($mail->render(), 'choir'));
+
+        $this->confirm()->assertRedirect(route('invitations.request'));
+        $this->get(route('invitations.request'))->assertSee('as soon as Alex has approved');
+        $this->assertDatabaseHas('invitations', ['email' => 'erika@example.com', 'status' => 'pending', 'token_hash' => null]);
+        Mail::assertSentCount(3);
+        Mail::assertSent(InvitationReceivedMail::class, fn ($mail) => $mail->hasTo('erika@example.com') && str_contains($mail->render(), 'Alex'));
         Mail::assertSent(InvitationRequestMail::class, function ($mail) use ($admin) {
             $html = $mail->render();
 
@@ -100,13 +126,15 @@ class InvitationTest extends TestCase
         $this->post(route('invitations.request'), $this->details(['website' => 'spam']))->assertSessionHas('requested');
         $this->assertSame(0, Invitation::count());
 
-        $this->post(route('invitations.request'), $this->details());
-        $this->post(route('invitations.request'), $this->details(['email' => 'ERIKA@example.com', 'message' => 'Other']))->assertSessionHas('requested');
+        $this->request();
+        $this->confirm();
+        $this->request(['email' => 'ERIKA@example.com', 'message' => 'Other'])->assertSessionHas('requested');
+        Mail::assertSentCount(2);
         $this->assertSame('From the choir', Invitation::sole()->message);
 
         Invitation::sole()->update(['status' => 'invited', 'expires_at' => now()->subDay()]);
         $this->post(route('invitations.request'), $this->details(['message' => 'Again']));
-        $this->assertSame(['pending', 'Again'], [Invitation::sole()->status, Invitation::sole()->message]);
+        $this->assertSame(['unconfirmed', 'Again'], [Invitation::sole()->status, Invitation::sole()->message]);
     }
 
     public function test_request_notifications_do_not_use_up_sign_in_mails(): void
@@ -116,10 +144,11 @@ class InvitationTest extends TestCase
             $this->assertTrue(app(DailyLimitService::class)->allowNotification($admin->email));
         }
 
-        $this->post(route('invitations.request'), $this->details());
+        $this->request();
+        $this->confirm();
 
-        $this->assertSame(1, Invitation::count());
-        Mail::assertNothingSent();
+        $this->assertSame('pending', Invitation::sole()->status);
+        Mail::assertNotSent(InvitationRequestMail::class);
         $this->assertTrue(app(DailyLimitService::class)->allowMail($admin->email));
     }
 
@@ -218,12 +247,66 @@ class InvitationTest extends TestCase
     public function test_addresses_with_an_account_are_marked_for_the_admin_only(): void
     {
         $this->createUser(['email' => 'Erika@example.com']);
-        $this->post(route('invitations.request'), $this->details())->assertSessionHas('requested');
+        $this->request()->assertSessionHas('requested');
+        $this->confirm()->assertRedirect(route('login'))->assertSessionHas('success', __('app.invitation.has_account'));
+        $this->assertSame(0, Invitation::count());
+        Mail::assertSentCount(1);
+
+        $this->invitation(); // requested before the account existed
         $this->actingAsAdmin();
 
         $this->get(route('admin.invitations'))->assertSee(__('app.invitation.admin_has_account'));
         $this->post(route('admin.invitations.invite', Invitation::sole()))->assertSessionHas('error');
         Mail::assertNotSent(InvitationMail::class);
+    }
+
+    public function test_unconfirmed_requests_stay_hidden_and_cannot_be_used(): void
+    {
+        $this->request();
+        $invitation = Invitation::sole();
+        $url = Mail::sent(InvitationConfirmMail::class)->sole()->url;
+
+        // The confirmation link is no invitation
+        $this->register(basename($url))->assertRedirect(route('login'));
+        $this->get(route('invitations.accept', basename($url)))->assertRedirect(route('login'));
+        $this->get($url)->assertOk()->assertSee('From the choir');
+        $this->assertSame('unconfirmed', $invitation->fresh()->status);
+
+        $this->actingAsAdmin();
+        $this->get(route('admin.index'))->assertSee('No open requests');
+        $this->get(route('admin.invitations'))->assertDontSee('erika@example.com');
+        $this->post(route('admin.invitations.invite', $invitation))->assertNotFound();
+        $this->post(route('admin.invitations.reject', $invitation))->assertNotFound();
+        auth()->logout();
+
+        $invitation->update(['expires_at' => now()->subMinute()]);
+        $this->post($url)->assertRedirect(route('login'))->assertSessionHas('error');
+        Invitation::deleteOld(); // runs once a day
+        $this->assertSame(0, Invitation::count());
+    }
+
+    public function test_a_new_request_replaces_an_unconfirmed_one_up_to_the_daily_limit(): void
+    {
+        for ($i = 1; $i <= DailyLimitService::CONFIRMATIONS_PER_RECIPIENT; $i++) {
+            $this->request(['message' => "Try $i"])->assertSessionHas('requested');
+        }
+        $this->request(['message' => 'Too many'])->assertSessionHas('error');
+        $this->assertSame('Try 3', Invitation::sole()->message);
+
+        $this->get(Mail::sent(InvitationConfirmMail::class)->first()->url)->assertRedirect(route('login'));
+        $this->confirm()->assertSessionHas('confirmed');
+
+        // The link works once
+        $this->post(Mail::sent(InvitationConfirmMail::class)->last()->url)->assertRedirect(route('login'))->assertSessionHas('error');
+        Mail::assertSent(InvitationReceivedMail::class, 1);
+    }
+
+    public function test_nothing_is_stored_without_mail_delivery(): void
+    {
+        SystemSetting::set('smtp_enabled', 'false');
+
+        $this->request()->assertSessionHas('error')->assertSessionMissing('requested');
+        $this->assertSame(0, Invitation::count());
     }
 
     public function test_old_requests_are_deleted_by_a_page_view(): void

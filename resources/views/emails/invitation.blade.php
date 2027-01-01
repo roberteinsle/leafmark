@@ -1,4 +1,4 @@
-{{-- Used by InvitationMail and InvitationRequestMail --}}
+{{-- Used by all Invitation…Mail classes --}}
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}">
 <head>
@@ -14,6 +14,7 @@
     <div style="background-color: #f9fafb; padding: 30px; border: 1px solid #e5e7eb; border-top: none; border-radius: 0 0 8px 8px;">
         <p>{{ $intro }}</p>
 
+        @if($url)
         <div style="text-align: center; margin: 30px 0;">
             <a href="{{ $url }}"
                style="display: inline-block; padding: 12px 30px; background-color: #4F46E5; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;">{{ $button }}</a>
@@ -22,6 +23,7 @@
         <div style="background-color: white; padding: 15px; border-left: 4px solid #4F46E5; margin: 20px 0;">
             <p style="margin: 0; font-size: 12px; color: #6b7280; word-break: break-all;">{{ $url }}</p>
         </div>
+        @endif
 
         @foreach($notes as $note)
         <p style="color: #6b7280; font-size: 14px;">{{ $note }}</p>

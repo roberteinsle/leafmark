@@ -13,6 +13,9 @@ use Illuminate\Support\Str;
  */
 class Invitation extends Model
 {
+    /** Address not confirmed yet: no admin sees the request */
+    public const UNCONFIRMED = 'unconfirmed';
+
     public const PENDING = 'pending';
 
     public const INVITED = 'invited';
@@ -77,10 +80,10 @@ class Invitation extends Model
     /**
      * Finds the invitation of a link while it can still be used
      */
-    public static function findValid(string $token, bool $lock = false): ?self
+    public static function findValid(string $token, bool $lock = false, string $status = self::INVITED): ?self
     {
         return static::where('token_hash', self::hash($token))
-            ->where('status', self::INVITED)
+            ->where('status', $status)
             ->where('expires_at', '>', now())
             ->when($lock, fn ($query) => $query->lockForUpdate())
             ->first();
@@ -98,6 +101,7 @@ class Invitation extends Model
     {
         $limit = now()->subDays(self::RETENTION_DAYS);
 
+        static::where('status', self::UNCONFIRMED)->where('expires_at', '<', now())->delete();
         static::where('status', self::REJECTED)->where('decided_at', '<', $limit)->delete();
         static::where('status', self::INVITED)->where('expires_at', '<', $limit)->delete();
     }
