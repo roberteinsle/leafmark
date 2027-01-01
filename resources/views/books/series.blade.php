@@ -9,10 +9,10 @@
             <svg class="h-5 w-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
             </svg>
-            Back to Books
+            {{ __('app.books.back_to_books') }}
         </a>
         <h1 class="text-3xl font-bold text-gray-900">{{ $series }}</h1>
-        <p class="text-gray-600 mt-2">{{ $books->count() }} {{ $books->count() === 1 ? 'book' : 'books' }} in this series</p>
+        <p class="text-gray-600 mt-2">{{ __('app.series.count', ['count' => $books->count()]) }}</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
@@ -44,11 +44,11 @@
 
                 <div class="flex items-center gap-2 mt-3">
                     @if($book->status === 'want_to_read')
-                        <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full">Want to Read</span>
+                        <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full">{{ __('app.books.want_to_read') }}</span>
                     @elseif($book->status === 'currently_reading')
-                        <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">Reading</span>
+                        <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">{{ __('app.books.currently_reading') }}</span>
                     @elseif($book->status === 'read')
-                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Read</span>
+                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">{{ __('app.books.read') }}</span>
                     @endif
                 </div>
 

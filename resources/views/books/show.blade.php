@@ -75,7 +75,7 @@
                         <a href="{{ route('books.edit', $book) }}" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg">
                             {{ __('app.books.edit') }}
                         </a>
-                        <form method="POST" action="{{ route('books.destroy', $book) }}" onsubmit="return confirm('{{ __('app.books.delete_confirm') }}')">
+                        <form method="POST" action="{{ route('books.destroy', $book) }}" onsubmit="return confirm(@js(__('app.books.delete_confirm')))">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="text-gray-500 hover:text-red-700 hover:underline px-3 py-2 rounded-lg">
@@ -189,7 +189,7 @@
                             @if($book->purchase_date)
                             <div>
                                 <span class="text-gray-600">{{ __('app.books.purchase_date') }}:</span>
-                                <span class="ml-2 font-medium">{{ $book->purchase_date->format('M d, Y') }}</span>
+                                <span class="ml-2 font-medium">{{ $book->purchase_date->isoFormat('ll') }}</span>
                             </div>
                             @endif
                             @if($book->purchase_price)
@@ -232,7 +232,7 @@
                                             </svg>
                                         </button>
                                         @endfor
-                                        <span class="ml-3 text-sm text-gray-600" x-text="rating > 0 ? rating + ' {{ __('app.books.stars') }}' : '{{ __('app.books.no_rating') }}'"></span>
+                                        <span class="ml-3 text-sm text-gray-600" x-text="rating > 0 ? rating + ' ' + @js(__('app.books.stars')) : @js(__('app.books.no_rating'))"></span>
                                     </div>
                                     <input type="hidden" name="rating" :value="rating">
                                 </div>
@@ -369,12 +369,12 @@
                         </div>
 
                         <div class="mt-6 text-sm text-gray-500">
-                            <p>{{ __('app.books.added') }}: {{ $book->added_at->format('M d, Y') }}</p>
+                            <p>{{ __('app.books.added') }}: {{ $book->added_at->isoFormat('ll') }}</p>
                             @if($book->started_at)
-                            <p>{{ __('app.books.started') }}: {{ $book->started_at->format('M d, Y') }}</p>
+                            <p>{{ __('app.books.started') }}: {{ $book->started_at->isoFormat('ll') }}</p>
                             @endif
                             @if($book->finished_at)
-                            <p>{{ __('app.books.finished') }}: {{ $book->finished_at->format('M d, Y') }}</p>
+                            <p>{{ __('app.books.finished') }}: {{ $book->finished_at->isoFormat('ll') }}</p>
                             @endif
                         </div>
                     </div>
@@ -405,12 +405,12 @@
                                                 <!-- Tooltip -->
                                                 <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block bg-gray-900 text-white text-xs rounded py-1 px-2 whitespace-nowrap z-10">
                                                     <div>{{ __('app.books.page') }} {{ $entry->page_number }}</div>
-                                                    <div>{{ $entry->recorded_at->format('M d, H:i') }}</div>
+                                                    <div>{{ $entry->recorded_at->isoFormat('lll') }}</div>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="h-12 flex items-center justify-center">
-                                            <span class="text-xs text-gray-500 whitespace-nowrap transform -rotate-45">{{ $entry->recorded_at->format('M d') }}</span>
+                                            <span class="text-xs text-gray-500 whitespace-nowrap transform -rotate-45">{{ $entry->recorded_at->isoFormat('D. MMM') }}</span>
                                         </div>
                                     </div>
                                     @endforeach
@@ -432,7 +432,7 @@
                                 <div class="flex items-center justify-between bg-gray-50 px-3 py-2 rounded text-sm hover:bg-gray-100 transition-colors">
                                     <div class="flex items-center space-x-3">
                                         <span class="font-medium text-gray-900">{{ __('app.books.page') }} {{ $entry->page_number }}</span>
-                                        <span class="text-gray-500">{{ $entry->recorded_at->format('M d, Y H:i') }}</span>
+                                        <span class="text-gray-500">{{ $entry->recorded_at->isoFormat('lll') }}</span>
                                         <div class="flex-1 bg-gray-200 rounded-full h-1.5 max-w-xs">
                                             <div class="bg-indigo-500 h-1.5 rounded-full" style="width: {{ ($entry->page_number / $book->page_count) * 100 }}%"></div>
                                         </div>
@@ -441,7 +441,7 @@
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit"
-                                                onclick="return confirm('{{ __('app.books.delete_progress_confirm') }}')"
+                                                onclick="return confirm(@js(__('app.books.delete_progress_confirm')))"
                                                 class="text-red-600 hover:text-red-800">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />

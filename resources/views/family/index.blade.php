@@ -52,7 +52,7 @@
                         <p class="mt-3 text-sm text-gray-600">{{ __('app.family.share_code_info') }}</p>
 
                         <div class="mt-4">
-                            <form action="{{ route('family.regenerate-code') }}" method="POST" onsubmit="return confirm('{{ __('app.family.regenerate_confirm') }}')">
+                            <form action="{{ route('family.regenerate-code') }}" method="POST" onsubmit="return confirm(@js(__('app.family.regenerate_confirm')))">
                                 @csrf
                                 <button type="submit" class="text-sm text-blue-600 hover:text-blue-800">
                                     {{ __('app.family.regenerate_code') }}
@@ -126,7 +126,7 @@
 
                 <!-- Actions -->
                 <div class="mt-6 pt-6 border-t border-gray-200 flex items-center justify-between">
-                    <form action="{{ route('family.leave') }}" method="POST" onsubmit="return confirm('{{ __('app.family.leave_confirm') }}')">
+                    <form action="{{ route('family.leave') }}" method="POST" onsubmit="return confirm(@js(__('app.family.leave_confirm')))">
                         @csrf
                         <button type="submit" class="text-sm text-red-600 hover:text-red-800 font-medium">
                             {{ __('app.family.leave_family_button') }}
@@ -134,7 +134,7 @@
                     </form>
 
                     @if($family->isOwner($user))
-                        <form action="{{ route('family.destroy') }}" method="POST" onsubmit="return confirm('{{ __('app.family.delete_confirm') }}')">
+                        <form action="{{ route('family.destroy') }}" method="POST" onsubmit="return confirm(@js(__('app.family.delete_confirm')))">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="text-sm text-red-600 hover:text-red-800 font-medium">

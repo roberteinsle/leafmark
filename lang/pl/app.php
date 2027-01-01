@@ -754,6 +754,7 @@ return [
 
     // Reading Challenge
     'challenge' => [
+        'year' => 'Rok',
         'title' => 'Wyzwanie czytelnicze',
         'your_goal' => 'Twój cel na rok',
         'books_goal' => 'Książki',
@@ -803,6 +804,28 @@ return [
     ],
 
     // Common
+    'edit_user' => [
+        'title' => 'Edytuj użytkownika',
+        'information' => 'Informacje o użytkowniku',
+        'role_user' => 'Użytkownik',
+        'email_status' => 'Status adresu e-mail',
+        'verified' => 'Potwierdzony',
+        'not_verified' => 'Niepotwierdzony',
+        'last_login' => 'Ostatnie logowanie',
+        'statistics' => 'Statystyki czytania',
+        'details' => 'Edytuj dane',
+        'keep_password' => 'Pozostaw puste, aby zachować obecne hasło',
+        'grant_admin' => 'Uprawnienia administratora',
+        'back' => 'Wróć do użytkowników',
+        'danger_zone' => 'Strefa zagrożenia',
+        'delete_help' => 'Konto, wszystkie książki i wszystkie dane tego użytkownika zostaną trwale usunięte.',
+        'delete_confirm' => 'Usunąć tego użytkownika? Wszystkie jego książki i dane zostaną trwale usunięte.',
+    ],
+
+    'series' => [
+        'count' => 'Książki w tej serii: :count',
+    ],
+
     'messages' => [
         'status_updated' => 'Zaktualizowano status czytania!',
         'progress_updated' => 'Zaktualizowano postęp!',

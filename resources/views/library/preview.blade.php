@@ -18,7 +18,7 @@
                 <p class="text-sm text-gray-600">{{ __('app.library_transfer.exported_by') }}: {{ $preview['user_name'] }}</p>
             @endif
             @if($preview['exported_at'])
-                <p class="text-sm text-gray-600">{{ __('app.library_transfer.exported_at') }}: {{ \Carbon\Carbon::parse($preview['exported_at'])->format('M d, Y H:i') }}</p>
+                <p class="text-sm text-gray-600">{{ __('app.library_transfer.exported_at') }}: {{ \Carbon\Carbon::parse($preview['exported_at'])->isoFormat('lll') }}</p>
             @endif
         </div>
 
