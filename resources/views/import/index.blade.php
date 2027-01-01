@@ -98,7 +98,7 @@
                             @endif
                         </div>
                         <div class="text-sm text-gray-600">
-                            {{ __('app.import.imported_on') }}: {{ $import->created_at->format('M d, Y H:i') }}
+                            {{ __('app.import.imported_on') }}: {{ $import->created_at->isoFormat('lll') }}
                         </div>
                         @if($import->status === 'completed')
                         <div class="text-sm text-gray-600 mt-1">

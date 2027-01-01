@@ -9,7 +9,7 @@
 
         <!-- Year Selector -->
         <form method="GET" action="{{ route('challenge.index') }}" class="flex items-center gap-2">
-            <label for="year-select" class="text-sm font-medium text-gray-700">Jahr:</label>
+            <label for="year-select" class="text-sm font-medium text-gray-700">{{ __('app.challenge.year') }}</label>
             <select name="year" id="year-select" onchange="this.form.submit()"
                     class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
                 @foreach($availableYears as $year)
@@ -46,7 +46,7 @@
                                 {{ __('app.challenge.edit_goal') }}
                             </button>
                         </form>
-                        <form method="POST" action="{{ route('challenge.destroy', $challenge) }}" onsubmit="return confirm('{{ __('app.challenge.delete_confirm') }}')">
+                        <form method="POST" action="{{ route('challenge.destroy', $challenge) }}" onsubmit="return confirm(@js(__('app.challenge.delete_confirm')))">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="min-h-[2.75rem] text-red-600 hover:text-red-700 text-sm">
@@ -73,7 +73,7 @@
 
                 @if($challenge->is_completed)
                     <div class="bg-green-50 border border-green-200 rounded-lg p-4 text-center">
-                        <p class="text-green-800 font-semibold text-lg">Glückwunsch! Du hast dein Ziel erreicht! </p>
+                        <p class="text-green-800 font-semibold text-lg">{{ __('app.challenge.goal_completed') }}</p>
                     </div>
                 @endif
             </div>
@@ -156,7 +156,7 @@
                                 <p class="text-xs text-gray-600 line-clamp-1">{{ $book->author }}</p>
                             @endif
                             @if($book->finished_at)
-                                <p class="text-xs text-gray-500 mt-1">{{ $book->finished_at->format('M Y') }}</p>
+                                <p class="text-xs text-gray-500 mt-1">{{ $book->finished_at->isoFormat('MMM YYYY') }}</p>
                             @endif
                             @if($book->rating)
                                 <div class="flex items-center mt-1">

@@ -539,7 +539,7 @@
                                 @elseif($column === 'purchase_date')
                                     <!-- Purchase Date -->
                                     <td class="px-3 py-4 whitespace-nowrap text-sm text-gray-700">
-                                        {{ $book->purchase_date ? $book->purchase_date->format('M d, Y') : '-' }}
+                                        {{ $book->purchase_date ? $book->purchase_date->isoFormat('ll') : '-' }}
                                     </td>
                                 @elseif($column === 'purchase_price')
                                     <!-- Purchase Price -->
@@ -553,17 +553,17 @@
                                 @elseif($column === 'date_added')
                                     <!-- Date Added -->
                                     <td class="px-3 py-4 whitespace-nowrap text-sm text-gray-700">
-                                        {{ $book->added_at->format('M d, Y') }}
+                                        {{ $book->added_at->isoFormat('ll') }}
                                     </td>
                                 @elseif($column === 'date_started')
                                     <!-- Date Started -->
                                     <td class="px-3 py-4 whitespace-nowrap text-sm text-gray-700">
-                                        {{ $book->started_at ? $book->started_at->format('M d, Y') : '-' }}
+                                        {{ $book->started_at ? $book->started_at->isoFormat('ll') : '-' }}
                                     </td>
                                 @elseif($column === 'date_finished')
                                     <!-- Date Finished -->
                                     <td class="px-3 py-4 whitespace-nowrap text-sm text-gray-700">
-                                        {{ $book->finished_at ? $book->finished_at->format('M d, Y') : '-' }}
+                                        {{ $book->finished_at ? $book->finished_at->isoFormat('ll') : '-' }}
                                     </td>
                                 @elseif($column === 'tags')
                                     <!-- Tags -->
@@ -639,7 +639,7 @@
                     @csrf
                     @method('DELETE')
                     <button type="submit"
-                            onclick="return confirm('{{ __('app.books.delete_confirm') }}')"
+                            onclick="return confirm(@js(__('app.books.delete_confirm')))"
                             class="bg-red-600 hover:bg-red-700 text-white p-2 rounded-full shadow-lg"
                             title="{{ __('app.books.delete') }}">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -880,7 +880,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 return;
             }
 
-            if (!confirm('{{ __('app.books.bulk_delete_confirm', ['count' => '']) }}'.replace(':count', bookIds.length))) {
+            if (!confirm(@js(__('app.books.bulk_delete_confirm')).replace(':count', bookIds.length))) {
                 return;
             }
 

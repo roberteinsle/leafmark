@@ -153,4 +153,27 @@ class FormMessagesTest extends TestCase
             $this->assertDoesNotMatchRegularExpression('/with\(\'(success|error|info)\', ["\'(]?["\'$A-Z]/', file_get_contents($file), $file);
         }
     }
+
+    public function test_admin_user_pages_and_challenge_use_the_users_language(): void
+    {
+        $admin = $this->actingAsAdmin(['preferred_language' => 'de']);
+        $other = $this->createUser();
+        ReadingChallenge::create(['user_id' => $admin->id, 'year' => now()->year, 'goal' => 1]);
+        Book::factory()->for($admin)->create(['series' => 'Dune', 'status' => 'read', 'finished_at' => now()]);
+
+        $this->get(route('admin.users.edit', $other))->assertOk()->assertSee('Benutzer bearbeiten')->assertSee('Gefahrenbereich')
+            ->assertDontSee('Edit User')->assertDontSee('Save Changes')->assertDontSee('app.');
+        $this->get(route('admin.users'))->assertOk()->assertSee('Aktionen')->assertDontSee('Actions');
+        $this->get(route('books.series', 'Dune'))->assertOk()->assertSee('Bücher in dieser Reihe: 1')->assertDontSee('Back to Books');
+
+        $admin->update(['preferred_language' => 'en']);
+        $this->get(route('challenge.index'))->assertOk()->assertSee('Congratulations!')->assertDontSee('Glückwunsch')->assertDontSee('Jahr:');
+    }
+
+    public function test_texts_with_apostrophes_do_not_break_confirmations(): void
+    {
+        foreach (\Illuminate\Support\Facades\File::allFiles(resource_path('views')) as $file) {
+            $this->assertDoesNotMatchRegularExpression('/confirm\(\'\{\{/', $file->getContents(), $file->getRelativePathname());
+        }
+    }
 }
