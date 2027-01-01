@@ -1202,7 +1202,7 @@ return [
             'title' => 'Dos formas de usar Leafmark',
             'intro' => 'Las funciones son las mismas. Tú decides dónde está tu biblioteca.',
             'host' => ['title' => 'En tu propio servidor', 'text' => 'Leafmark funciona en tu servidor y con tu dominio. El código fuente es público y una guía te acompaña en la instalación.', 'guide' => 'Guía de instalación', 'source' => 'Ver en GitHub'],
-            'invite' => ['title' => 'Solicitar una invitación', 'text' => '¿Nos conoces y prefieres no gestionar un servidor? Pide una cuenta en este sitio web. Recibirás un enlace por correo.', 'button' => 'Solicitar una invitación'],
+            'invite' => ['title' => 'Solicitar una invitación', 'text' => '¿Prefieres no gestionar un servidor? Pide una cuenta en este sitio web. Recibirás un enlace por correo.', 'button' => 'Solicitar una invitación'],
         ],
         'install' => [
             'kicker' => 'Instalación',
