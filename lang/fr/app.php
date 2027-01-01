@@ -18,6 +18,13 @@ return [
 
     // Books
     'books' => [
+        'section_book' => 'Livre',
+        'section_edition' => 'Édition',
+        'section_reading' => 'Lecture',
+        'section_purchase' => 'Achat',
+        'amazon_link' => 'Lien vers le livre sur Amazon',
+        'cover_image_url' => 'URL de l’image de couverture',
+        'thumbnail_url' => 'URL de la vignette',
         'dnb' => 'Bibliothèque nationale allemande (DNB)',
         'source_names' => [
             'dnb' => 'Bibliothèque nationale allemande',
@@ -796,6 +803,43 @@ return [
     ],
 
     // Common
+    'messages' => [
+        'status_updated' => 'Statut de lecture mis à jour !',
+        'progress_updated' => 'Progression mise à jour !',
+        'progress_deleted' => 'Entrée de progression supprimée !',
+        'rating_saved' => 'Note enregistrée !',
+        'books_deleted' => 'Livres supprimés : :count',
+        'tags_added' => 'Étiquettes ajoutées : :tags (livres : :count)',
+        'tag_removed' => 'Étiquette retirée : :tag (livres : :count)',
+        'foreign_books' => 'Certains de ces livres ne sont pas dans votre bibliothèque.',
+        'foreign_tags' => 'Certaines de ces étiquettes ne vous appartiennent pas.',
+        'book_data_failed' => 'Impossible de charger les données du livre. Veuillez réessayer.',
+        'current_password_required' => 'Saisissez votre mot de passe actuel pour en définir un nouveau.',
+        'current_password_wrong' => 'Le mot de passe actuel est incorrect.',
+        'goal_set' => 'Objectif de lecture défini !',
+        'goal_updated' => 'Objectif de lecture mis à jour !',
+        'goal_deleted' => 'Objectif de lecture supprimé !',
+        'goal_exists' => 'Il existe déjà un objectif de lecture pour cette année.',
+        'file_unreadable' => 'Impossible de lire le fichier : :error',
+        'import_failed' => 'L’import a échoué : :error',
+        'user_updated' => 'Utilisateur mis à jour.',
+        'user_deleted' => 'Utilisateur supprimé.',
+        'admin_changed' => 'Statut d’administrateur modifié.',
+        'last_admin' => 'Le dernier administrateur ne peut pas être retiré.',
+        'own_admin_status' => 'Vous ne pouvez pas modifier votre propre statut d’administrateur.',
+        'own_account' => 'Vous ne pouvez pas supprimer votre propre compte ici.',
+    ],
+
+    'progress' => [
+        'uploading' => 'Téléversement …',
+        'importing' => 'Importation …',
+        'searching' => 'Recherche …',
+        'adding' => 'Ajout …',
+        'step' => 'Étape :current sur :total',
+        'choose_file' => 'Choisir le fichier',
+        'check_and_import' => 'Vérifier et importer',
+    ],
+
     'common' => [
         'yes' => 'Oui',
         'no' => 'Non',
@@ -955,7 +999,6 @@ return [
         'step_3' => 'Clique sur « Import and export » dans la barre latérale gauche',
         'step_4' => 'Clique sur « Export Library » et télécharge le fichier CSV',
         'recent_imports' => 'Imports récents',
-        'view_all' => 'Tout voir',
         'status_completed' => 'Terminé',
         'status_processing' => 'En cours',
         'status_failed' => 'Échoué',

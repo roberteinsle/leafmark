@@ -11,12 +11,12 @@
 
     <!-- Search Form -->
     <div class="bg-white rounded-lg shadow-sm p-6 mb-8">
-        <form action="{{ route('books.create') }}" method="GET" class="space-y-4">
+        <form action="{{ route('books.create') }}" method="GET" class="space-y-4" data-busy="{{ __('app.progress.searching') }}">
             <div>
                 <label for="search" class="block text-sm font-medium text-gray-700 mb-2">
                     {{ __('app.books.search_for_books') }}
                 </label>
-                <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3">
+                <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-end gap-3">
                     <input type="text"
                            name="q"
                            id="search"
@@ -24,9 +24,10 @@
                            placeholder="{{ __('app.books.search_placeholder') }}"
                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                            autofocus>
-                    <select name="provider"
-                            aria-label="{{ __('app.books.source') }}"
-                            class="w-full sm:w-auto sm:flex-1 min-w-0 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    <div class="w-full sm:w-auto sm:flex-1 min-w-0">
+                    <label for="search-provider" class="block text-sm font-medium text-gray-700 mb-1">{{ __('app.books.source') }}</label>
+                    <select name="provider" id="search-provider"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                         @php($defaultProvider = 'both')
                         <option value="openlibrary" {{ request('provider', $defaultProvider) === 'openlibrary' ? 'selected' : '' }}>{{ __('app.books.openlibrary') }}</option>
                         <option value="bookbrainz" {{ request('provider', $defaultProvider) === 'bookbrainz' ? 'selected' : '' }}>BookBrainz</option>
@@ -39,15 +40,18 @@
                         @endif
                         <option value="both" {{ request('provider', $defaultProvider) === 'both' ? 'selected' : '' }}>{{ __('app.books.all_sources') }}</option>
                     </select>
-                    <select name="lang"
-                            aria-label="{{ __('app.books.language') }}"
-                            class="w-full sm:w-auto sm:flex-1 min-w-0 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    <div class="w-full sm:w-auto sm:flex-1 min-w-0">
+                    <label for="search-lang" class="block text-sm font-medium text-gray-700 mb-1">{{ __('app.books.language') }}</label>
+                    <select name="lang" id="search-lang"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                         <option value="{{ auth()->user()->preferred_language ?? 'en' }}" {{ !request('lang') ? 'selected' : '' }}>
                             {{ auth()->user()->preferred_language === 'de' ? 'Deutsch' : 'English' }} (Default)
                         </option>
                         <option value="en" {{ request('lang') === 'en' ? 'selected' : '' }}>English</option>
                         <option value="de" {{ request('lang') === 'de' ? 'selected' : '' }}>Deutsch</option>
                     </select>
+                    </div>
                     <button type="submit"
                             class="px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
                         {{ __('app.books.search') }}
@@ -68,12 +72,16 @@
             <span class="text-lg font-medium text-gray-900">{{ __('app.books.import_from_url') }}</span>
             <span class="text-xs text-gray-500">(amazon.de, amazon.com)</span>
         </div>
-        <form action="{{ route('books.scrape-amazon') }}" method="POST">
+        <form action="{{ route('books.scrape-amazon') }}" method="POST" data-busy="{{ __('app.progress.importing') }}">
             @csrf
             <div class="flex gap-2 items-end flex-wrap">
                 <div class="flex-1 min-w-[250px]">
+                    <label for="amazon_url" class="block text-sm font-medium text-gray-700 mb-1">{{ __('app.books.amazon_link') }}</label>
                     <input type="url"
                            name="amazon_url"
+                           id="amazon_url"
+                           value="{{ old('amazon_url') }}"
+                           @error('amazon_url') aria-invalid="true" aria-describedby="amazon_url-error" @enderror
                            required
                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
                            placeholder="https://www.amazon.de/dp/3406824480">
@@ -83,6 +91,7 @@
                     {{ __('app.books.import') }}
                 </button>
             </div>
+            @include('partials.field-error', ['name' => 'amazon_url'])
         </form>
     </div>
 
@@ -145,7 +154,7 @@
                                 </p>
                             @endif
 
-                            <form action="{{ route('books.store-from-api') }}" method="POST" class="mt-4">
+                            <form action="{{ route('books.store-from-api') }}" method="POST" class="mt-4" data-busy="{{ __('app.progress.adding') }}">
                                 @csrf
                                 <input type="hidden" name="source" value="{{ $result['source'] }}">
                                 @if($result['source'] === 'google')
@@ -163,7 +172,7 @@
                                 @endif
 
                                 <div class="flex flex-wrap gap-3 items-center">
-                                    <select name="status" required class="px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                                    <select name="status" required aria-label="{{ __('app.books.status') }}" class="px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
                                         <option value="want_to_read">{{ __('app.books.want_to_read') }}</option>
                                         <option value="currently_reading">{{ __('app.books.currently_reading') }}</option>
                                         <option value="read">{{ __('app.books.read') }}</option>
@@ -205,87 +214,108 @@
             <div class="bg-white rounded-lg shadow-sm p-6">
                 <h2 class="text-xl font-semibold text-gray-900 mb-6">{{ __('app.books.add_book_manually') }}</h2>
 
-                <form action="{{ route('books.store') }}" method="POST" class="space-y-6">
+                <form action="{{ route('books.store') }}" method="POST" class="space-y-6" data-warn-unsaved>
                     @csrf
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div class="md:col-span-2">
                             <label for="title" class="block text-sm font-medium text-gray-700">{{ __('app.books.title_label') }} *</label>
                             <input type="text" name="title" id="title" required value="{{ old('title', $searchQuery) }}"
-                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 @error('title') border-red-500 @enderror">
-                            @error('title')
-                                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                            @enderror
+                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 @error('title') border-red-500 @enderror"
+                                   @error('title') aria-invalid="true" aria-describedby="title-error" @enderror>
+                            @include('partials.field-error', ['name' => 'title'])
                         </div>
 
                         <div>
                             <label for="author" class="block text-sm font-medium text-gray-700">{{ __('app.books.author') }}</label>
                             <input type="text" name="author" id="author" value="{{ old('author') }}"
-                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 @error('author') border-red-500 @enderror"
+                                   @error('author') aria-invalid="true" aria-describedby="author-error" @enderror>
+                            @include('partials.field-error', ['name' => 'author'])
                         </div>
 
                         <div>
                             <label for="status" class="block text-sm font-medium text-gray-700">{{ __('app.books.status') }} *</label>
                             <select name="status" id="status" required
-                                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
-                                <option value="want_to_read">{{ __('app.books.want_to_read') }}</option>
-                                <option value="currently_reading">{{ __('app.books.currently_reading') }}</option>
-                                <option value="read">{{ __('app.books.read') }}</option>
+                                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 @error('status') border-red-500 @enderror"
+                                   @error('status') aria-invalid="true" aria-describedby="status-error" @enderror>
+                                <option value="want_to_read" @selected(old('status') === 'want_to_read')>{{ __('app.books.want_to_read') }}</option>
+                                <option value="currently_reading" @selected(old('status') === 'currently_reading')>{{ __('app.books.currently_reading') }}</option>
+                                <option value="read" @selected(old('status') === 'read')>{{ __('app.books.read') }}</option>
                             </select>
+                            @include('partials.field-error', ['name' => 'status'])
                         </div>
 
                         <div>
                             <label for="isbn" class="block text-sm font-medium text-gray-700">{{ __('app.books.isbn') }}</label>
                             <input type="text" name="isbn" id="isbn" value="{{ old('isbn') }}"
-                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 @error('isbn') border-red-500 @enderror"
+                                   @error('isbn') aria-invalid="true" aria-describedby="isbn-error" @enderror>
+                            @include('partials.field-error', ['name' => 'isbn'])
                         </div>
 
                         <div>
                             <label for="isbn13" class="block text-sm font-medium text-gray-700">{{ __('app.books.isbn13') }}</label>
                             <input type="text" name="isbn13" id="isbn13" value="{{ old('isbn13') }}"
-                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 @error('isbn13') border-red-500 @enderror"
+                                   @error('isbn13') aria-invalid="true" aria-describedby="isbn13-error" @enderror>
+                            @include('partials.field-error', ['name' => 'isbn13'])
                         </div>
 
                         <div>
                             <label for="publisher" class="block text-sm font-medium text-gray-700">{{ __('app.books.publisher') }}</label>
                             <input type="text" name="publisher" id="publisher" value="{{ old('publisher') }}"
-                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 @error('publisher') border-red-500 @enderror"
+                                   @error('publisher') aria-invalid="true" aria-describedby="publisher-error" @enderror>
+                            @include('partials.field-error', ['name' => 'publisher'])
                         </div>
 
                         <div>
                             <label for="published_date" class="block text-sm font-medium text-gray-700">{{ __('app.books.published_date') }}</label>
                             <input type="date" name="published_date" id="published_date" value="{{ old('published_date') }}"
-                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 @error('published_date') border-red-500 @enderror"
+                                   @error('published_date') aria-invalid="true" aria-describedby="published_date-error" @enderror>
+                            @include('partials.field-error', ['name' => 'published_date'])
                         </div>
 
                         <div>
                             <label for="page_count" class="block text-sm font-medium text-gray-700">{{ __('app.books.page_count') }}</label>
                             <input type="number" name="page_count" id="page_count" value="{{ old('page_count') }}" min="0"
-                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 @error('page_count') border-red-500 @enderror"
+                                   @error('page_count') aria-invalid="true" aria-describedby="page_count-error" @enderror>
+                            @include('partials.field-error', ['name' => 'page_count'])
                         </div>
 
                         <div>
                             <label for="language" class="block text-sm font-medium text-gray-700">{{ __('app.books.language') }}</label>
                             <input type="text" name="language" id="language" value="{{ old('language', 'en') }}" maxlength="10"
-                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 @error('language') border-red-500 @enderror"
+                                   @error('language') aria-invalid="true" aria-describedby="language-error" @enderror>
+                            @include('partials.field-error', ['name' => 'language'])
                         </div>
 
                         <div class="md:col-span-2">
                             <label for="description" class="block text-sm font-medium text-gray-700">{{ __('app.books.description') }}</label>
                             <textarea name="description" id="description" rows="4"
-                                      class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">{{ old('description') }}</textarea>
+                                      class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 @error('description') border-red-500 @enderror"
+                                   @error('description') aria-invalid="true" aria-describedby="description-error" @enderror>{{ old('description') }}</textarea>
+                            @include('partials.field-error', ['name' => 'description'])
                         </div>
 
                         <div>
-                            <label for="cover_url" class="block text-sm font-medium text-gray-700">Cover Image URL</label>
+                            <label for="cover_url" class="block text-sm font-medium text-gray-700">{{ __('app.books.cover_image_url') }}</label>
                             <input type="url" name="cover_url" id="cover_url" value="{{ old('cover_url') }}"
-                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 @error('cover_url') border-red-500 @enderror"
+                                   @error('cover_url') aria-invalid="true" aria-describedby="cover_url-error" @enderror>
+                            @include('partials.field-error', ['name' => 'cover_url'])
                         </div>
 
                         <div>
-                            <label for="thumbnail" class="block text-sm font-medium text-gray-700">Thumbnail URL</label>
+                            <label for="thumbnail" class="block text-sm font-medium text-gray-700">{{ __('app.books.thumbnail_url') }}</label>
                             <input type="url" name="thumbnail" id="thumbnail" value="{{ old('thumbnail') }}"
-                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 @error('thumbnail') border-red-500 @enderror"
+                                   @error('thumbnail') aria-invalid="true" aria-describedby="thumbnail-error" @enderror>
+                            @include('partials.field-error', ['name' => 'thumbnail'])
                         </div>
                     </div>
 

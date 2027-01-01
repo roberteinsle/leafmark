@@ -42,18 +42,16 @@
 
         <form class="space-y-6" method="POST" action="{{ route('login.submit') }}">
             @csrf
-            <div class="rounded-md shadow-sm -space-y-px">
+            <div class="space-y-4">
                 <div>
-                    <label for="email" class="sr-only">{{ __('app.login.email') }}</label>
+                    <label for="email" class="block text-sm font-medium text-gray-700">{{ __('app.login.email') }}</label>
                     <input id="email" name="email" type="email" autocomplete="email webauthn" required maxlength="255"
-                           class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm @error('email') border-red-500 @enderror"
-                           placeholder="{{ __('app.login.email') }}" value="{{ old('email') }}">
+                           class="mt-1 appearance-none block w-full px-3 py-2 border border-gray-300 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm @error('email') border-red-500 @enderror" value="{{ old('email') }}">
                 </div>
                 <div>
-                    <label for="password" class="sr-only">{{ __('app.login.password') }}</label>
+                    <label for="password" class="block text-sm font-medium text-gray-700">{{ __('app.login.password') }}</label>
                     <input id="password" name="password" type="password" autocomplete="current-password" required
-                           class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm @error('password') border-red-500 @enderror"
-                           placeholder="{{ __('app.login.password') }}">
+                           class="mt-1 appearance-none block w-full px-3 py-2 border border-gray-300 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm @error('password') border-red-500 @enderror">
                 </div>
             </div>
             @error('email')

@@ -7,6 +7,7 @@
     <div class="mb-6">
         <h1 class="text-3xl font-bold text-gray-900">{{ __('app.library_transfer.import_title') }}</h1>
         <p class="mt-2 text-gray-600">{{ __('app.library_transfer.import_description') }}</p>
+        @include('partials.import-steps', ['current' => 1])
     </div>
 
     @if ($errors->any())
@@ -22,7 +23,7 @@
     <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
         <h2 class="text-xl font-semibold text-gray-900 mb-4">{{ __('app.library_transfer.upload_zip') }}</h2>
 
-        <form action="{{ route('library.import.upload') }}" method="POST" enctype="multipart/form-data"
+        <form action="{{ route('library.import.upload') }}" method="POST" enctype="multipart/form-data" data-busy="{{ __('app.progress.uploading') }}"
               x-data="{ fileName: '', dragging: false }"
               @drop.prevent="dragging = false; handleZipDrop($event)"
               @dragover.prevent="dragging = true"

@@ -66,12 +66,14 @@
                     <div class="bg-gray-50 rounded-lg p-6 mb-6">
                         <h3 class="text-sm font-medium text-gray-900">{{ __('app.invitation.club_title') }}</h3>
                         <p class="mt-1 text-sm text-gray-600">{{ __('app.invitation.club_intro') }}</p>
-                        <form method="POST" action="{{ route('family.invitations.store') }}" class="mt-4 flex flex-col sm:flex-row gap-2">
+                        <form method="POST" action="{{ route('family.invitations.store') }}" class="mt-4">
                             @csrf
-                            <label for="invite-email" class="sr-only">{{ __('app.register.email') }}</label>
-                            <input id="invite-email" type="email" name="email" value="{{ old('email') }}" required maxlength="255" placeholder="{{ __('app.register.email') }}"
+                            <label for="invite-email" class="block text-sm font-medium text-gray-700 mb-1">{{ __('app.register.email') }}</label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                            <input id="invite-email" type="email" name="email" value="{{ old('email') }}" required maxlength="255"
                                    class="flex-1 min-w-0 rounded-lg border border-gray-300 px-4 py-3">
                             <button type="submit" class="px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700">{{ __('app.invitation.send') }}</button>
+                            </div>
                         </form>
                         @error('email')
                             <p class="mt-2 text-sm text-red-600">{{ $message }}</p>

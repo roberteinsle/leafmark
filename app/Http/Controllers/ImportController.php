@@ -19,15 +19,6 @@ class ImportController extends Controller
     }
 
     /**
-     * Show import history
-     */
-    public function history()
-    {
-        $imports = auth()->user()->importHistory()->latest()->paginate(20);
-        return view('import.history', compact('imports'));
-    }
-
-    /**
      * Upload and preview CSV
      */
     public function upload(Request $request)
@@ -54,7 +45,7 @@ class ImportController extends Controller
             ]);
 
         } catch (\Exception $e) {
-            return back()->withErrors(['csv_file' => 'Error processing file: ' . $e->getMessage()]);
+            return back()->withErrors(['csv_file' => __('app.messages.file_unreadable', ['error' => $e->getMessage()])]);
         }
     }
 
@@ -68,7 +59,7 @@ class ImportController extends Controller
 
         if (!$filePath || !Storage::exists($filePath)) {
             return redirect()->route('import.index')
-                ->withErrors(['error' => 'Import session expired. Please upload the file again.']);
+                ->withErrors(['error' => __('app.library_transfer.session_expired')]);
         }
 
         try {
@@ -80,10 +71,12 @@ class ImportController extends Controller
             session()->forget(['import_file_path', 'import_filename']);
 
             return redirect()->route('import.result', $importHistory->id)
-                ->with('success', 'Import completed successfully!');
+                ->with('success', __('app.import.import_completed'));
 
         } catch (\Exception $e) {
-            return back()->withErrors(['error' => 'Import failed: ' . $e->getMessage()]);
+            // Not back(): the preview was the answer to a POST, its address cannot be opened
+            return redirect()->route('import.index')
+                ->withErrors(['error' => __('app.messages.import_failed', ['error' => $e->getMessage()])]);
         }
     }
 
@@ -114,22 +107,6 @@ class ImportController extends Controller
         session()->forget(['import_file_path', 'import_filename']);
 
         return redirect()->route('import.index')
-            ->with('info', 'Import cancelled.');
-    }
-
-    /**
-     * Delete import history record
-     */
-    public function destroy(ImportHistory $importHistory)
-    {
-        // Ensure user owns this import
-        if ($importHistory->user_id !== auth()->id()) {
-            abort(403);
-        }
-
-        $importHistory->delete();
-
-        return redirect()->route('import.history')
-            ->with('success', 'Import history deleted.');
+            ->with('info', __('app.library_transfer.import_cancelled'));
     }
 }

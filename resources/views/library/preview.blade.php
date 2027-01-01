@@ -7,9 +7,10 @@
     <div class="mb-6">
         <h1 class="text-3xl font-bold text-gray-900">{{ __('app.library_transfer.preview_title') }}</h1>
         <p class="mt-2 text-gray-600">{{ __('app.library_transfer.preview_description') }}</p>
+        @include('partials.import-steps', ['current' => 2])
     </div>
 
-    <div class="bg-white rounded-lg shadow-lg p-8 mb-6">
+    <div class="bg-white rounded-lg shadow-lg p-8 mb-6" data-busy-scope>
         <!-- File Info -->
         <div class="mb-6">
             <h2 class="text-lg font-semibold text-gray-900 mb-2">{{ $filename }}</h2>
@@ -83,7 +84,7 @@
             <h3 class="font-medium text-yellow-900 mb-2">{{ __('app.library_transfer.duplicate_handling') }}</h3>
             <p class="text-sm text-yellow-800 mb-4">{{ __('app.library_transfer.duplicate_help') }}</p>
 
-            <form action="{{ route('library.import.execute') }}" method="POST" id="importForm">
+            <form action="{{ route('library.import.execute') }}" method="POST" id="importForm" data-busy="{{ __('app.progress.importing') }}">
                 @csrf
                 <div class="space-y-3">
                     <label class="flex items-start gap-3 cursor-pointer">
@@ -112,7 +113,7 @@
         </div>
 
         <!-- Actions -->
-        <div class="flex gap-4">
+        <div class="flex flex-col sm:flex-row gap-4">
             <button type="submit" form="importForm" class="flex-1 bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-6 rounded-lg">
                 {{ __('app.library_transfer.confirm_import') }}
             </button>

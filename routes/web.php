@@ -165,9 +165,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/import/upload', [ImportController::class, 'upload'])->name('import.upload')->middleware('throttle:expensive');
     Route::post('/import/execute', [ImportController::class, 'execute'])->name('import.execute')->middleware('throttle:expensive');
     Route::post('/import/cancel', [ImportController::class, 'cancel'])->name('import.cancel');
-    Route::get('/import/history', [ImportController::class, 'history'])->name('import.history');
     Route::get('/import/result/{importHistory}', [ImportController::class, 'result'])->name('import.result');
-    Route::delete('/import/{importHistory}', [ImportController::class, 'destroy'])->name('import.destroy');
 
     // Library export/import routes
     Route::get('/library/export', [LibraryTransferController::class, 'export'])->name('library.export')->middleware('throttle:expensive');

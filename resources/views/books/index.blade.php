@@ -8,6 +8,8 @@
     {{-- Main Content --}}
     <div class="{{ $familyReading->isNotEmpty() ? 'lg:flex-1 lg:min-w-0' : 'w-full' }}">
 
+    @include('partials.form-errors')
+
     <div class="flex flex-wrap justify-between items-center gap-3 mb-8">
         <h1 class="text-3xl font-bold text-gray-900">{{ __('app.books.title') }}</h1>
         <div class="flex items-center gap-3">
@@ -110,12 +112,16 @@
 
     <!-- Search and Bulk Actions -->
     <div class="mb-6 bg-white rounded-lg shadow p-4">
-        <form action="{{ route('books.index') }}" method="GET" class="flex flex-wrap sm:flex-nowrap gap-3 sm:gap-4">
+        <form action="{{ route('books.index') }}" method="GET" class="flex flex-wrap sm:flex-nowrap sm:items-end gap-3 sm:gap-4">
+            <div class="w-full sm:w-auto sm:flex-1 min-w-0">
+            <label for="book-search" class="block text-sm font-medium text-gray-700 mb-1">{{ __('app.books.search_for_books') }}</label>
             <input type="text"
+                   id="book-search"
                    name="search"
                    value="{{ request('search') }}"
                    placeholder="{{ __('app.books.search_placeholder') }}"
-                   class="w-full sm:w-auto sm:flex-1 min-w-0 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+            </div>
 
             @if(request('status'))
                 <input type="hidden" name="status" value="{{ request('status') }}">
@@ -769,7 +775,8 @@
             <h3 class="text-lg font-medium text-gray-900 mb-4">{{ __('app.books.add_tags_to_books') }}</h3>
             <div class="mt-2">
                 <label class="block text-sm font-medium text-gray-700 mb-2">{{ __('app.books.select_tags') }}</label>
-                <input type="text" id="tag-search" placeholder="{{ __('app.books.search_tags') }}" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 mb-2">
+                <label for="tag-search" class="block text-sm font-medium text-gray-700 mb-1">{{ __('app.books.search_tags') }}</label>
+                <input type="text" id="tag-search" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 mb-2">
                 <div id="tags-list" class="max-h-64 overflow-y-auto border border-gray-300 rounded-md p-2">
                     @foreach($userTags as $tag)
                         <label class="flex items-center p-2 hover:bg-gray-50 rounded cursor-pointer tag-option">

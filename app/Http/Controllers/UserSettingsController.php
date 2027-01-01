@@ -43,11 +43,11 @@ class UserSettingsController extends Controller
         if ($request->filled('password')) {
             // Verify current password
             if (!$request->filled('current_password')) {
-                return back()->withErrors(['current_password' => 'Current password is required to set a new password.']);
+                return back()->withErrors(['current_password' => __('app.messages.current_password_required')]);
             }
 
             if (!\Hash::check($request->current_password, auth()->user()->password)) {
-                return back()->withErrors(['current_password' => 'The current password is incorrect.']);
+                return back()->withErrors(['current_password' => __('app.messages.current_password_wrong')]);
             }
 
             // Update password
@@ -76,7 +76,7 @@ class UserSettingsController extends Controller
         }
 
         return redirect()->route('settings.edit')
-            ->with('success', 'Settings updated successfully!');
+            ->with('success', __('app.settings.settings_updated'));
     }
 
     /**

@@ -95,14 +95,14 @@ class AdminController extends Controller
         if ($user->id !== auth()->id()) {
             $newAdminStatus = $request->has('is_admin');
             if ($user->is_admin && !$newAdminStatus && User::where('is_admin', true)->where('id', '!=', $user->id)->count() === 0) {
-                return back()->withErrors(['error' => 'Cannot remove the last administrator.']);
+                return back()->withErrors(['error' => __('app.messages.last_admin')]);
             }
             $data['is_admin'] = $newAdminStatus;
         }
 
         $user->update($data);
 
-        return redirect()->route('admin.users.edit', $user)->with('success', 'User updated successfully.');
+        return redirect()->route('admin.users.edit', $user)->with('success', __('app.messages.user_updated'));
     }
 
     /**
@@ -111,16 +111,16 @@ class AdminController extends Controller
     public function toggleAdmin(User $user): RedirectResponse
     {
         if ($user->id === auth()->id()) {
-            return back()->withErrors(['error' => 'You cannot change your own admin status.']);
+            return back()->withErrors(['error' => __('app.messages.own_admin_status')]);
         }
 
         if ($user->is_admin && User::where('is_admin', true)->where('id', '!=', $user->id)->count() === 0) {
-            return back()->withErrors(['error' => 'Cannot remove the last administrator.']);
+            return back()->withErrors(['error' => __('app.messages.last_admin')]);
         }
 
         $user->update(['is_admin' => !$user->is_admin]);
 
-        return back()->with('success', 'User admin status updated successfully.');
+        return back()->with('success', __('app.messages.admin_changed'));
     }
 
     /**
@@ -140,12 +140,12 @@ class AdminController extends Controller
     public function deleteUser(User $user, AccountDeletionService $accounts): RedirectResponse
     {
         if ($user->id === auth()->id()) {
-            return back()->withErrors(['error' => 'You cannot delete your own account.']);
+            return back()->withErrors(['error' => __('app.messages.own_account')]);
         }
 
         $accounts->delete($user);
 
-        return back()->with('success', 'User deleted successfully.');
+        return back()->with('success', __('app.messages.user_deleted'));
     }
 
     /**

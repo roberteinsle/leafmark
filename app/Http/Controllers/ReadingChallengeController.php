@@ -72,7 +72,7 @@ class ReadingChallengeController extends Controller
         // Check if challenge already exists for this year
         $existingChallenge = $user->readingChallenges()->where('year', $validated['year'])->first();
         if ($existingChallenge) {
-            return back()->withErrors(['year' => 'A challenge for this year already exists.']);
+            return back()->withErrors(['year' => __('app.messages.goal_exists')]);
         }
 
         $user->readingChallenges()->create([
@@ -80,7 +80,7 @@ class ReadingChallengeController extends Controller
             'goal' => $validated['goal'],
         ]);
 
-        return back()->with('success', 'Challenge goal set!');
+        return back()->with('success', __('app.messages.goal_set'));
     }
 
     public function update(Request $request, ReadingChallenge $challenge): RedirectResponse
@@ -95,7 +95,7 @@ class ReadingChallengeController extends Controller
 
         $challenge->update($validated);
 
-        return back()->with('success', 'Challenge goal updated!');
+        return back()->with('success', __('app.messages.goal_updated'));
     }
 
     public function destroy(ReadingChallenge $challenge): RedirectResponse
@@ -106,6 +106,6 @@ class ReadingChallengeController extends Controller
 
         $challenge->delete();
 
-        return back()->with('success', 'Challenge deleted successfully!');
+        return back()->with('success', __('app.messages.goal_deleted'));
     }
 }

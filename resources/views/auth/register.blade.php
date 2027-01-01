@@ -30,8 +30,7 @@
                 <div>
                     <label for="email" class="block text-sm font-medium text-gray-700">{{ __('app.register.email') }}</label>
                     <input id="email" name="email" type="email" autocomplete="email" required
-                           class="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm @error('email') border-red-500 @enderror"
-                           placeholder="{{ __('app.register.email') }}" @isset($invitation) value="{{ $invitation->email }}" readonly @else value="{{ old('email') }}" @endisset>
+                           class="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm @error('email') border-red-500 @enderror" @isset($invitation) value="{{ $invitation->email }}" readonly @else value="{{ old('email') }}" @endisset>
                     @error('email')
                         <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                     @enderror
@@ -40,8 +39,7 @@
                 <div>
                     <label for="password" class="block text-sm font-medium text-gray-700">{{ __('app.register.password') }}</label>
                     <input id="password" name="password" type="password" required
-                           class="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm @error('password') border-red-500 @enderror"
-                           placeholder="{{ __('app.register.password') }}">
+                           class="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm @error('password') border-red-500 @enderror">
                     @error('password')
                         <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                     @enderror
@@ -50,8 +48,7 @@
                 <div>
                     <label for="password_confirmation" class="block text-sm font-medium text-gray-700">{{ __('app.register.password_confirmation') }}</label>
                     <input id="password_confirmation" name="password_confirmation" type="password" required
-                           class="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                           placeholder="{{ __('app.register.password_confirmation') }}">
+                           class="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
                 </div>
 
                 @php

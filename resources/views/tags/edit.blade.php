@@ -21,7 +21,7 @@
             @endif
         </div>
 
-        <form method="POST" action="{{ route('tags.update', $tag) }}" class="space-y-6">
+        <form method="POST" action="{{ route('tags.update', $tag) }}" data-warn-unsaved class="space-y-6">
             @csrf
             @method('PUT')
 

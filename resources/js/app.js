@@ -175,5 +175,54 @@ window.showInlineError = (id, message) => {
     text.classList.toggle('hidden', !message);
 };
 
+// Langsame Formulare (data-busy="Wird importiert …"): Knöpfe sperren und zeigen, was gerade läuft.
+// data-busy-scope sperrt auch die Knöpfe daneben, etwa "Abbrechen" während des Imports.
+let unlock = [];
+document.addEventListener('submit', (event) => {
+    const form = event.target;
+    if (event.defaultPrevented || !form.dataset.busy) return;
+    const button = event.submitter ?? [...form.elements].find((element) => element.type === 'submit');
+    const scope = form.closest('[data-busy-scope]') ?? form;
+    for (const other of scope.querySelectorAll('button[type="submit"]')) {
+        if (other.disabled) continue;
+        other.disabled = true;
+        other.classList.add('opacity-60', 'cursor-wait');
+        unlock.push(() => {
+            other.disabled = false;
+            other.classList.remove('opacity-60', 'cursor-wait');
+        });
+    }
+    if (!button) return;
+    const content = [...button.childNodes];
+    const spinner = document.createElement('span');
+    spinner.className = 'inline-block h-4 w-4 mr-2 align-[-2px] rounded-full border-2 border-current border-t-transparent animate-spin motion-reduce:animate-none';
+    const text = document.createElement('span');
+    text.setAttribute('role', 'status');
+    button.replaceChildren(spinner, text);
+    text.textContent = form.dataset.busy;
+    unlock.push(() => button.replaceChildren(...content));
+});
+// Zurück-Taste: Der Browser zeigt die Seite so, wie sie verlassen wurde, also mit gesperrten Knöpfen
+window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    unlock.forEach((undo) => undo());
+    unlock = [];
+});
+
+// Formulare mit data-warn-unsaved: Der Browser fragt nach, bevor Eingaben verloren gehen.
+let unsaved = null;
+const markUnsaved = (event) => {
+    const form = event.target.closest?.('form[data-warn-unsaved]');
+    if (form) unsaved = form;
+};
+document.addEventListener('input', markUnsaved);
+document.addEventListener('change', markUnsaved);
+document.addEventListener('submit', (event) => {
+    if (!event.defaultPrevented && event.target === unsaved) unsaved = null;
+});
+window.addEventListener('beforeunload', (event) => {
+    if (unsaved?.isConnected) event.preventDefault();
+});
+
 window.Alpine = Alpine;
 Alpine.start();

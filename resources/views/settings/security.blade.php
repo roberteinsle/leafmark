@@ -10,12 +10,6 @@
         <p class="mt-2 text-gray-600">{{ __('app.security.intro') }}</p>
     </div>
 
-    @if(session('success'))
-        <div class="bg-green-50 border border-green-200 rounded-lg p-4">
-            <p class="text-green-800">{{ session('success') }}</p>
-        </div>
-    @endif
-
     @if(session('status') === 'passkey-deleted')
         <div class="bg-green-50 border border-green-200 rounded-lg p-4">
             <p class="text-green-800">{{ __('app.passkeys.deleted') }}</p>
@@ -68,8 +62,9 @@
             <p class="text-sm text-gray-500">{{ __('app.passkeys.none') }}</p>
         @endif
 
-        <div x-show="supported" class="flex flex-col sm:flex-row gap-2">
-            <label for="passkey-name" class="sr-only">{{ __('app.passkeys.name_label') }}</label>
+        <div x-show="supported">
+            <label for="passkey-name" class="block text-sm font-medium text-gray-700 mb-1">{{ __('app.passkeys.name_label') }}</label>
+            <div class="flex flex-col sm:flex-row gap-2">
             <input id="passkey-name" type="text" x-model="name" maxlength="100"
                    placeholder="{{ __('app.passkeys.name_placeholder') }}"
                    class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
@@ -77,6 +72,7 @@
                     class="px-4 py-2 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 disabled:opacity-60 whitespace-nowrap">
                 {{ __('app.passkeys.add') }}
             </button>
+            </div>
         </div>
         <p x-show="!supported" x-cloak class="text-sm text-gray-500">{{ __('app.passkeys.unsupported') }}</p>
         <p x-show="error" x-text="error" x-cloak class="text-sm text-red-600" role="alert"></p>
@@ -119,18 +115,16 @@
             </div>
         @elseif($setupSecret)
             @include('settings.partials.two-factor-qr', ['qrCode' => $qrCode, 'secret' => $setupSecret])
-            <form method="POST" action="{{ route('settings.two-factor.confirm') }}" class="flex flex-col sm:flex-row gap-2 sm:items-start">
+            <form method="POST" action="{{ route('settings.two-factor.confirm') }}">
                 @csrf
-                <div class="flex-1">
-                    <label for="code" class="sr-only">{{ __('app.two_factor.code') }}</label>
+                <label for="code" class="block text-sm font-medium text-gray-700 mb-1">{{ __('app.two_factor.code') }}</label>
+                <div class="flex flex-col sm:flex-row gap-2">
                     <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="16" required
-                           placeholder="{{ __('app.two_factor.code') }}"
-                           class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
-                    @error('code')
-                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
+                           @error('code') aria-invalid="true" aria-describedby="code-error" @enderror
+                           class="w-full sm:flex-1 px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                    <button type="submit" class="px-4 py-2 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700">{{ __('app.two_factor.confirm') }}</button>
                 </div>
-                <button type="submit" class="px-4 py-2 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700">{{ __('app.two_factor.confirm') }}</button>
+                @include('partials.field-error', ['name' => 'code'])
             </form>
         @else
             <p class="text-sm text-gray-500">{{ __('app.two_factor.status_disabled') }}</p>

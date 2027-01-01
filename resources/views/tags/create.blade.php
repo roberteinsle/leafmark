@@ -16,7 +16,7 @@
     <div class="bg-white rounded-lg shadow-lg p-8">
         <h1 class="text-3xl font-bold text-gray-900 mb-8">{{ __('app.tags.create_new') }}</h1>
 
-        <form method="POST" action="{{ route('tags.store') }}" class="space-y-6">
+        <form method="POST" action="{{ route('tags.store') }}" data-warn-unsaved class="space-y-6">
             @csrf
 
             <div>
