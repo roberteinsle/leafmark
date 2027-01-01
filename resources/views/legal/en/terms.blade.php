@@ -1,6 +1,6 @@
 {{-- Translation of legal/de/terms.blade.php. Keep both in step with each other and with the code. --}}
 <h1>Terms of use</h1>
-<p>Last updated: December 2026. This is a translation; the <a href="{{ route('legal.terms', ['lang' => 'de']) }}" hreflang="de">German version</a> is authoritative.</p>
+<p>Last updated: January 2027. This is a translation; the <a href="{{ route('legal.terms', ['lang' => 'de']) }}" hreflang="de">German version</a> is authoritative.</p>
 
 <h2>1. Provider and scope</h2>
 <p>These terms apply to your Leafmark account on this website. The provider is:</p>
@@ -13,6 +13,9 @@
 
 <h2>3. Account and minimum age</h2>
 <ul>
+@if($invitationOnly)
+    <li>You only get an account with an invitation. There is no entitlement to one. The invitation link is meant for you personally, do not pass it on. Only invite people to your book club who agree to it.</li>
+@endif
     <li>You must be <strong>at least 13 years old</strong> to create an account. If you are under 18, you need the permission of your parents or legal guardians.</li>
     <li>If we learn that an account belongs to a child under 13, we delete it. Parents can write to the address above.</li>
     <li>Use an email address that belongs to you and keep your sign-in details secret.</li>

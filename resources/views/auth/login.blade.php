@@ -78,11 +78,14 @@
                 </button>
             </div>
 
+            @if(\App\Models\SystemSetting::isRegistrationEnabled())
             <div class="text-center">
-                <a href="{{ route('register') }}" class="font-medium text-indigo-600 hover:text-indigo-500">
-                    {{ __('app.login.no_account') }}
+                @php($invitationOnly = \App\Models\SystemSetting::isInvitationOnly())
+                <a href="{{ route($invitationOnly ? 'invitations.request' : 'register') }}" class="font-medium text-indigo-600 hover:text-indigo-500">
+                    {{ $invitationOnly ? __('app.invitation.no_account') : __('app.login.no_account') }}
                 </a>
             </div>
+            @endif
         </form>
     </div>
 </div>

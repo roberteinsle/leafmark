@@ -6,6 +6,7 @@
     $site = rtrim(config('app.url'), '/');
     $repoUrl = 'https://github.com/'.config('app.project_repository');
     $registrationOpen = \App\Models\SystemSetting::isRegistrationEnabled();
+    $invitationOnly = \App\Models\SystemSetting::isInvitationOnly();
 
     $locale = app()->getLocale();
     $languageNames = app(\App\Services\LanguageService::class)->getLanguageNames();
@@ -41,6 +42,9 @@
     $faq = __('app.landing.faq.items');
     if (! $registrationOpen || \App\Models\SystemSetting::getRegistrationMode() !== 'open') {
         unset($faq['server']);
+    }
+    if (! $invitationOnly) {
+        unset($faq['invitation']);
     }
     if (\App\Models\SystemSetting::usesCloudflareAnalytics() && \App\Models\SystemSetting::areLegalPagesPublished()) {
         $faq['price']['answer'] .= ' '.__('app.landing.faq.analytics');
@@ -170,7 +174,9 @@
         <h1>{{ __('app.landing.hero.title') }} <span>{{ __('app.landing.hero.title_accent') }}</span></h1>
         <p class="lead">{{ __('app.landing.hero.lead') }}</p>
         <div class="ctas">
-          @if($registrationOpen)
+          @if($invitationOnly)
+          <a class="btn btn-primary" href="{{ route('invitations.request') }}">{{ __('app.landing.ways.invite.button') }}</a>
+          @elseif($registrationOpen)
           <a class="btn btn-primary" href="{{ route('register') }}">{{ __('app.landing.hero.register') }}</a>
           @else
           <a class="btn btn-primary" href="{{ route('login') }}">{{ __('app.landing.hero.login') }}</a>
@@ -313,6 +319,35 @@
   </div>
 </section>
 
+@if($invitationOnly)
+<!-- Two ways: self-hosting or an invitation -->
+<section id="start">
+  <div class="wrap">
+    <p class="kicker">{{ __('app.landing.ways.kicker') }}</p>
+    <h2>{{ __('app.landing.ways.title') }}</h2>
+    <p class="intro">{{ __('app.landing.ways.intro') }}</p>
+    <div class="grid two">
+      <article class="card">
+        <h3>{{ __('app.landing.ways.host.title') }}</h3>
+        <p>{{ __('app.landing.ways.host.text') }}</p>
+        <div class="ctas">
+          <a class="btn btn-ghost" href="{{ $repoUrl }}/wiki/Installation-und-Betrieb">{{ __('app.landing.ways.host.guide') }}</a>
+          <a class="btn btn-ghost" href="{{ $repoUrl }}">{{ __('app.landing.ways.host.source') }}</a>
+        </div>
+        <a class="more" href="{{ config('app.server_guide_url') }}">{{ __('app.landing.install.server_guide') }} →</a>
+      </article>
+      <article class="card">
+        <h3>{{ __('app.landing.ways.invite.title') }}</h3>
+        <p>{{ __('app.landing.ways.invite.text') }}</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="{{ route('invitations.request') }}">{{ __('app.landing.ways.invite.button') }}</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+@endif
+
 <!-- Installation -->
 <section class="alt" id="install">
   <div class="wrap">
@@ -325,6 +360,7 @@
       @endforeach
     </ol>
     <p style="margin-top: 28px;"><a class="btn btn-primary" href="{{ $repoUrl }}/wiki/Installation-und-Betrieb">{{ __('app.landing.install.guide') }}</a></p>
+    <p><a href="{{ config('app.server_guide_url') }}">{{ __('app.landing.install.server_guide') }} →</a></p>
   </div>
 </section>
 

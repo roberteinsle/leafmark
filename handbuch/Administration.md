@@ -27,8 +27,28 @@ Unter **Nutzer** stehen alle Konten mit Zahl der Bücher und Registrierungsdatum
 |---|---|
 | Registrierung aktiviert | ausgeschaltet kann sich niemand neu registrieren |
 | Offen für alle | jeder kann sich registrieren |
+| Nur per Einladung | Besucher können eine Einladung anfragen, ein Admin entscheidet (siehe [Einladungen](#einladungen)); braucht SMTP |
 | Nur bestimmte Domains | nur Adressen aus der Liste, z. B. `example.com, example.org` |
 | Registrierungscode | nur mit dem eingestellten Code |
+
+### Einladungen
+
+Mit **Nur per Einladung** entsteht ohne Einladung kein Konto, auch nicht über Anmeldelink oder Passkey. Bestehende Konten bleiben.
+
+**Einschalten:** SMTP einrichten und mit einer Testmail prüfen, **Registrierung aktiviert** angehakt lassen, als Modus **Nur per Einladung** wählen und speichern. **Dein Name im Anfrageformular** erscheint in der Frage „Woher kennst du …?“. Ohne Namen fragt das Formular nach dem Betreiber. Der Name steht nur in der Datenbank.
+
+**Ablauf:**
+
+1. Unter `/invitation` fragt jemand eine Einladung an: Vorname, Nachname, E-Mail-Adresse, freiwillig eine Telefonnummer und ein kurzer Text. Start- und Anmeldeseite verlinken das Formular.
+2. Alle Admins mit bestätigter Adresse bekommen eine E-Mail. Sie enthält nur den Namen.
+3. Unter **Admin → Einladungsanfragen** wählst du **Einladung senden** oder **Ablehnen**. Bei einer Ablehnung geht keine E-Mail an die Person.
+4. Der Link geht an die angegebene Adresse, gilt **7 Tage** und **einmal**. Erst das Absenden des Formulars löst ihn ein. Die Adresse gilt danach als bestätigt. **Erneut senden** macht den alten Link ungültig, **Zurückziehen** auch.
+
+Abgelehnte Anfragen werden 30 Tage nach der Ablehnung gelöscht, ungenutzte Einladungen 30 Tage nach dem Ablauf. Das erledigt Leafmark einmal am Tag nach einem Seitenaufruf. Legt die Person ein Konto an, verschwindet die Anfrage sofort. Offene Anfragen bleiben, bis du entscheidest.
+
+Eine zweite Anfrage mit derselben Adresse ändert nichts, solange die erste offen, eingeladen oder abgelehnt ist. Das Formular antwortet immer gleich. Je IP-Adresse sind 10 Anfragen pro Stunde möglich, für die ganze Instanz 100 pro Tag, und jeder Admin bekommt höchstens 10 Benachrichtigungen pro Tag.
+
+Besitzer eines Buchclubs laden eigene Leute selbst ein, siehe [Lesen und Statistik](Lesen-und-Statistik.md#buchclub). Diese Einladungen erscheinen nicht in der Liste.
 
 ### Impressum, Datenschutzerklärung und Nutzungsbedingungen
 
@@ -57,7 +77,7 @@ Google Books, Big Book und E-Mail-Versand stehen nur in der Datenschutzerklärun
 
 ### E-Mail (SMTP)
 
-Nötig für Anmeldelinks per E-Mail und für die Bestätigung von E-Mail-Adressen. Ohne SMTP melden sich Nutzer mit Passkey oder Passwort + Zwei-Faktor an, und jede Adresse gilt ohne Prüfung als bestätigt.
+Nötig für Anmeldelinks per E-Mail, für die Bestätigung von E-Mail-Adressen und für Einladungen. Ohne SMTP melden sich Nutzer mit Passkey oder Passwort + Zwei-Faktor an, und jede Adresse gilt ohne Prüfung als bestätigt.
 
 Mit SMTP können neue Nutzer Leafmark erst benutzen, wenn sie ihre Adresse bestätigt haben (siehe [Anmeldung und Sicherheit](Anmeldung-und-Sicherheit.md#e-mail-adresse-bestätigen)). Bestehende Konten bleiben bestätigt. Funktioniert der Versand nicht, kommt niemand Neues hinein, deshalb nach jeder Änderung eine Testmail senden. Nie bestätigte Konten erkennst du unter **Nutzer** am gelben Warnzeichen und kannst sie dort löschen.
 

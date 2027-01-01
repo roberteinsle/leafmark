@@ -51,6 +51,7 @@ Unter **Buchclub** kannst du mit Freunden oder Familie einen Buchclub gründen o
 
 - Wer einen Buchclub gründet, ist sein Besitzer und bekommt einen 8-stelligen Beitrittscode.
 - Andere treten mit diesem Code bei. Jeder Nutzer kann in genau einem Buchclub sein.
+- Ist die Instanz auf **Nur per Einladung** gestellt, lädt der Besitzer Leute ohne Konto unter **Per E-Mail einladen** ein (höchstens 10 pro Tag). Mit dem Link legen sie ein Konto an und sind gleich im Buchclub. Wer schon ein Konto hat, bekommt über den Link den Beitrittscode. Offene Einladungen kann der Besitzer zurückziehen.
 - Der Besitzer kann einen neuen Code erzeugen (der alte wird ungültig) oder den Buchclub auflösen. Mitglieder können austreten, der Besitzer nicht.
 
 Die Bibliotheken bleiben getrennt: Mitglieder sehen voneinander nur Name, E-Mail-Adresse, Anzahl der Bücher und was gerade gelesen wird, aber keine ganzen Sammlungen.

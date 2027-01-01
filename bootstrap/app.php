@@ -18,6 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
         $middleware->web(append: [
             \App\Http\Middleware\SetUserLocale::class,
+            \App\Http\Middleware\DeleteOldInvitations::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

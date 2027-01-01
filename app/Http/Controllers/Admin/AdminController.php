@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Invitation;
 use App\Models\User;
 use App\Models\SystemSetting;
 use Illuminate\Http\Request;
@@ -25,7 +26,9 @@ class AdminController extends Controller
         $totalBooks = \App\Models\Book::count();
         $recentUsers = User::latest()->limit(10)->get();
 
-        return view('admin.index', compact('totalUsers', 'totalAdmins', 'totalBooks', 'recentUsers'));
+        $pendingInvitations = Invitation::requests()->where('status', Invitation::PENDING)->count();
+
+        return view('admin.index', compact('pendingInvitations', 'totalUsers', 'totalAdmins', 'totalBooks', 'recentUsers'));
     }
 
     /**
@@ -174,6 +177,7 @@ class AdminController extends Controller
             'googleKeyFromEnv',
             'hasBigBookKey'
         ) + [
+            'invitationContactName' => SystemSetting::getInvitationContactName(),
             'legal' => SystemSetting::getLegalDetails(),
             'legalPublished' => SystemSetting::areLegalPagesPublished(),
             'cloudflareAnalytics' => SystemSetting::usesCloudflareAnalytics(),
@@ -188,16 +192,23 @@ class AdminController extends Controller
         // Registration settings
         $validated = $request->validate([
             'registration_enabled' => 'nullable|boolean',
-            'registration_mode' => 'required|in:open,domain,code',
+            'registration_mode' => 'required|in:open,invitation,domain,code',
             'allowed_email_domains' => 'nullable|string|max:1000',
             'registration_code' => 'nullable|string|max:255',
+            'invitation_contact_name' => 'nullable|string|max:100',
         ]);
+
+        // Without mail nobody would ever receive an invitation
+        if ($validated['registration_mode'] === 'invitation' && ! SystemSetting::isSmtpEnabled()) {
+            return redirect()->route('admin.settings')->withErrors(['registration_mode' => __('app.invitation.needs_smtp')]);
+        }
 
         // Fehlt das Feld (Checkbox nicht angehakt), ist die Registrierung aus
         SystemSetting::set('registration_enabled', $request->boolean('registration_enabled') ? 'true' : 'false');
         SystemSetting::set('registration_mode', $validated['registration_mode']);
         SystemSetting::set('allowed_email_domains', $validated['allowed_email_domains'] ?? '');
         SystemSetting::set('registration_code', $validated['registration_code'] ?? '');
+        SystemSetting::set('invitation_contact_name', trim($validated['invitation_contact_name'] ?? ''));
 
         return redirect()->route('admin.settings')->with('success', __('app.admin.registration_saved'));
     }

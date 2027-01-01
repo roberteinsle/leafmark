@@ -56,6 +56,22 @@ class SystemSetting extends Model
     }
 
     /**
+     * Accounts only with an invitation: visitors can request one, an admin decides
+     */
+    public static function isInvitationOnly(): bool
+    {
+        return static::isRegistrationEnabled() && static::getRegistrationMode() === 'invitation';
+    }
+
+    /**
+     * Name for the question "How do you know …?" in the request form, empty when not set
+     */
+    public static function getInvitationContactName(): string
+    {
+        return (string) static::get('invitation_contact_name', '');
+    }
+
+    /**
      * Get allowed email domains
      */
     public static function getAllowedEmailDomains(): array

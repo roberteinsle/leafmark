@@ -51,6 +51,12 @@ class AppServiceProvider extends ServiceProvider
 
         RateLimiter::for('register', fn (Request $request) => Limit::perHour(10)->by($request->ip()));
 
+        // Anfragen nach einer Einladung, je IP und für die ganze Instanz
+        RateLimiter::for('invitation-request', fn (Request $request) => [
+            Limit::perHour(10)->by('ip:'.$request->ip()),
+            Limit::perDay(100)->by('instance'),
+        ]);
+
         // E-Mail-Bestätigung: eigenes Limit, damit sie nicht das der Anmeldung verbraucht.
         // Die Zahl der Mails je Konto begrenzt EmailVerificationService.
         RateLimiter::for('verify-email', fn (Request $request) => Limit::perMinute(20)->by($request->ip()));
