@@ -1,6 +1,6 @@
 {{-- Translation of legal/de/privacy.blade.php. Keep both in step with each other and with the code. --}}
 <h1>Privacy policy</h1>
-<p>Last updated: December 2026. This is a translation; the <a href="{{ route('legal.privacy', ['lang' => 'de']) }}" hreflang="de">German version</a> is authoritative.</p>
+<p>Last updated: January 2027. This is a translation; the <a href="{{ route('legal.privacy', ['lang' => 'de']) }}" hreflang="de">German version</a> is authoritative.</p>
 <p>Leafmark is a web app for managing your books and reading progress. This page explains which personal data it processes. @if($usesCloudflareAnalytics)There is no advertising and no tracking of individuals, only visitor statistics without cookies (section 2).@else There is no advertising, no analytics service and no tracking.@endif</p>
 
 <h2>1. Controller</h2>
@@ -10,7 +10,7 @@
 <p>The application and its database run here:</p>
 <p>@include('legal.partials.value', ['value' => $legal['legal_hosting']])</p>
 <p>With every request, the server processes data that is technically necessary: IP address, date and time, requested address, status code, amount of data transferred, previously visited page and browser details. The application also logs errors and individual actions such as deleting a book, in some cases with the internal number of your account. The logs serve the secure and stable operation of the application. They are not used to follow your behaviour and are continuously overwritten once they reach their maximum size.</p>
-<p>To prevent abuse, the application limits the number of sign-in and registration attempts. For this it briefly stores a counter derived from the IP address and, where applicable, the email address.</p>
+<p>To prevent abuse, the application limits the number of sign-in and registration attempts and of requests for an invitation. For this it briefly stores a counter derived from the IP address and, where applicable, the email address.</p>
 <p>The legal basis is Art. 6(1)(f) GDPR. The legitimate interest is the secure operation of the application.</p>
 
 @if($usesCloudflareAnalytics)
@@ -31,6 +31,14 @@
 </ul>
 <p>Name, email address and password are required to register. Without them you cannot create an account. The legal basis is Art. 6(1)(b) GDPR (user agreement).</p>
 <p>Leafmark is intended for people aged 13 and over. We do not ask for your age and do not store it. If we learn that an account belongs to a child under 13, we delete it.</p>
+
+@if($invitationOnly)
+<h3>Invitations</h3>
+<p>Accounts are only created by invitation here. When you request one, we store your first and last name, email address, language, the time, your text about how you know us, and your phone number if you choose to give it. Only administrators see the request. They are notified by email, and that message contains your name. We use the details only to decide on the request and to reach you if we have questions.</p>
+<p>When members invite you to their book club, they give us your email address. We use it only for this invitation. The email names the person inviting you and the book club. The person who invited you sees the address until the invitation expires or is accepted.</p>
+<p>The invitation link is valid for {{ \App\Models\Invitation::LIFETIME_DAYS }} days, and only its hash is stored. When you create an account, we delete the details of the request immediately. We delete declined requests {{ \App\Models\Invitation::RETENTION_DAYS }} days after the decision and unused invitations {{ \App\Models\Invitation::RETENTION_DAYS }} days after they expire. Open requests are stored until a decision is made. To withdraw your request, an email to the address above is enough.</p>
+<p>The legal basis for your request is Art. 6(1)(b) GDPR (steps at your request before a user agreement). For invitations to a book club it is Art. 6(1)(f) GDPR. The legitimate interest is that members can bring in friends and family.</p>
+@endif
 
 <h2>4. Your library</h2>
 <p>The application stores what you enter or import: books with status, reading progress and dates, ratings and reviews, purchase details, tags, series, covers, reading goals, display settings and a log of your imports with file names. Uploaded import files are deleted when the import is completed or cancelled. If an import fails or you close the page before it finishes, the file may be kept longer.</p>
@@ -63,7 +71,7 @@
 
 @if($usesMail)
 <h2>7. Emails</h2>
-<p>The application only sends emails to confirm your email address when you register or change it, and when you request a sign-in link. Our email provider then processes your email address and the content of the message.@if($legal['legal_mail_provider'] !== '') Provider:@endif</p>
+<p>The application only sends emails to confirm your email address when you register or change it, and when you request a sign-in link.@if($invitationOnly) Invitations are sent as well (section 3).@endif Our email provider then processes your email address and the content of the message.@if($legal['legal_mail_provider'] !== '') Provider:@endif</p>
 @if($legal['legal_mail_provider'] !== '')
 <p>@include('legal.partials.value', ['value' => $legal['legal_mail_provider']])</p>
 @endif

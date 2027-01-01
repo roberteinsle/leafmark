@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Family;
+use App\Models\Invitation;
+use App\Models\SystemSetting;
+use App\Services\InvitationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -16,7 +19,13 @@ class FamilyController extends Controller
         $user = Auth::user();
         $family = $user->family;
 
-        return view('family.index', compact('user', 'family'));
+        // Without free registration the owner brings in new people by email
+        $canInvite = $family?->isOwner($user) && SystemSetting::isInvitationOnly();
+        $invitations = $canInvite
+            ? Invitation::where('family_id', $family->id)->where('expires_at', '>', now())->latest()->get()
+            : collect();
+
+        return view('family.index', compact('user', 'family', 'canInvite', 'invitations'));
     }
 
     /**
@@ -176,5 +185,31 @@ class FamilyController extends Controller
         $family->update(['join_code' => Family::generateUniqueJoinCode()]);
 
         return redirect()->route('family.index')->with('success', __('app.family.code_regenerated'));
+    }
+
+    /**
+     * Invite somebody by email, with or without an account (owner only)
+     */
+    public function invite(Request $request, InvitationService $invitations)
+    {
+        $user = Auth::user();
+        $family = $user->family;
+        abort_unless($family?->isOwner($user) && SystemSetting::isInvitationOnly(), 403);
+
+        $validated = $request->validate(['email' => 'required|string|email|max:255']);
+
+        return $invitations->inviteToClub($user, $family, $validated['email'])
+            ? redirect()->route('family.index')->with('success', __('app.invitation.sent', ['email' => $validated['email']]))
+            : redirect()->route('family.index')->with('error', __('app.invitation.send_failed'));
+    }
+
+    public function withdrawInvitation(Invitation $invitation)
+    {
+        $user = Auth::user();
+        abort_unless($invitation->family_id && $invitation->family->isOwner($user), 404);
+
+        $invitation->delete();
+
+        return redirect()->route('family.index')->with('success', __('app.invitation.withdrawn'));
     }
 }

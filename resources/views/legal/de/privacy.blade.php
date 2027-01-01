@@ -1,6 +1,6 @@
 {{-- Describes what the code does. Change it together with the code (see CLAUDE.md), also in legal/en. --}}
 <h1>Datenschutzerklärung</h1>
-<p>Stand: Dezember 2026</p>
+<p>Stand: Januar 2027</p>
 <p>Leafmark ist eine Web-App, mit der du deine Bücher und deinen Lesefortschritt verwaltest. Hier steht, welche personenbezogenen Daten dabei verarbeitet werden. @if($usesCloudflareAnalytics)Es gibt keine Werbung und kein Tracking einzelner Personen, nur eine Besucherstatistik ohne Cookies (Abschnitt 2).@else Es gibt keine Werbung, keine Analyse-Dienste und kein Tracking.@endif</p>
 
 <h2>1. Verantwortlicher</h2>
@@ -10,7 +10,7 @@
 <p>Die Anwendung und ihre Datenbank laufen hier:</p>
 <p>@include('legal.partials.value', ['value' => $legal['legal_hosting']])</p>
 <p>Bei jedem Aufruf verarbeitet der Server technisch notwendige Daten: IP-Adresse, Datum und Uhrzeit, aufgerufene Adresse, Statuscode, übertragene Datenmenge, zuvor besuchte Seite und Angaben zum Browser. Die Anwendung protokolliert außerdem Fehler und einzelne Vorgänge wie das Löschen eines Buches, teilweise mit der internen Nummer deines Kontos. Die Protokolle dienen dem sicheren und störungsfreien Betrieb. Sie werden nicht ausgewertet, um dein Verhalten zu verfolgen, und fortlaufend überschrieben, sobald sie ihre maximale Größe erreichen.</p>
-<p>Zum Schutz vor Missbrauch begrenzt die Anwendung die Zahl der Anmelde- und Registrierungsversuche. Dafür speichert sie kurzzeitig einen Zähler, der aus IP-Adresse und gegebenenfalls E-Mail-Adresse gebildet wird.</p>
+<p>Zum Schutz vor Missbrauch begrenzt die Anwendung die Zahl der Anmelde- und Registrierungsversuche und der Anfragen nach einer Einladung. Dafür speichert sie kurzzeitig einen Zähler, der aus IP-Adresse und gegebenenfalls E-Mail-Adresse gebildet wird.</p>
 <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse ist der sichere Betrieb der Anwendung.</p>
 
 @if($usesCloudflareAnalytics)
@@ -31,6 +31,14 @@
 </ul>
 <p>Name, E-Mail-Adresse und Passwort sind für die Registrierung nötig. Ohne sie kannst du kein Konto anlegen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Nutzungsverhältnis).</p>
 <p>Leafmark ist für Personen ab 13 Jahren gedacht. Dein Alter fragen wir nicht ab und speichern es nicht. Erfahren wir, dass ein Konto einem Kind unter 13 gehört, löschen wir es.</p>
+
+@if($invitationOnly)
+<h3>Einladungen</h3>
+<p>Ein Konto entsteht hier nur mit einer Einladung. Fragst du eine an, speichern wir Vor- und Nachname, E-Mail-Adresse, Sprache, den Zeitpunkt, deinen Text dazu, woher du uns kennst, und deine Telefonnummer, wenn du sie freiwillig angibst. Nur Administratoren sehen die Anfrage. Sie werden per E-Mail benachrichtigt, diese Nachricht enthält deinen Namen. Wir nutzen die Angaben nur, um über die Anfrage zu entscheiden und dich bei Rückfragen zu erreichen.</p>
+<p>Laden dich Mitglieder in ihren Buchclub ein, geben sie uns deine E-Mail-Adresse. Wir nutzen sie nur für diese Einladung. Die E-Mail nennt den Namen der einladenden Person und des Buchclubs. Wer eingeladen hat, sieht die Adresse, bis die Einladung abläuft oder angenommen ist.</p>
+<p>Der Einladungslink gilt {{ \App\Models\Invitation::LIFETIME_DAYS }} Tage, gespeichert ist nur sein Hash-Wert. Legst du ein Konto an, löschen wir die Angaben aus der Anfrage sofort. Abgelehnte Anfragen löschen wir {{ \App\Models\Invitation::RETENTION_DAYS }} Tage nach der Ablehnung, ungenutzte Einladungen {{ \App\Models\Invitation::RETENTION_DAYS }} Tage nach ihrem Ablauf. Offene Anfragen bleiben bis zur Entscheidung gespeichert. Möchtest du deine Anfrage zurückziehen, genügt eine E-Mail an die oben genannte Adresse.</p>
+<p>Rechtsgrundlage für deine Anfrage ist Art. 6 Abs. 1 lit. b DSGVO (Schritte vor einem Nutzungsverhältnis auf deine Anfrage). Für Einladungen in einen Buchclub ist es Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse ist, dass Mitglieder Freunde und Familie dazuholen können.</p>
+@endif
 
 <h2>4. Deine Bibliothek</h2>
 <p>Die Anwendung speichert, was du einträgst oder importierst: Bücher mit Status, Lesefortschritt und Zeitpunkten, Bewertungen und Rezensionen, Kaufdaten, Tags, Reihen, Cover, Leseziele, Anzeige-Einstellungen und ein Protokoll deiner Importe mit Dateiname. Hochgeladene Importdateien werden nach dem Abschluss oder Abbruch des Imports gelöscht. Schlägt ein Import fehl oder schließt du vorher die Seite, kann die Datei länger gespeichert bleiben.</p>
@@ -63,7 +71,7 @@
 
 @if($usesMail)
 <h2>7. E-Mails</h2>
-<p>Die Anwendung verschickt E-Mails nur, um deine E-Mail-Adresse bei der Registrierung oder bei einer Änderung zu bestätigen, und wenn du einen Anmeldelink anforderst. Dabei verarbeitet unser E-Mail-Anbieter deine E-Mail-Adresse und den Inhalt der Nachricht.@if($legal['legal_mail_provider'] !== '') Anbieter:@endif</p>
+<p>Die Anwendung verschickt E-Mails nur, um deine E-Mail-Adresse bei der Registrierung oder bei einer Änderung zu bestätigen, und wenn du einen Anmeldelink anforderst.@if($invitationOnly) Dazu kommen Einladungen (Abschnitt 3).@endif Dabei verarbeitet unser E-Mail-Anbieter deine E-Mail-Adresse und den Inhalt der Nachricht.@if($legal['legal_mail_provider'] !== '') Anbieter:@endif</p>
 @if($legal['legal_mail_provider'] !== '')
 <p>@include('legal.partials.value', ['value' => $legal['legal_mail_provider']])</p>
 @endif

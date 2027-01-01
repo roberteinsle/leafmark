@@ -44,6 +44,7 @@ class LegalController extends Controller
             'language' => $language,
             'published' => $published,
             'legal' => SystemSetting::getLegalDetails(),
+            'invitationOnly' => SystemSetting::isInvitationOnly(),
             'usesMail' => SystemSetting::isSmtpEnabled(),
             'usesGoogleBooks' => SystemSetting::getSecret('google_books_api_key') || config('services.google_books.api_key'),
             'usesBigBook' => (bool) SystemSetting::getSecret('bigbook_api_key'),

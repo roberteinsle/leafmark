@@ -12,12 +12,16 @@
         </div>
         <form class="mt-8 space-y-6" method="POST" action="{{ route('register') }}">
             @csrf
+            @isset($invitation)
+                <input type="hidden" name="invitation" value="{{ $token }}">
+                <p class="text-center text-sm text-gray-600">{{ __('app.invitation.register_intro') }}</p>
+            @endisset
             <div class="rounded-md shadow-sm space-y-4">
                 <div>
                     <label for="name" class="block text-sm font-medium text-gray-700">{{ __('app.register.name') }}</label>
                     <input id="name" name="name" type="text" required
                            class="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm @error('name') border-red-500 @enderror"
-                           placeholder="{{ __('app.register.name_placeholder') }}" value="{{ old('name') }}">
+                           placeholder="{{ __('app.register.name_placeholder') }}" value="{{ old('name', isset($invitation) ? $invitation->fullName() : '') }}">
                     @error('name')
                         <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                     @enderror
@@ -27,7 +31,7 @@
                     <label for="email" class="block text-sm font-medium text-gray-700">{{ __('app.register.email') }}</label>
                     <input id="email" name="email" type="email" autocomplete="email" required
                            class="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm @error('email') border-red-500 @enderror"
-                           placeholder="{{ __('app.register.email') }}" value="{{ old('email') }}">
+                           placeholder="{{ __('app.register.email') }}" @isset($invitation) value="{{ $invitation->email }}" readonly @else value="{{ old('email') }}" @endisset>
                     @error('email')
                         <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                     @enderror
@@ -51,7 +55,7 @@
                 </div>
 
                 @php
-                    $registrationMode = \App\Models\SystemSetting::getRegistrationMode();
+                    $registrationMode = isset($invitation) ? 'invitation' : \App\Models\SystemSetting::getRegistrationMode();
                 @endphp
 
                 @if($registrationMode === 'code')

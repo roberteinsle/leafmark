@@ -5,6 +5,7 @@
     $repoUrl = 'https://github.com/'.config('app.project_repository');
     $text = fn (string $key) => trans("app.landing.$key", [], 'en');
     $openToAll = SystemSetting::isRegistrationEnabled() && SystemSetting::getRegistrationMode() === 'open';
+    $invitationOnly = SystemSetting::isInvitationOnly();
     $legal = SystemSetting::areLegalPagesPublished();
 
     $lines = ['# Leafmark', '', '> '.$text('schema.description'), '', $text('faq.items.what.answer'), '', '## Features', ''];
@@ -14,7 +15,7 @@
 
     array_push($lines, '', '## Questions and answers', '');
     foreach ($text('faq.items') as $key => $item) {
-        if ($key === 'what' || ($key === 'server' && ! $openToAll)) {
+        if ($key === 'what' || ($key === 'server' && ! $openToAll) || ($key === 'invitation' && ! $invitationOnly)) {
             continue;
         }
         array_push($lines, "### {$item['question']}", '', $item['answer'], '');
@@ -23,6 +24,9 @@
     array_push($lines, '## Links', '', "- [Website]($site/): project page and sign-in");
     if ($openToAll) {
         $lines[] = "- [Create a free account]($site/register)";
+    }
+    if ($invitationOnly) {
+        $lines[] = "- [Request an invitation]($site/invitation)";
     }
     array_push($lines,
         "- [Source code]($repoUrl): AGPL-3.0",

@@ -80,13 +80,15 @@ The terms state a minimum age of 13 (also shown at registration, no age is asked
 
 All logins set `last_login_at` through a `Login` event listener in `AppServiceProvider`. Settings → "Sign-in & security" (`SecuritySettingsController`, `/settings/security`) manages passkeys and 2FA.
 
-First registered user, or the user whose email matches `ADMIN_EMAIL`, becomes admin (`RegisterController`; with SMTP, `ADMIN_EMAIL` applies once the address is confirmed). Registration modes (open / domain / code) come from `SystemSetting`.
+First registered user, or the user whose email matches `ADMIN_EMAIL`, becomes admin (`RegisterController`; with SMTP, `ADMIN_EMAIL` applies once the address is confirmed). Registration modes (open / invitation / domain / code) come from `SystemSetting`.
+
+**Invitations** (`InvitationService`, `Invitation`, mode `invitation`, `SystemSetting::isInvitationOnly()`): visitors send a request at `/invitation`, admins decide under Admin → Invitation requests, the link (SHA-256 hash stored, 7 days, single use) goes to the requested address. `RegisterController::registerInvited()` uses it up and takes the address from the invitation, never from the form. Book club owners (`family_id` set) invite people by email the same way; those rows never appear in the admin list. Needs SMTP. The name in "How do you know …?" is a system setting, never in the repository. Because there is no scheduler, the `DeleteOldInvitations` middleware deletes old rows once a day after a page view; the periods are promised in the privacy policy.
 
 ### Rate limiting
 
-Named limiters live in `AppServiceProvider::configureRateLimiting()`: `login` (password, magic link, 2FA, confirm), `register`, `verify-email` (email confirmation; mails per account are limited in `EmailVerificationService`), `external-api` (30/min and 500/day per user, applied in `BookController::middleware()` to every action that calls external book APIs or Amazon), and `expensive` (imports and exports). New endpoints that are costly or call external services need one of these.
+Named limiters live in `AppServiceProvider::configureRateLimiting()`: `login` (password, magic link, 2FA, confirm), `register`, `verify-email` (email confirmation; mails per account are limited in `EmailVerificationService`), `external-api` (30/min and 500/day per user, applied in `BookController::middleware()` to every action that calls external book APIs or Amazon), `invitation-request` (public request form), and `expensive` (imports and exports). New endpoints that are costly or call external services need one of these.
 
-Daily limits that span several routes live in `DailyLimitService`: mails to users (per recipient and for the whole instance; call `allowMail()` before every new kind of mail) and cover uploads (volume per user). They must never block passkey or password sign-in.
+Daily limits that span several routes live in `DailyLimitService`: mails to users (per recipient and for the whole instance; call `allowMail()` before every new kind of mail, or `allowNotification()` when strangers can trigger it) and cover uploads (volume per user). They must never block passkey or password sign-in.
 
 ### Data model
 
@@ -109,7 +111,7 @@ Blade views per feature in `resources/views/`; layout `layouts/app.blade.php`. T
 
 ### Landing page
 
-`/` shows `landing.blade.php` when `PROJECT_REPOSITORY` (`<owner>/<repo>`) is set, otherwise the translated `welcome.blade.php`; signed-in users go to their books. The landing page is self-contained (own stylesheet and images in `public/landing/`, no Vite or JavaScript) and translated; the language menu links to `/?lang=xx`, which also serve as `hreflang` addresses. `/sitemap.xml`, `/robots.txt` and `/llms.txt` exist only in that mode (Cloudflare may prepend its own comments to `robots.txt`). `llms.blade.php` reuses the English `landing` texts. The texts must stay true for visitors who use this instance as well as for self-hosters; the FAQ entry about needing a server only appears while registration is open to everyone.
+`/` shows `landing.blade.php` when `PROJECT_REPOSITORY` (`<owner>/<repo>`) is set, otherwise the translated `welcome.blade.php`; signed-in users go to their books. The landing page is self-contained (own stylesheet and images in `public/landing/`, no Vite or JavaScript) and translated; the language menu links to `/?lang=xx`, which also serve as `hreflang` addresses. `/sitemap.xml`, `/robots.txt` and `/llms.txt` exist only in that mode (Cloudflare may prepend its own comments to `robots.txt`). `llms.blade.php` reuses the English `landing` texts. The texts must stay true for visitors who use this instance as well as for self-hosters; the FAQ entry about needing a server only appears while registration is open to everyone; in invitation mode its own entry and the section with the two ways (self-host or request an invitation) replace it.
 
 ### Internationalization
 

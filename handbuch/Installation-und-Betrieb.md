@@ -14,6 +14,8 @@ Ein Worker oder Scheduler ist nicht nötig: Leafmark stellt keine Jobs in eine W
 
 ## Einrichtung in Coolify
 
+Voraussetzung ist ein Server mit Coolify und eine Domain, deren DNS-Eintrag auf ihn zeigt.
+
 1. **GHCR-Zugriff für den Server** (einmalig): einen GitHub-Token (classic) nur mit `read:packages` anlegen und auf dem Server anmelden:
    ```bash
    echo '<TOKEN>' | docker login ghcr.io -u <github-account> --password-stdin
@@ -23,6 +25,8 @@ Ein Worker oder Scheduler ist nicht nötig: Leafmark stellt keine Jobs in eine W
 4. **Umgebungsvariablen** setzen (Tabelle unten).
 5. **Domain** am Service `app` mit internem Port **8080**.
 6. **Backups** an der Postgres-Resource aktivieren. Das Volume `app-storage` sichert das Server-Backup.
+7. **Deploy** klicken, die Domain öffnen und **sofort das erste Konto anlegen**: Es wird Admin.
+8. Unter **Admin → Systemeinstellungen** SMTP einrichten und festlegen, wer ein Konto bekommt: offen für alle, nur per Einladung oder niemand (siehe [Administration](Administration.md#registrierung)).
 
 ### Umgebungsvariablen
 

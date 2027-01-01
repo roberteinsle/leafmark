@@ -1,6 +1,6 @@
 {{-- Describes what the app offers and allows. Keep it in step with the code and with legal/en. --}}
 <h1>Nutzungsbedingungen</h1>
-<p>Stand: Dezember 2026</p>
+<p>Stand: Januar 2027</p>
 
 <h2>1. Anbieter und Geltung</h2>
 <p>Diese Bedingungen gelten für dein Konto bei Leafmark auf dieser Website. Anbieter ist:</p>
@@ -13,6 +13,9 @@
 
 <h2>3. Konto und Mindestalter</h2>
 <ul>
+@if($invitationOnly)
+    <li>Ein Konto bekommst du nur mit einer Einladung. Einen Anspruch darauf gibt es nicht. Der Einladungslink ist für dich persönlich bestimmt, gib ihn nicht weiter. Lade nur Personen in deinen Buchclub ein, die damit einverstanden sind.</li>
+@endif
     <li>Du musst <strong>mindestens 13 Jahre</strong> alt sein, um ein Konto anzulegen. Bist du noch nicht 18, brauchst du die Erlaubnis deiner Eltern oder Sorgeberechtigten.</li>
     <li>Erfahren wir, dass ein Konto einem Kind unter 13 gehört, löschen wir es. Eltern können sich dafür an die oben genannte Adresse wenden.</li>
     <li>Gib eine E-Mail-Adresse an, die dir gehört, und halte deine Zugangsdaten geheim.</li>

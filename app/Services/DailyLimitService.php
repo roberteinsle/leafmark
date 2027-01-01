@@ -14,6 +14,8 @@ class DailyLimitService
 {
     public const MAILS_PER_RECIPIENT = 10;
 
+    public const NOTIFICATIONS_PER_RECIPIENT = 10;
+
     public const MAILS_TOTAL = 500;
 
     public const UPLOAD_MEGABYTES_PER_USER = 2048;
@@ -21,15 +23,27 @@ class DailyLimitService
     private const DAY = 86400;
 
     /**
-     * Zählt eine Mail an diese Adresse. Gilt für Anmelde- und Bestätigungslinks zusammen.
+     * Zählt eine Mail an diese Adresse. Gilt für Anmelde-, Bestätigungs- und Einladungslinks zusammen.
      *
      * @return bool false, wenn heute keine Mail mehr verschickt werden darf
      */
     public function allowMail(string $email): bool
     {
-        $recipientKey = 'mail-day:'.hash('sha256', Str::lower($email));
+        return $this->count('mail-day:'.hash('sha256', Str::lower($email)), self::MAILS_PER_RECIPIENT);
+    }
 
-        if (RateLimiter::tooManyAttempts($recipientKey, self::MAILS_PER_RECIPIENT)) {
+    /**
+     * Zählt eine Benachrichtigung, die Fremde auslösen können. Eigener Zähler je Empfänger,
+     * damit sie ihm nicht die Anmeldelinks wegnehmen.
+     */
+    public function allowNotification(string $email): bool
+    {
+        return $this->count('notification-day:'.hash('sha256', Str::lower($email)), self::NOTIFICATIONS_PER_RECIPIENT);
+    }
+
+    private function count(string $recipientKey, int $limit): bool
+    {
+        if (RateLimiter::tooManyAttempts($recipientKey, $limit)) {
             return false;
         }
 

@@ -6,6 +6,10 @@ Leafmark bietet drei Wege zur Anmeldung, in dieser Reihenfolge:
 2. **E-Mail-Link**: ein Anmeldelink per Mail, nur wenn die Instanz E-Mails versenden kann
 3. **Passwort**, immer zusammen mit einem Zwei-Faktor-Code
 
+## Konto mit Einladung
+
+Ist die Instanz auf **Nur per Einladung** gestellt, legst du ein Konto über den Link aus der Einladungsmail an (siehe [Administration](Administration.md#einladungen)). Name und Passwort wählst du selbst, die E-Mail-Adresse steht fest und gilt als bestätigt. Der Link ist 7 Tage gültig und funktioniert einmal.
+
 ## E-Mail-Adresse bestätigen
 
 Kann die Instanz E-Mails versenden, muss jeder neue Nutzer seine Adresse bestätigen, bevor er Leafmark benutzen kann:
@@ -61,6 +65,6 @@ Wer sich mit Passwort anmeldet, braucht immer einen zweiten Faktor: einen 6-stel
 ## Schutzmaßnahmen
 
 - Anmeldeversuche (Passwort, E-Mail-Link, 2FA-Code, Passwortbestätigung) sind auf 5 pro Minute je Adresse und IP und 20 pro Stunde je IP begrenzt.
-- Anmelde- und Bestätigungslinks: höchstens 10 Mails pro Tag an dieselbe Adresse und 500 pro Tag für die ganze Instanz. Danach geht die Anmeldung mit Passkey oder Passwort weiter.
+- Anmelde-, Bestätigungs- und Einladungslinks: höchstens 10 Mails pro Tag an dieselbe Adresse und 500 pro Tag für die ganze Instanz. Danach geht die Anmeldung mit Passkey oder Passwort weiter.
 - 2FA-Schlüssel und Wiederherstellungscodes, das SMTP-Passwort und die API-Schlüssel werden verschlüsselt gespeichert.
 - Passwort ändern: **Einstellungen → Sicherheit**, mit dem aktuellen Passwort.

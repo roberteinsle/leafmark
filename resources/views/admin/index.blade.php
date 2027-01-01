@@ -60,6 +60,11 @@
             <p class="text-gray-600">{{ __('app.admin.user_management') }}</p>
         </a>
 
+        <a href="{{ route('admin.invitations') }}" class="block bg-white rounded-lg shadow p-6 hover:shadow-lg transition">
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">{{ __('app.invitation.admin_title') }}</h3>
+            <p class="text-gray-600">{{ trans_choice('app.invitation.admin_pending', $pendingInvitations) }}</p>
+        </a>
+
         <a href="{{ route('admin.settings') }}" class="block bg-white rounded-lg shadow p-6 hover:shadow-lg transition">
             <h3 class="text-lg font-semibold text-gray-900 mb-2">{{ __('app.admin.system_settings') }}</h3>
             <p class="text-gray-600">{{ __('app.admin.registration_settings') }}</p>

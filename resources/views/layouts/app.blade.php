@@ -100,7 +100,11 @@
                     @else
                     <div class="space-x-4">
                         <a href="{{ route('login') }}" class="text-sm text-gray-700 hover:text-gray-900">{{ __('app.nav.login') }}</a>
+                        @if(\App\Models\SystemSetting::isInvitationOnly())
+                        <a href="{{ route('invitations.request') }}" class="text-sm text-gray-700 hover:text-gray-900">{{ __('app.invitation.request') }}</a>
+                        @elseif(\App\Models\SystemSetting::isRegistrationEnabled())
                         <a href="{{ route('register') }}" class="text-sm text-gray-700 hover:text-gray-900">{{ __('app.nav.register') }}</a>
+                        @endif
                     </div>
                     @endauth
                 </div>

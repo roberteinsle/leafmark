@@ -70,6 +70,9 @@
                     <option value="open" {{ $registrationMode === 'open' ? 'selected' : '' }}>
                         {{ __('app.admin.mode_open') }}
                     </option>
+                    <option value="invitation" {{ $registrationMode === 'invitation' ? 'selected' : '' }}>
+                        {{ __('app.admin.mode_invitation') }}
+                    </option>
                     <option value="domain" {{ $registrationMode === 'domain' ? 'selected' : '' }}>
                         {{ __('app.admin.mode_domain') }}
                     </option>
@@ -77,6 +80,15 @@
                         {{ __('app.admin.mode_code') }}
                     </option>
                 </select>
+                <p class="mt-1 text-sm text-gray-500">{{ __('app.invitation.mode_help') }}</p>
+            </div>
+
+            <!-- Name in the invitation request form -->
+            <div class="mb-6">
+                <label for="invitation_contact_name" class="block text-sm font-medium text-gray-700 mb-2">{{ __('app.invitation.contact_name') }}</label>
+                <input id="invitation_contact_name" type="text" name="invitation_contact_name" value="{{ $invitationContactName }}" maxlength="100"
+                       class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                <p class="mt-1 text-sm text-gray-500">{{ __('app.invitation.contact_name_help') }}</p>
             </div>
 
             <!-- Allowed Email Domains -->

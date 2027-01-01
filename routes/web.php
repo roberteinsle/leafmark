@@ -12,11 +12,13 @@ use App\Http\Controllers\TagController;
 use App\Http\Controllers\UserSettingsController;
 use App\Http\Controllers\FamilyController;
 use App\Http\Controllers\ImportController;
+use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\StatsController;
 use App\Http\Controllers\LegalController;
 use App\Http\Controllers\LibraryTransferController;
 use App\Http\Controllers\MissingCoverController;
 use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\InvitationController as AdminInvitationController;
 use App\Models\Book;
 use Illuminate\Support\Facades\Route;
 
@@ -59,6 +61,10 @@ Route::middleware('guest')->group(function () {
     Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');
     Route::post('/register', [RegisterController::class, 'register'])->name('register.submit')->middleware('throttle:register');
 
+    // Request an invitation (registration mode "invitation")
+    Route::get('/invitation', [InvitationController::class, 'create'])->name('invitations.request');
+    Route::post('/invitation', [InvitationController::class, 'store'])->name('invitations.request.submit')->middleware('throttle:invitation-request');
+
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [LoginController::class, 'login'])->name('login.submit')->middleware('throttle:login');
 
@@ -74,6 +80,9 @@ Route::middleware('guest')->group(function () {
     Route::get('/two-factor-setup', [TwoFactorLoginController::class, 'showSetup'])->name('two-factor.setup');
     Route::post('/two-factor-setup', [TwoFactorLoginController::class, 'setup'])->name('two-factor.setup.submit')->middleware('throttle:login');
 });
+
+// Link from an invitation mail, also for members who are signed in
+Route::get('/invitation/{token}', [InvitationController::class, 'accept'])->name('invitations.accept')->middleware('throttle:verify-email');
 
 Route::post('/logout', [LoginController::class, 'logout'])
     ->middleware('auth')
@@ -184,6 +193,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/family/leave', [FamilyController::class, 'leave'])->name('family.leave');
     Route::delete('/family', [FamilyController::class, 'destroy'])->name('family.destroy');
     Route::post('/family/regenerate-code', [FamilyController::class, 'regenerateCode'])->name('family.regenerate-code');
+    Route::post('/family/invitations', [FamilyController::class, 'invite'])->name('family.invitations.store');
+    Route::delete('/family/invitations/{invitation}', [FamilyController::class, 'withdrawInvitation'])->name('family.invitations.destroy');
 });
 
 // Admin routes
@@ -195,6 +206,10 @@ Route::middleware(['auth', 'verified', 'admin'])->prefix('admin')->name('admin.'
     Route::patch('/users/{user}/toggle-admin', [AdminController::class, 'toggleAdmin'])->name('users.toggle-admin');
     Route::patch('/users/{user}/reset-two-factor', [AdminController::class, 'resetTwoFactor'])->name('users.reset-two-factor');
     Route::delete('/users/{user}', [AdminController::class, 'deleteUser'])->name('users.delete');
+
+    Route::get('/invitations', [AdminInvitationController::class, 'index'])->name('invitations');
+    Route::post('/invitations/{invitation}/invite', [AdminInvitationController::class, 'invite'])->name('invitations.invite');
+    Route::post('/invitations/{invitation}/reject', [AdminInvitationController::class, 'reject'])->name('invitations.reject');
 
     Route::get('/settings', [AdminController::class, 'settings'])->name('settings');
     Route::patch('/settings', [AdminController::class, 'updateSettings'])->name('settings.update');
