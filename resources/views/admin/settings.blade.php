@@ -185,7 +185,7 @@
                 <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-lg">{{ __('app.admin.save_settings') }}</button>
             </div>
         </form>
-        <form id="mail-test-form" method="POST" action="{{ route('admin.settings.mail.test') }}">@csrf</form>
+        <form id="mail-test-form" method="POST" action="{{ route('admin.settings.mail.test') }}" data-busy="{{ __('app.progress.sending') }}">@csrf</form>
     </div>
 
     <!-- Impressum und Datenschutzerklärung -->
@@ -287,7 +287,7 @@
                 <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-lg">{{ __('app.admin.save_settings') }}</button>
             </div>
         </form>
-        <form id="google-test-form" method="POST" action="{{ route('admin.settings.api-keys.test-google') }}">@csrf</form>
+        <form id="google-test-form" method="POST" action="{{ route('admin.settings.api-keys.test-google') }}" data-busy="{{ __('app.progress.checking') }}">@csrf</form>
     </div>
 </div>
 @endsection

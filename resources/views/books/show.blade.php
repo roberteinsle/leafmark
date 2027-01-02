@@ -26,7 +26,7 @@
                             <img src="{{ $cover->url }}"
                                  alt="{{ $book->title }}"
                                  data-cover-index="{{ $index }}"
-                                 class="cover-slide absolute inset-0 w-full h-96 object-cover {{ $index === 0 ? '' : 'hidden' }}">
+                                 class="cover-slide absolute inset-0 w-full h-96 object-cover bg-gray-200 {{ $index === 0 ? '' : 'hidden' }}">
                             @endforeach
                         </div>
 
@@ -41,7 +41,7 @@
                         @endif
                     </div>
                 @elseif($book->cover_image)
-                    <img src="{{ $book->cover_image }}" alt="{{ $book->title }}" class="w-full h-96 object-cover">
+                    <img src="{{ $book->cover_image }}" alt="{{ $book->title }}" class="w-full h-96 object-cover bg-gray-200">
                 @else
                 <div class="w-full h-96 bg-gray-200 flex items-center justify-center">
                     <svg class="h-32 w-32 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">

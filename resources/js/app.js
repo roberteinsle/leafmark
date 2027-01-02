@@ -183,8 +183,9 @@ document.addEventListener('submit', (event) => {
     if (event.defaultPrevented || !form.dataset.busy) return;
     const button = event.submitter ?? [...form.elements].find((element) => element.type === 'submit');
     const scope = form.closest('[data-busy-scope]') ?? form;
-    for (const other of scope.querySelectorAll('button[type="submit"]')) {
-        if (other.disabled) continue;
+    // button kann per form="…" auch außerhalb des Formulars stehen
+    for (const other of [...scope.querySelectorAll('button[type="submit"]'), button]) {
+        if (!other || other.disabled) continue;
         other.disabled = true;
         other.classList.add('opacity-60', 'cursor-wait');
         unlock.push(() => {

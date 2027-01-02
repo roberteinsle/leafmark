@@ -66,7 +66,7 @@
                     <div class="bg-gray-50 rounded-lg p-6 mb-6">
                         <h3 class="text-sm font-medium text-gray-900">{{ __('app.invitation.club_title') }}</h3>
                         <p class="mt-1 text-sm text-gray-600">{{ __('app.invitation.club_intro') }}</p>
-                        <form method="POST" action="{{ route('family.invitations.store') }}" class="mt-4">
+                        <form method="POST" action="{{ route('family.invitations.store') }}" data-busy="{{ __('app.progress.sending') }}" class="mt-4">
                             @csrf
                             <label for="invite-email" class="block text-sm font-medium text-gray-700 mb-1">{{ __('app.register.email') }}</label>
                             <div class="flex flex-col sm:flex-row gap-2">

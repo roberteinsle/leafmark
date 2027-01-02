@@ -142,7 +142,7 @@
                 <div class="bg-white rounded-lg hover:shadow-lg transition">
                     <a href="{{ route('books.show', $book) }}" class="block">
                         @if($book->cover_image)
-                            <img src="{{ $book->cover_image }}" alt="{{ $book->title }}" class="w-full aspect-[2/3] object-cover rounded-t-lg">
+                            <img src="{{ $book->cover_image }}" alt="{{ $book->title }}" loading="lazy" class="w-full aspect-[2/3] object-cover bg-gray-200 rounded-t-lg">
                         @else
                             <div class="w-full aspect-[2/3] bg-gray-200 rounded-t-lg flex items-center justify-center">
                                 <svg class="h-16 w-16 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">

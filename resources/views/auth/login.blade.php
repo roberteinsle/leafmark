@@ -40,7 +40,7 @@
             </div>
         </div>
 
-        <form class="space-y-6" method="POST" action="{{ route('login.submit') }}">
+        <form class="space-y-6" method="POST" action="{{ route('login.submit') }}" data-busy="{{ __('app.progress.checking') }}">
             @csrf
             <div class="space-y-4">
                 <div>

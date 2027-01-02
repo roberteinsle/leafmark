@@ -438,7 +438,7 @@
                                     <td class="px-3 py-4 whitespace-nowrap">
                                         <a href="{{ route('books.show', $book) }}">
                                             @if($book->thumbnail_image)
-                                            <img src="{{ $book->thumbnail_image }}" alt="{{ $book->title }}" class="h-16 w-12 object-cover rounded">
+                                            <img src="{{ $book->thumbnail_image }}" alt="{{ $book->title }}" loading="lazy" class="h-16 w-12 object-cover bg-gray-200 rounded">
                                             @else
                                             <div class="h-16 w-12 bg-gray-200 rounded flex items-center justify-center">
                                                 <svg class="h-6 w-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -651,7 +651,7 @@
 
             <a href="{{ route('books.show', $book) }}" class="block">
                 @if($book->thumbnail_image)
-                <img src="{{ $book->thumbnail_image }}" alt="{{ $book->title }}" class="w-full h-56 object-cover rounded-t-lg">
+                <img src="{{ $book->thumbnail_image }}" alt="{{ $book->title }}" loading="lazy" class="w-full h-56 object-cover bg-gray-200 rounded-t-lg">
                 @else
                 <div class="w-full h-56 bg-gray-200 rounded-t-lg flex items-center justify-center">
                     <svg class="h-20 w-20 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">

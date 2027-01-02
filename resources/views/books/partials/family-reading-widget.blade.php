@@ -12,7 +12,7 @@
             {{-- Book Cover --}}
             <div class="flex-shrink-0 w-12">
                 @if($book->cover_image)
-                    <img src="{{ $book->cover_image }}" alt="{{ $book->title }}" class="w-12 h-16 object-cover rounded shadow-sm">
+                    <img src="{{ $book->cover_image }}" alt="{{ $book->title }}" class="w-12 h-16 object-cover bg-gray-200 rounded shadow-sm">
                 @else
                     <div class="w-12 h-16 bg-gray-200 rounded flex items-center justify-center shadow-sm">
                         <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">

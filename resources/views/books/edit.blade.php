@@ -20,13 +20,13 @@
         @if($book->title)
         <div class="mb-8 border-l-4 border-blue-500 bg-blue-50 p-4" x-data="{
             open: false,
-            loading: false,
+            loading: null, // Quelle, die gerade abgefragt wird
             error: null,
             data: null,
             selected: [],
             applying: false,
             async fetchData(source) {
-                this.loading = true;
+                this.loading = source;
                 this.error = null;
                 try {
                     const response = await fetch('{{ route('books.fetch-api-data', $book) }}?source=' + source, {
@@ -49,7 +49,7 @@
                 } catch (e) {
                     this.error = @js(__('app.books.api_request_failed'));
                 } finally {
-                    this.loading = false;
+                    this.loading = null;
                 }
             },
             async applyChanges() {
@@ -108,14 +108,16 @@
                 document.body.appendChild(form);
                 form.submit();
             }
-        }">
+        }" @pageshow.window="if ($event.persisted) applying = false">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
                 <h3 class="font-semibold text-blue-900">{{ __('app.books.refresh_from_api') }}</h3>
                 <div class="flex flex-wrap gap-2">
-                    <button type="button" @click="fetchData('google')" :disabled="loading" class="text-sm bg-blue-600 hover:bg-blue-700 text-white px-3 py-3 sm:py-1 rounded disabled:opacity-50">Google Books</button>
-                    <button type="button" @click="fetchData('bigbook')" :disabled="loading" class="text-sm bg-blue-600 hover:bg-blue-700 text-white px-3 py-3 sm:py-1 rounded disabled:opacity-50">Big Book</button>
-                    <button type="button" @click="fetchData('openlibrary')" :disabled="loading" class="text-sm bg-blue-600 hover:bg-blue-700 text-white px-3 py-3 sm:py-1 rounded disabled:opacity-50">Open Library</button>
-                    <button type="button" @click="fetchData('dnb')" :disabled="loading" class="text-sm bg-blue-600 hover:bg-blue-700 text-white px-3 py-3 sm:py-1 rounded disabled:opacity-50">DNB</button>
+                    @foreach(['google' => 'Google Books', 'bigbook' => 'Big Book', 'openlibrary' => 'Open Library', 'dnb' => 'DNB'] as $source => $name)
+                    <button type="button" @click="fetchData('{{ $source }}')" :disabled="loading !== null" class="text-sm bg-blue-600 hover:bg-blue-700 text-white px-3 py-3 sm:py-1 rounded disabled:opacity-50">
+                        <span x-show="loading === '{{ $source }}'" x-cloak class="inline-block h-3 w-3 mr-1 rounded-full border-2 border-current border-t-transparent animate-spin motion-reduce:animate-none"></span>
+                        <span role="status" x-text="loading === '{{ $source }}' ? @js(__('app.progress.fetching')) : '{{ $name }}'">{{ $name }}</span>
+                    </button>
+                    @endforeach
                 </div>
             </div>
             <div role="alert">
@@ -158,7 +160,8 @@
                         </label>
                     </div>
                 </template>
-                <button type="button" @click="applyChanges()" :disabled="selected.length === 0 || applying" class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded disabled:opacity-50">{{ __('app.books.apply_changes') }}</button>
+                <button type="button" @click="applyChanges()" :disabled="selected.length === 0 || applying" class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded disabled:opacity-50"
+                        x-text="applying ? @js(__('app.progress.saving')) : @js(__('app.books.apply_changes'))">{{ __('app.books.apply_changes') }}</button>
             </div>
         </div>
         @endif
@@ -171,7 +174,7 @@
         </form>
         @endif
 
-        <form method="POST" action="{{ route('books.update', $book) }}" enctype="multipart/form-data" class="space-y-8" data-warn-unsaved>
+        <form method="POST" action="{{ route('books.update', $book) }}" data-busy="{{ __('app.progress.saving') }}" enctype="multipart/form-data" class="space-y-8" data-warn-unsaved>
             @csrf
             @method('PUT')
 

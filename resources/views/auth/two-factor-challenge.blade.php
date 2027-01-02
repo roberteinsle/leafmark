@@ -11,7 +11,7 @@
             <p class="mt-2 text-center text-sm text-gray-600" x-show="recovery" x-cloak>{{ __('app.two_factor.recovery_intro') }}</p>
         </div>
 
-        <form class="space-y-4" method="POST" action="{{ route('two-factor.challenge.submit') }}">
+        <form class="space-y-4" method="POST" action="{{ route('two-factor.challenge.submit') }}" data-busy="{{ __('app.progress.checking') }}">
             @csrf
             <div x-show="!recovery">
                 <label for="code" class="block text-sm font-medium text-gray-700">{{ __('app.two_factor.code') }}</label>

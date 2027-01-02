@@ -115,7 +115,7 @@
                         @if($result['thumbnail'])
                             <img src="{{ $result['thumbnail'] }}"
                                  alt="{{ $result['title'] }}"
-                                 class="w-16 h-24 sm:w-24 sm:h-32 flex-shrink-0 object-cover rounded">
+                                 loading="lazy" class="w-16 h-24 sm:w-24 sm:h-32 flex-shrink-0 object-cover bg-gray-200 rounded">
                         @else
                             <div class="w-16 h-24 sm:w-24 sm:h-32 flex-shrink-0 bg-gray-200 rounded flex items-center justify-center">
                                 <span class="text-gray-400 text-4xl">📚</span>
@@ -214,7 +214,7 @@
             <div class="bg-white rounded-lg shadow-sm p-6">
                 <h2 class="text-xl font-semibold text-gray-900 mb-6">{{ __('app.books.add_book_manually') }}</h2>
 
-                <form action="{{ route('books.store') }}" method="POST" class="space-y-6" data-warn-unsaved>
+                <form action="{{ route('books.store') }}" data-busy="{{ __('app.progress.saving') }}" method="POST" class="space-y-6" data-warn-unsaved>
                     @csrf
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
