@@ -34,7 +34,7 @@
             @endif
             <div class="mt-4 flex flex-wrap gap-3">
                 @unless($hasAccount)
-                    <form method="POST" action="{{ route('admin.invitations.invite', $invitation) }}">
+                    <form method="POST" action="{{ route('admin.invitations.invite', $invitation) }}" data-busy="{{ __('app.progress.sending') }}">
                         @csrf
                         <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700">{{ in_array($state, ['invited', 'expired']) ? __('app.invitation.send_again') : __('app.invitation.send') }}</button>
                     </form>

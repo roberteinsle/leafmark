@@ -20,7 +20,7 @@
             <h1 class="text-center text-3xl font-extrabold text-gray-900">{{ __('app.invitation.request') }}</h1>
             <p class="mt-4 text-center text-gray-600">{{ __('app.invitation.intro') }}</p>
 
-            <form class="mt-8 space-y-4" method="POST" action="{{ route('invitations.request.submit') }}">
+            <form class="mt-8 space-y-4" method="POST" action="{{ route('invitations.request.submit') }}" data-busy="{{ __('app.progress.sending') }}">
                 @csrf
                 {{-- Invisible for people, bots fill it in --}}
                 <div class="hidden" aria-hidden="true">

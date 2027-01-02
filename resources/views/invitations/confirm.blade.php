@@ -12,7 +12,7 @@
             <p class="break-words font-semibold text-gray-900">{{ $invitation->fullName() }}</p>
             <p class="mt-1 whitespace-pre-line break-words text-gray-700">{{ $invitation->message }}</p>
         </div>
-        <form method="POST" action="{{ route('invitations.confirm.submit', $token) }}">
+        <form method="POST" action="{{ route('invitations.confirm.submit', $token) }}" data-busy="{{ __('app.progress.sending') }}">
             @csrf
             <button type="submit" class="w-full rounded-md bg-indigo-600 px-4 py-3 text-sm font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">{{ __('app.invitation.confirm_button') }}</button>
         </form>

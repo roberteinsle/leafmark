@@ -72,7 +72,7 @@
 
             <a href="{{ route('books.show', $book) }}">
                 @if($book->thumbnail_image)
-                <img src="{{ $book->thumbnail_image }}" alt="{{ $book->title }}" class="w-full h-64 object-cover">
+                <img src="{{ $book->thumbnail_image }}" alt="{{ $book->title }}" loading="lazy" class="w-full h-64 object-cover bg-gray-200">
                 @else
                 <div class="w-full h-64 bg-gray-200 flex items-center justify-center">
                     <svg class="h-20 w-20 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">

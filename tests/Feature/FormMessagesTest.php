@@ -140,6 +140,19 @@ class FormMessagesTest extends TestCase
             ->assertSee('data-busy="Importing …"', false)->assertSee('Step 2 of 2');
     }
 
+    public function test_sign_in_mail_and_save_buttons_show_what_happens(): void
+    {
+        $this->get(route('login'))->assertSee('data-busy="Checking …"', false);
+
+        $user = $this->actingAsUser();
+        $book = Book::factory()->for($user)->create();
+
+        $this->get(route('books.edit', $book))->assertSee('data-busy="Saving …"', false)->assertSee('Fetching …');
+        Http::fake(['*' => Http::response([], 200)]);
+        $this->get(route('books.create', ['q' => 'xyz', 'provider' => 'openlibrary']))->assertSee('data-busy="Saving …"', false);
+        $this->get(route('settings.edit'))->assertSee('data-busy="Saving …"', false)->assertSee(__('app.progress.exporting'));
+    }
+
     public function test_messages_after_an_action_use_the_users_language(): void
     {
         $user = $this->actingAsUser(['preferred_language' => 'de']);

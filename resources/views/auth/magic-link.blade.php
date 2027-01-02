@@ -14,7 +14,7 @@
             <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">{{ session('status') }}</div>
         @endif
 
-        <form class="space-y-4" method="POST" action="{{ route('login.magic.send') }}">
+        <form class="space-y-4" method="POST" action="{{ route('login.magic.send') }}" data-busy="{{ __('app.progress.sending') }}">
             @csrf
             <div>
                 <label for="email" class="block text-sm font-medium text-gray-700">{{ __('app.login.email') }}</label>

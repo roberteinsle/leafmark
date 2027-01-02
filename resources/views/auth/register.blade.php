@@ -10,7 +10,7 @@
                 {{ __('app.register.heading') }}
             </h2>
         </div>
-        <form class="mt-8 space-y-6" method="POST" action="{{ route('register') }}">
+        <form class="mt-8 space-y-6" method="POST" action="{{ route('register') }}" data-busy="{{ __('app.progress.saving') }}">
             @csrf
             @isset($invitation)
                 <input type="hidden" name="invitation" value="{{ $token }}">

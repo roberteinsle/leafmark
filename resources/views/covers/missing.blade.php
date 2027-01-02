@@ -36,11 +36,26 @@
         </div>
 
         <div role="status" aria-live="polite">
-            <p x-show="loading" class="py-16 text-center text-gray-500">{{ __('app.covers.loading') }}</p>
+            <p x-show="loading" class="text-gray-600">{{ __('app.covers.loading') }}</p>
 
             <div x-show="finished" class="py-8 text-center">
                 <p class="text-lg text-gray-900 mb-4" x-text="@js(__('app.covers.finished')).replace(':count', found)"></p>
                 <a href="{{ route('books.index') }}" class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-lg">{{ __('app.covers.back') }}</a>
+            </div>
+        </div>
+
+        {{-- Platzhalter in der Form der Vorschläge, weil die Buchquellen einige Sekunden brauchen können --}}
+        <div x-show="loading" aria-hidden="true" class="animate-pulse motion-reduce:animate-none">
+            <div class="mt-4 h-6 w-2/3 rounded bg-gray-200"></div>
+            <div class="mt-2 h-4 w-1/3 rounded bg-gray-200"></div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 my-5">
+                @for($i = 0; $i < 4; $i++)
+                <div class="rounded-lg border-2 border-gray-200 p-2">
+                    <div class="h-48 rounded bg-gray-200"></div>
+                    <div class="mt-2 h-4 rounded bg-gray-200"></div>
+                    <div class="mt-2 h-3 w-1/2 rounded bg-gray-200"></div>
+                </div>
+                @endfor
             </div>
         </div>
 
@@ -61,12 +76,13 @@
 
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 my-5">
                     <template x-for="candidate in current.candidates" :key="candidate.url">
-                        <button type="button" @click="choose(candidate.url)" :disabled="saving !== null"
+                        <button type="button" x-data="{ shown: false }" @click="choose(candidate.url)" :disabled="saving !== null"
                                 :aria-label="`{{ __('app.covers.use') }}: ${candidate.title ?? ''}`"
                                 class="text-left rounded-lg border-2 border-gray-200 hover:border-indigo-600 focus-visible:border-indigo-600 focus:outline-none p-2 disabled:opacity-50 transition-colors"
                                 :class="saving === candidate.url && 'border-indigo-600'">
-                            <img :src="candidate.url" alt="" class="w-full h-48 object-contain bg-gray-50 rounded"
-                                 x-on:error="drop(candidate)" x-on:load="$el.naturalWidth < 20 && drop(candidate)">
+                            <img :src="candidate.url" alt="" class="w-full h-48 object-contain rounded"
+                                 :class="shown ? 'bg-gray-50' : 'bg-gray-200 animate-pulse motion-reduce:animate-none'"
+                                 x-on:error="drop(candidate)" x-on:load="shown = true; $el.naturalWidth < 20 && drop(candidate)">
                             <span class="block mt-2 text-sm font-medium text-gray-900 line-clamp-2" x-text="candidate.title"></span>
                             <span class="block text-xs text-gray-500 line-clamp-2" x-text="[candidate.publisher, candidate.year].filter(Boolean).join(' · ')"></span>
                             <span class="block text-xs text-gray-500" x-text="@js(['google' => __('app.books.source_names.google'), 'openlibrary' => __('app.books.source_names.openlibrary')])[candidate.source]"></span>

@@ -9,7 +9,7 @@
         <p class="text-gray-600 break-words">{{ __('app.verify_email.intro', ['email' => $email]) }}</p>
         <p class="text-sm text-gray-600">{{ __('app.verify_email.hint') }}</p>
 
-        <form method="POST" action="{{ route('verification.resend') }}">
+        <form method="POST" action="{{ route('verification.resend') }}" data-busy="{{ __('app.progress.sending') }}">
             @csrf
             <button type="submit"
                     class="w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
